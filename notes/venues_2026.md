@@ -115,7 +115,19 @@ Verified on the official Bocconi BAFFI page https://baffi.unibocconi.eu/call-pap
   format/length, any rule on papers submitted elsewhere, exact time-of-day of the deadline (Nat: 22:59 GMT; a search summary said "end of
   business day CET" — unconfirmed), fee/travel funding (Nat: no fee; travel funding can be requested). **Nat to read the CEPR page in a
   browser before uploading.**
-- Plan (Nat): submit the 8 Dec full draft; Nat uploads via CEPR Hub by 15 Dec.
+- Plan (Nat, revised 27 Nov): Nat uploads the Bocconi version on **10 Dec** via CEPR Hub.
+
+### Confirmed by Nat on the official CEPR page (27 Nov 2026) — supersedes the "NOT VERIFIED" items above
+- Open to authors without a CEPR profile (new profile via hub.cepr.org/user/register). No affiliation requirement stated.
+- No file format, length or exclusivity rule stated → submitting the same paper to QRD/FIRN is not restricted by this call.
+- Deadline wording differs on the page: banner "22:59 GMT"; body "15 December 2026, end of business day CET". Irrelevant — upload 10 Dec.
+- About 10 papers with discussants; "highest academic quality"; notification mid-February 2027; no fee, no accommodation cost for
+  presenters; travel funding on request (CEPR travel guidelines, economy).
+- This edition: Corporate Finance and Financial Intermediation. Relevant listed topics: "FinTech, digitalization and Artificial
+  Intelligence"; "Non-bank financial intermediation (… direct lending)".
+- **Bocconi version framing:** open with the intermediation question — how late a non-bank (marketplace) lender can know that credit
+  quality is deteriorating, and how much lending happens meanwhile (461,435–687,800 loans). ML details go to methods/appendix.
+  Same results; no new analyses.
 
 ## After the 17 Dec freeze (added 2026-11-27)
 - Nanyang Business School Accounting Conference 2027 — deadline 6 Jan 2027; USD 500 best paper; USD 1,000 travel subsidy (Nat's notes; not
