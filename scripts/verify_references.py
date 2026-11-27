@@ -23,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INP, OUT = ROOT / "paper" / "references_input.csv", ROOT / "paper" / "references_verified.csv"
+MAN = ROOT / "paper" / "references_manual.csv"   # key, reason — a documented manual check for an automatic CHECK (never for FAIL)
 UA = {"User-Agent": "reference-checker/1.0 (academic paper; mailto not provided)"}
 
 
@@ -78,16 +79,19 @@ for r in rows:
         rec["status"] = "VERIFIED" if (st is not None and st < 400 and hit) else "CHECK"
     else:
         rec.update(resolves="no DOI or URL", status="FAIL")
+    manual = {m["key"]: m["reason"] for m in csv.DictReader(MAN.open())} if MAN.exists() else {}
+    if rec["status"] == "CHECK" and r["key"] in manual:
+        rec["status"], rec["manual_note"] = "VERIFIED-MANUAL", manual[r["key"]]
     out.append(rec)
     print(f"{rec['status']:8s} {r['key']:28s} {rec.get('resolves', '')[:70]}")
     time.sleep(0.5)
 
 fields = list(rows[0].keys()) + ["crossref_title", "crossref_year", "crossref_first_author", "title_match", "year_match",
-                                 "author_match", "resolves", "checked_utc", "status"]
+                                 "author_match", "resolves", "checked_utc", "status", "manual_note"]
 with OUT.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
     w.writeheader()
     w.writerows(out)
-bad = [o["key"] for o in out if o["status"] != "VERIFIED"]
-print(f"{len(out) - len(bad)}/{len(out)} VERIFIED; not verified: {bad}")
-sys.exit(1 if any(o["status"] == "FAIL" for o in out) else 0)
+bad = [o["key"] for o in out if not o["status"].startswith("VERIFIED")]
+print(f"{len(out) - len(bad)}/{len(out)} VERIFIED (incl. manual); not verified: {bad}")
+sys.exit(1 if bad else 0)
