@@ -47,3 +47,13 @@ Checked against notes/07_article_draft.md (the text published on Medium — Nat 
 - F4: option (a) — PREREG amendment A1 (af84b16) then descriptive lag under both truth windows; report both; Nat sees numbers + wording first.
 - F5: $232.4m = undiscounted expected loss at origination (backtest basis); $200.6m = lifetime ECL; say what each ratio compares.
 - F1, F6–F12: as proposed in notes/paper_inventory.md.
+
+## Gate d (redefined, Nat 2026-11-27 — chktex is not on Homebrew; no TeX Live/BasicTeX)
+Gate d passes when all four hold for every paper/**/main.tex:
+1. `tectonic -X compile main.tex --keep-logs` finishes and main.log has no Warning / Underfull / Overfull / undefined lines
+   (the infwarerr package banner is not a warning).
+2. `aspell --lang=en_GB --mode=tex --personal=$PWD/paper/aspell_words.pws list < main.tex` prints nothing
+   (the personal list holds names, acronyms and verbatim US spellings inside quotations, e.g. "characterized" from the SEC filing).
+3. `python3 scripts/check_tex.py` reports 0 failures: straight quotes, " -- " misuse, missing ~ before \ref/\eqref/\cite/\citep,
+   doubled words, unbalanced braces, undefined \ref. Sentences over 30 words are WARN only; verbatim quotations may exceed it.
+4. Every figure and table is referenced in the text (check_tex.py extension, to add when figures go in).

@@ -89,3 +89,15 @@ Review criteria: not stated. Audience is academic household-finance economists �
 - FIRN 2027: **not stated** on https://www.firn.org.au/research/meetings/household-finance/. The OpenConf submission form
   (https://www.openconf.org/FIRN2027/track2/openconf.php) requires signing in, so its field limits were not checked — Nat to look when submitting.
 - Working limit: ≤ 250 words (Nat's paper brief).
+
+## Later targets, same paper (presentations, not publication) — added 2026-11-27 from Nat's notes; full rules NOT yet read
+Read the full rules for all three AFTER the 17 Dec freeze, not before.
+- Credit Scoring & Credit Control Conference 2027, Edinburgh: abstract 200–400 words; fast track 18 Jan 2027 (UK visa), final 26 Mar 2027;
+  event 1–3 Sep 2027. https://crc.business-school.ed.ac.uk/conference-2027/call-for-abstracts
+- AsianFA 2027: full paper by 14 Feb 2027, double-blind, abstract ≤ 200 words; "original work not published or accepted elsewhere";
+  6 Best Paper awards USD 1,000; in person, Yogyakarta, 24–26 Jun 2027.
+  https://sites.google.com/a/asian-fa.org/asian-fa/activities-and-events/conferences/next-conference
+- BIS Basel, "Banking regulation and market-based finance" (26–27 May 2027): draft paper by 4 Jan 2027; presenters attend in person.
+  Open question: are independent researchers eligible, and is the fit real (marketplace lending = non-bank credit)?
+  https://www.bis.org/events/20270526-call-papers-banking-regulation-and-market-based-finance-interconnectedness-risk-migration-and
+- Note: a double-blind venue (AsianFA) needs an anonymised version (no author block, no repo link, no self-identifying footnote).
