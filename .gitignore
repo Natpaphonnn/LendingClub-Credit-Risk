@@ -18,3 +18,13 @@ kaggle.json
 
 # Paper metadata tables (reference checks, numbers map) — no row-level data; allowed explicitly
 !paper/*.csv
+
+# Third-party PDFs Nat downloads for reading (copyright) — never commit
+paper/sources_private/
+
+# LaTeX build artefacts (draft PDFs are rebuilt; final PDFs are committed at the freeze)
+paper/**/*.log
+paper/**/*.blg
+paper/**/*.bbl
+paper/**/*.aux
+paper/core/main.pdf

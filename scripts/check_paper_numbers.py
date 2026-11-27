@@ -3,7 +3,7 @@
 paper/numbers_map.csv columns: claim | value in paper | source file | line/key | commit
 - "line/key" is a Python expression evaluated with:
     d        = the parsed source (JSON → object; any other file → its text)
-    month(s) = "2017-06" → "June 2017"
+    month(s) = "2017-06" → "June 2017";  months_between("2016-10", "2017-06") → 8
     has(t,v) = v if text t occurs in the source, else error (for definitions quoted from a report or prereg)
     md(heading, row, col) = a cell from the first markdown table after a heading that contains `heading`
   and must return exactly the "value in paper" string.
@@ -33,7 +33,7 @@ fails, warns = [], []
 
 def load(src):
     if src.startswith("https://"):
-        with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "paper-number-check"}), timeout=30) as r:
+        with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "paper-number-check admin@example.com"}), timeout=30) as r:
             return r.read().decode("utf-8")
     text = (ROOT / src).read_text()
     return json.loads(text) if src.endswith(".json") else text
@@ -63,7 +63,11 @@ def helpers(d):
     def month(s):
         return dt.datetime.strptime(s, "%Y-%m").strftime("%B %Y")
 
-    return {"d": d, "has": has, "md": md, "month": month}
+    def months_between(a, b):
+        ya, ma = map(int, a.split("-")); yb, mb = map(int, b.split("-"))
+        return (yb - ya) * 12 + mb - ma
+
+    return {"d": d, "has": has, "md": md, "month": month, "months_between": months_between}
 
 
 SIGN = r"(?:(?<![\w.])-)?"   # a minus sign only when not glued to a word (month-12 is "12")

@@ -82,3 +82,10 @@ Review criteria: not stated. Audience is academic household-finance economists �
 3. One clear story: ranking stays good while the LEVEL drifts; PSI cannot see it by design; the alarm came 26 months late; ECL short 1.18×, refit made it worse.
 4. Honest limits: US P2P data, not a bank under TFRS 9; ECL is an illustration.
 5. Novelty must be verified by the literature review (Step 1 of the paper prompt) BEFORE writing.
+
+## Abstract word limits (checked 2026-11-27)
+- QRD 2027 paper: **not stated.** https://qrdconference.com/call-for-papers.php gives a limit only for poster abstracts ("Prepare a
+  structured research abstract of 350–500 words") and says "The paper submission form is not open yet." Re-check when the form opens.
+- FIRN 2027: **not stated** on https://www.firn.org.au/research/meetings/household-finance/. The OpenConf submission form
+  (https://www.openconf.org/FIRN2027/track2/openconf.php) requires signing in, so its field limits were not checked — Nat to look when submitting.
+- Working limit: ≤ 250 words (Nat's paper brief).

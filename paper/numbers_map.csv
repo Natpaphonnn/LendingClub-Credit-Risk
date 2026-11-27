@@ -30,3 +30,10 @@ Early-warning signal horizon: defaults by month 6,6,reports/phase4/mob6_60m_test
 Month-6 test: healthy quarters correctly quiet (true negatives),4,reports/phase4/mob6_60m_test.json,"str(d[""results""][""M2""][""tn""])",0077c7f
 Month-6 test: healthy (truth no) quarters,6,reports/phase4/mob6_60m_test.json,"str(d[""results""][""M2""][""n_truth_no""])",0077c7f
 Month-6 test: pre-registered specificity criterion,80,reports/phase4/mob6_60m_test.md,"has(""specificity ≥ 0.80"", ""80"")",0077c7f
+LendingClub investor letter date (8-K Ex. 99.1),14 October 2016,https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm,"has(""October 14, 2016"", ""14 October 2016"")","external (SEC EDGAR, accessed 2026-11-27)"
+LendingClub investor letter: credit policy tightened in April 2016 (quoted),April 2016,https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm,"has(""The credit policy was tightened in April 2016"", ""April 2016"")","external (SEC EDGAR, accessed 2026-11-27)"
+"Months from the investor letter (2016-10, date checked in the row above) to the first as-of alarm (2017-06)",8,reports/phase4/asof_model.json,"str(months_between(""2016-10"", d[""first_amber""][""knowable""]))",0077c7f
+Month-6 test: deteriorated quarters caught (true positives),9,reports/phase4/mob6_60m_test.json,"str(d[""results""][""M2""][""tp""])",0077c7f
+Month-6 confirmatory test population: 60-month loans,60,reports/phase4/mob6_60m_test.md,"has(""Confirmatory MOB-6 A/E test on 60-month loans"", ""60"")",0077c7f
+LendingClub investor letter exhibit number,99.1,https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm,"has(""Exhibit 99.1"", ""99.1"")","external (SEC EDGAR, accessed 2026-11-27)"
+Access date of the SEC filing (recorded in the verified reference list),27 November 2026,paper/references_manual.csv,"has(""read 2026-11-27"", ""27 November 2026"")",HEAD
