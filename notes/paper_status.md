@@ -53,8 +53,18 @@ Checked against notes/07_article_draft.md (the text published on Medium — Nat 
 Gate d passes when all four hold for every paper/**/main.tex:
 1. `tectonic -X compile main.tex --keep-logs` finishes and main.log has no Warning / Underfull / Overfull / undefined lines
    (the infwarerr package banner is not a warning).
-2. `aspell --lang=en_GB --mode=tex --personal=$PWD/paper/aspell_words.pws list < main.tex` prints nothing
+2. `aspell --lang=en_GB --mode=tex --add-tex-command="citep p" --add-tex-command="citet p" --add-tex-command="texttt p" --add-tex-command="url p" --personal=$PWD/paper/aspell_words.pws list < main.tex` prints nothing
    (the personal list holds names, acronyms and verbatim US spellings inside quotations, e.g. "characterized" from the SEC filing).
 3. `python3 scripts/check_tex.py` reports 0 failures: straight quotes, " -- " misuse, missing ~ before \ref/\eqref/\cite/\citep,
    doubled words, unbalanced braces, undefined \ref. Sentences over 30 words are WARN only; verbatim quotations may exceed it.
 4. Every figure and table is referenced in the text (check_tex.py extension, to add when figures go in).
+
+## Draft progress (2026-11-27)
+- paper/core/main.tex: all sections drafted (Intro, Related work, Data, Method, Results 5.1–5.4, Limitations, Implications, Conclusion,
+  appendices: pre-registration record, reproducibility). 14 pages incl. 5 generated tables and 48 references; no figures yet.
+- Tables: paper/tables/make_tables.py (sources: committed results only); check_paper_numbers.py regenerates and diffs them.
+- Bibliography: scripts/make_bib.py (doi.org BibTeX for DOI references; paper/references_manual.bib for URL-only), only VERIFIED keys.
+- Gates now: numbers PASS (101 rows + tables), references 57/57, check_tex 0 failures (2 WARN = verbatim SEC quotes), aspell clean,
+  tectonic build with no warnings.
+- To do for 8 Dec: figures (paper/figures/make_figures.py; vector PDF, colour-blind-safe), expand sections toward 20–25 pages,
+  appendix full numbers table, sentence-length pass (QRD ≤ 20 words), internal review.

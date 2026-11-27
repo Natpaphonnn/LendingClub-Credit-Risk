@@ -70,8 +70,8 @@ def helpers(d):
     return {"d": d, "has": has, "md": md, "month": month, "months_between": months_between}
 
 
-SIGN = r"(?:(?<![\w.])-)?"   # a minus sign only when not glued to a word (month-12 is "12")
-TOKEN = re.compile(r"\d{4}Q[1-4]|\d{4}-\d{2}(?!\d)|\d{4}--\d{2}(?!\d)|" + SIGN + r"\d{1,3}(?:,\d{3})+|" + SIGN + r"\d+(?:\.\d+)?")
+SIGN = r"(?:(?<![\w.])-)?(?<![A-Za-z0-9.])"   # a minus sign only when not glued to a word (month-12 is "12")
+TOKEN = re.compile(r"\d{4}Q[1-4]|\d{4}-\d{2}(?!\d)|\d{4}--\d{2,4}(?!\d)|" + SIGN + r"\d{1,3}(?:,\d{3})+|" + SIGN + r"\d+(?:\.\d+)?")
 
 
 def tokens(s):
@@ -87,7 +87,10 @@ for r in rows:
         if not src.startswith("https://"):
             if subprocess.run(["git", "diff", "--quiet", commit, "--", src], cwd=ROOT).returncode != 0:
                 raise ValueError(f"{src} changed since {commit}")
-        got = eval(key, {"__builtins__": {"str": str, "int": int, "float": float, "abs": abs, "round": round}}, helpers(load(src)))  # noqa: S307
+        env = {"__builtins__": {"str": str, "int": int, "float": float, "abs": abs, "round": round, "min": min, "max": max,
+                                "sum": sum, "len": len, "next": next, "range": range, "isinstance": isinstance}}
+        env.update(helpers(load(src)))                       # globals, so lambdas inside an expression can see d
+        got = eval(key, env)  # noqa: S307 — expressions are repo-authored (numbers_map.csv)
         if str(got) != val:
             raise ValueError(f"source gives {got!r}, paper says {val!r}")
     except Exception as e:  # noqa: BLE001
@@ -103,7 +106,7 @@ for tex in texs:
     body = re.sub(r"\\(begin|end)\{[^}]*\}", "", body)
     body = re.sub(r"\b(IFRS|TFRS)~?\s?9\b|SR\s?(11-7|26-2)|\\texttt\{[^}]*\}", "", body)
     for t in tokens(body):
-        if re.fullmatch(r"(199\d|20[0-2]\d|2030)", t):
+        if re.fullmatch(r"(199\d|20[0-2]\d|2030)(--(\d{2}|20[0-2]\d))?", t):
             continue
         if t not in allowed:
             fails.append(f"TEX  {tex.relative_to(ROOT)}: number {t!r} has no row in numbers_map.csv")
@@ -112,7 +115,10 @@ for tex in texs:
         if r["value in paper"] not in texts.replace("$", "").replace("--", "–").replace("–", "--"):
             warns.append(f"unused in {tex.relative_to(ROOT)}: {r['claim']} ({r['value in paper']})")
 
-print(f"numbers_map rows: {len(rows)}; tex files: {', '.join(str(t.relative_to(ROOT)) for t in texs)}")
+tab = subprocess.run([sys.executable, str(ROOT / "paper" / "tables" / "make_tables.py"), "--check"], cwd=ROOT, capture_output=True, text=True)
+if tab.returncode != 0:
+    fails.append("TABLES generated tables differ from their sources: " + tab.stdout.strip().replace("\n", "; "))
+print(f"numbers_map rows: {len(rows)}; tables regenerated and identical: {tab.returncode == 0}; tex files: {', '.join(str(t.relative_to(ROOT)) for t in texs)}")
 for w in warns:
     print("WARN", w)
 for f in fails:

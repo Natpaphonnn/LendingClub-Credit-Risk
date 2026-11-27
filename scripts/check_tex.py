@@ -29,6 +29,10 @@ for tex in texs:
     body_start = next((i for i, x in enumerate(lines) if "\\begin{document}" in x), 0)
     text = "\n".join(lines)
     labels = set(re.findall(r"\\label\{([^}]*)\}", text))
+    for inc in re.findall(r"\\input\{([^}]*)\}", text):                # labels defined in \input files (generated tables)
+        f = (tex.parent / inc).with_suffix(".tex") if not inc.endswith(".tex") else tex.parent / inc
+        if f.exists():
+            labels |= set(re.findall(r"\\label\{([^}]*)\}", f.read_text()))
     rel = tex.relative_to(ROOT)
 
     def flag(kind, i, msg, fail=True):

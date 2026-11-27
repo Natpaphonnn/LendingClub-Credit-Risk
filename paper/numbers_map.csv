@@ -37,3 +37,66 @@ Month-6 test: deteriorated quarters caught (true positives),9,reports/phase4/mob
 Month-6 confirmatory test population: 60-month loans,60,reports/phase4/mob6_60m_test.md,"has(""Confirmatory MOB-6 A/E test on 60-month loans"", ""60"")",0077c7f
 LendingClub investor letter exhibit number,99.1,https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm,"has(""Exhibit 99.1"", ""99.1"")","external (SEC EDGAR, accessed 2026-11-27)"
 Access date of the SEC filing (recorded in the verified reference list),27 November 2026,paper/references_manual.csv,"has(""read 2026-11-27"", ""27 November 2026"")",4bfb5a8
+Accepted loans with a valid issue date in the file,"2,260,668",reports/audit/audit_tables.md,"md(""Accepted file — basics"", ""rows with valid issue_d (loans)"", ""value"")",4f0a078
+Loans excluded as outside the credit policy (Fully Paid + Charged Off),"2,749",reports/audit/audit_tables.md,"f'{int(md(""loan_status — overall"", ""Does not meet the credit policy. Status:Fully Paid"", ""n"")) + int(md(""loan_status — overall"", ""Does not meet the credit policy. Status:Charged Off"", ""n"")):,}'",4f0a078
+Sample: 36-month individual loans,36,reports/quality/leakage_split_proof.md,"has(""36m Individual"", ""36"")",4f0a078
+Charge-off observability lag (months),6,src/phase1/config.py,"has(""CHARGEOFF_LAG_M = 6"", ""6"")",a511c5a
+LightGBM grid size (configurations),12,reports/phase1/lgbm_grid.md,"str(sum(1 for l in d.splitlines() if l.startswith(""|"") and l.split(""|"")[1].strip().isdigit()))",a511c5a
+Champion rule: minimum Gini gain over the scorecard (pre-registered),2.0,reports/phase1/evaluation.md,"has(""ΔGini ≥ 2.0"", ""2.0"")",0077c7f
+Bootstrap resamples,500,reports/phase1/evaluation.md,"has(""(B=500)"", ""500"")",0077c7f
+PSI amber line (pre-registered),0.10,reports/phase1/monitoring.md,"has(""PSI/CSI <0.10 green, 0.10–0.25 AMBER"", ""0.10"")",dde83f6
+PSI red line (pre-registered),0.25,reports/phase1/monitoring.md,"has(""≥0.25 RED"", ""0.25"")",dde83f6
+Deterioration truth: month-12 default at least 1.2 x reference rate,1.2,reports/phase1/monitoring.md,"has(""MOB12 ≥ 1.2× train"", ""1.2"")",dde83f6
+KS amber line: 0.9 x validation KS (pre-registered),0.9,reports/phase1/monitoring.md,"has(""KS <0.90× validation"", ""0.9"")",dde83f6
+Refit identifies months on book 1 to 21 (max MOB observed),21,reports/phase2/ecl_benchmark.md,"has(""max MOB observed **21**"", ""21"")",dde83f6
+"Gini 2015, champion (x100)",36.7,reports/phase1/metrics.json,"f'{100*d[""oot_2015""][""M2_lgbm""][""gini""]:.1f}'",0077c7f
+"Gini 2015, scorecard (x100)",33.7,reports/phase1/metrics.json,"f'{100*d[""oot_2015""][""M1_scorecard""][""gini""]:.1f}'",0077c7f
+"Gini 2015, LendingClub sub-grade (x100)",35.7,reports/phase1/metrics.json,"f'{100*d[""oot_2015""][""LC_subgrade""][""gini""]:.1f}'",0077c7f
+"Champion KS on complete-outcome quarters, minimum (x100)",25.8,reports/phase1/monitoring.json,"f'{100*min(r[""KS_M2""] for r in d if r[""KS_M2""] is not None):.1f}'",dde83f6
+"Champion KS on complete-outcome quarters, maximum (x100)",27.2,reports/phase1/monitoring.json,"f'{100*max(r[""KS_M2""] for r in d if r[""KS_M2""] is not None):.1f}'",dde83f6
+Champion validation KS 2014 (x100),26.2,reports/phase1/metrics.json,"f'{100*d[""validation_2014""][""M2_lgbm""][""ks""]:.1f}'",0077c7f
+Champion mean PD 2015 (%),13.2,reports/phase1/metrics.json,"f'{100*d[""oot_2015""][""M2_lgbm""][""mean_pd""]:.1f}'",0077c7f
+Observed bad rate 2015 (%),14.9,reports/phase1/metrics.json,"f'{100*d[""oot_2015""][""bad_rate""]:.1f}'",0077c7f
+Champion calibration-in-the-large on validation 2014 (pp),-0.57,reports/phase1/metrics.json,"f'{100*d[""validation_2014""][""M2_lgbm""][""citl""]:.2f}'",0077c7f
+Cut-off rule: approved bad rate target on 2014 (%),11.0,reports/phase1/evaluation.md,"has(""approved bad rate ≤ 11.0%"", ""11.0"")",0077c7f
+Approved bad rate on 2015 with the 2014 cut-off (%),11.88,reports/phase1/metrics.json,"f'{100*d[""cutoff""][""M2_lgbm|oot_2015""][""approved_bad""]:.2f}'",0077c7f
+"Champion A/E12, 2014Q1",0.93,reports/phase1/monitoring.json,"f'{next(r for r in d if r[""issue_q""]==""2014Q1"")[""AE12_M2""]:.2f}'",dde83f6
+Quarter label 2014Q1 (first monitored vintage),2014Q1,reports/phase1/monitoring.json,"d[0][""issue_q""]",dde83f6
+Champion A/E12 peak,1.46,reports/phase1/monitoring.json,"f'{max(r[""AE12_M2""] for r in d if r[""AE12_M2""] is not None):.2f}'",dde83f6
+Champion A/E12 peak quarter,2016Q3,reports/phase1/monitoring.json,"max((r for r in d if r[""AE12_M2""] is not None), key=lambda r: r[""AE12_M2""])[""issue_q""]",dde83f6
+"Champion A/E12, last quarter with outcome",1.41,reports/phase1/monitoring.json,"f'{[r for r in d if r[""AE12_M2""] is not None][-1][""AE12_M2""]:.2f}'",dde83f6
+Last quarter with month-12 outcome,2017Q3,reports/phase1/monitoring.json,"[r for r in d if r[""AE12_M2""] is not None][-1][""issue_q""]",dde83f6
+"As-of A/E12, first quarter",1.02,reports/phase4/asof_model.json,"f'{(lambda col: [None if (isinstance(x,float) and x!=x) else x for x in d[""monitoring""][col]])(""A/E12"")[0]:.2f}'",0077c7f
+As-of first monitored quarter,2015Q1,reports/phase4/asof_model.json,"d[""monitoring""][""issue_q""][0]",0077c7f
+As-of A/E12 maximum quarter,2017Q2,reports/phase4/asof_model.json,"d[""monitoring""][""issue_q""][max(range(len(d[""monitoring""][""issue_q""])), key=lambda i: -1 if (lambda col: [None if (isinstance(x,float) and x!=x) else x for x in d[""monitoring""][col]])(""A/E12"")[i] is None else (lambda col: [None if (isinstance(x,float) and x!=x) else x for x in d[""monitoring""][col]])(""A/E12"")[i])]",0077c7f
+As-of A/E12 maximum,1.41,reports/phase4/asof_model.json,"f'{max(x for x in (lambda col: [None if (isinstance(x,float) and x!=x) else x for x in d[""monitoring""][col]])(""A/E12"") if x is not None):.2f}'",0077c7f
+"As-of Gini vs final outcome, 2015 (x100)",33.0,reports/phase4/asof_model.json,"f'{100*d[""oot_final""][""asof_PD12""][""gini""]:.1f}'",0077c7f
+Champion PSI maximum 2014-2018,0.057,reports/phase1/monitoring.json,"f'{max(r[""PSI_M2""] for r in d):.3f}'",dde83f6
+As-of PSI maximum,0.075,reports/phase4/asof_model.json,"f'{max(d[""monitoring""][""PSI""]):.3f}'",0077c7f
+Scorecard PSI 2018Q3 (amber),0.11,reports/phase1/monitoring.json,"f'{next(r for r in d if r[""issue_q""]==""2018Q3"")[""PSI_M1""]:.2f}'",dde83f6
+Scorecard PSI 2018Q4 (amber),0.12,reports/phase1/monitoring.json,"f'{next(r for r in d if r[""issue_q""]==""2018Q4"")[""PSI_M1""]:.2f}'",dde83f6
+Quarter label 2018Q3,2018Q3,reports/phase1/monitoring.json,"d[18][""issue_q""]",dde83f6
+Quarter label 2018Q4 (last monitored vintage),2018Q4,reports/phase1/monitoring.json,"d[-1][""issue_q""]",dde83f6
+"Share below scorecard cut-off, 2014Q1 (%)",21.0,reports/phase1/monitoring.json,"f'{100*d[0][""pct_below_cut_M1""]:.1f}'",dde83f6
+"Share below scorecard cut-off, 2018Q4 (%)",10.3,reports/phase1/monitoring.json,"f'{100*d[-1][""pct_below_cut_M1""]:.1f}'",dde83f6
+"Champion mean predicted PD, 2014Q1 (%)",12.70,reports/phase1/monitoring.json,"f'{100*d[0][""pd_M2_mean""]:.2f}'",dde83f6
+"Champion mean predicted PD, 2018Q4 (%)",10.69,reports/phase1/monitoring.json,"f'{100*d[-1][""pd_M2_mean""]:.2f}'",dde83f6
+"Month-12 default, riskiest band, 2013Q4 (%)",7.0,reports/phase1/vintage.md,"f'{float(md(""Cumulative default at MOB 12"", ""2013Q4"", ""B1@12"")):.1f}'",5b35a6e
+"Month-12 default, riskiest band, 2016Q3 (%)",10.8,reports/phase1/vintage.md,"f'{float(md(""Cumulative default at MOB 12"", ""2016Q3"", ""B1@12"")):.1f}'",5b35a6e
+"Month-12 default, safest band, 2013Q4 (%)",1.1,reports/phase1/vintage.md,"f'{float(md(""Cumulative default at MOB 12"", ""2013Q4"", ""B5@12"")):.1f}'",5b35a6e
+"Month-12 default, safest band, 2016Q3 (%)",2.3,reports/phase1/vintage.md,"f'{float(md(""Cumulative default at MOB 12"", ""2016Q3"", ""B5@12"")):.1f}'",5b35a6e
+Band comparison start quarter,2013Q4,reports/phase1/vintage.md,"has(""| 2013Q4"", ""2013Q4"")",5b35a6e
+2015 vintage lifetime ECL at origination ($m),200.6,reports/phase2/ecl_benchmark.json,"f'{d[""(a) reference A, undiscounted LGD""][""lifetime ECL $m""]:.1f}'",dde83f6
+2015 vintage 12-month ECL at origination ($m),99.6,reports/phase2/ecl_benchmark.json,"f'{d[""(a) reference A, undiscounted LGD""][""day-1 12m ECL $m""]:.1f}'",dde83f6
+"2015 vintage expected loss at origination, undiscounted ($m)",232.4,reports/phase2/ecl_benchmark.json,"f'{d[""(a) reference A, undiscounted LGD""][""backtest: pred EL (undisc.) $m""]:.1f}'",dde83f6
+2015 vintage realised net principal loss ($m),273.8,reports/phase2/ecl_benchmark.json,"f'{d[""realised_loss_m""]:.1f}'",dde83f6
+Share of realised loss missed (%),15,reports/phase2/ecl_benchmark.json,"f'{100*(1-d[""(a) reference A, undiscounted LGD""][""backtest: pred EL (undisc.) $m""]/d[""realised_loss_m""]):.0f}'",dde83f6
+In-sample back-test ratio on the development window,1.03,reports/phase2/ecl_benchmark.json,"f'{d[""in_sample_A""][""ratio""]:.2f}'",dde83f6
+"Pooled LGD, undiscounted (%)",88.8,reports/phase2/ecl_benchmark.json,"f'{100*d[""LGD_undiscounted""]:.1f}'",dde83f6
+"Back-test ratio, safest band",1.44,reports/phase2/ecl.md,"f'{float(md(""Backtest by risk band"", ""1"", ""realised / predicted"")):.2f}'",dde83f6
+"Back-test ratio, riskiest band",1.03,reports/phase2/ecl.md,"f'{float(md(""Backtest by risk band"", ""5"", ""realised / predicted"")):.2f}'",dde83f6
+Refit with knowable tail (c'') ratio,1.41,reports/phase2/ecl_benchmark.json,"f'{d[""(c\'\') (c) with the MOB 22–36 tail from the 2009-start refit (knowable at 2014-12)""][""realised / predicted""]:.2f}'",dde83f6
+Refit ratio over MOB 1-21,1.33,reports/phase2/ecl_benchmark.json,"f'{(lambda v: v[1]/v[0])(d[""mob_window_split""][""(c) refit at 2014-12-31 as pre-registered (MOB 1–21) + reference tail, discounted LGD (k=12)""][""MOB 1–21""]):.2f}'",dde83f6
+Reference ratio over MOB 1-21,1.19,reports/phase2/ecl_benchmark.json,"f'{(lambda v: v[1]/v[0])(d[""mob_window_split""][""(a) reference A, undiscounted LGD""][""MOB 1–21""]):.2f}'",dde83f6
+Ratio with default at 3rd missed instalment,1.18,reports/phase2/ecl_benchmark.json,"f'{d[""(d) default at 3rd missed instalment (≈ 60 DPD; pre-registered as \'90-DPD\'), discounted LGD (k=12)""][""realised / predicted""]:.2f}'",dde83f6
+Ratio with default at 4th missed instalment (post hoc),1.19,reports/phase2/ecl_benchmark.json,"f'{d[""(d\') post-hoc: default at 4th missed instalment (≈ 90 DPD), discounted LGD (k=12)""][""realised / predicted""]:.2f}'",dde83f6
