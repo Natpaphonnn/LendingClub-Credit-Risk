@@ -116,9 +116,13 @@ for tex in texs:
             warns.append(f"unused in {tex.relative_to(ROOT)}: {r['claim']} ({r['value in paper']})")
 
 tab = subprocess.run([sys.executable, str(ROOT / "paper" / "tables" / "make_tables.py"), "--check"], cwd=ROOT, capture_output=True, text=True)
+VENV = ROOT / ".venv" / "bin" / "python"
+figs = subprocess.run([str(VENV), "-I", str(ROOT / "paper" / "figures" / "make_figures.py"), "--check"], cwd=ROOT, capture_output=True, text=True)
+if figs.returncode != 0:
+    fails.append("FIGURES generated figures differ from their sources: " + (figs.stdout + figs.stderr).strip().replace("\n", "; "))
 if tab.returncode != 0:
     fails.append("TABLES generated tables differ from their sources: " + tab.stdout.strip().replace("\n", "; "))
-print(f"numbers_map rows: {len(rows)}; tables regenerated and identical: {tab.returncode == 0}; tex files: {', '.join(str(t.relative_to(ROOT)) for t in texs)}")
+print(f"numbers_map rows: {len(rows)}; tables regenerated and identical: {tab.returncode == 0}; figures regenerated and identical: {figs.returncode == 0}; tex files: {', '.join(str(t.relative_to(ROOT)) for t in texs)}")
 for w in warns:
     print("WARN", w)
 for f in fails:

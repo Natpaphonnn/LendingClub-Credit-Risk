@@ -7,6 +7,7 @@ Flags, per .tex file (comments ignored):
   doubled-word     the same word twice in a row ("the the")
   braces           unbalanced { } (escaped \\{ \\} ignored)
   undefined-ref    \\ref/\\eqref to a label that is not defined in the file
+  unreferenced     a figure or table label that the text never \\ref's
   long-sentence    a sentence over 30 words (QRD: keep sentences short) — reported as WARN, not a failure
 Usage: python3 scripts/check_tex.py [tex files…]   (default: every paper/**/main.tex). Exit 1 on any FAIL.
 """
@@ -61,6 +62,10 @@ for tex in texs:
         for ref in re.findall(r"\\(?:eq)?ref\{([^}]*)\}", s):
             if ref not in labels:
                 flag("undefined-ref", i, ref)
+    refs = set(re.findall(r"\\(?:eq)?ref\{([^}]*)\}", text))
+    for lab in sorted(l for l in labels if l.startswith(("fig:", "tab:"))):   # gate d: every figure and table is discussed
+        if lab not in refs:
+            flag("unreferenced", body_start, f"{lab} is never referenced in the text")
     if depth != 0:
         flag("braces", len(lines) - 1, f"net brace depth {depth:+d}")
 
