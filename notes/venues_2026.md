@@ -101,3 +101,29 @@ Read the full rules for all three AFTER the 17 Dec freeze, not before.
   Open question: are independent researchers eligible, and is the fit real (marketplace lending = non-bank credit)?
   https://www.bis.org/events/20270526-call-papers-banking-regulation-and-market-based-finance-interconnectedness-risk-migration-and
 - Note: a double-blind venue (AsianFA) needs an anonymised version (no author block, no repo link, no self-identifying footnote).
+
+## 5th Bocconi–CEPR Finance Workshop on Banking and Corporate Finance — BEFORE the freeze (added 2026-11-27)
+Verified on the official Bocconi BAFFI page https://baffi.unibocconi.eu/call-papers-5th-bocconi-cepr-finance-workshop-banking-and-corporate-finance (read 2026-11-27):
+- Bocconi University, Milan, 13/05/2027. "Submission Deadline: 15 December 2026" (BAFFI events list). Organisers: Department of Finance,
+  BAFFI Centre, CEPR. Keynote: Victoria Ivashina.
+- "This edition will focus on Corporate Finance and Financial Intermediation." Listed topics include "FinTech, digitalization and Artificial
+  Intelligence", "Regulation and bank supervision" and "Non-bank financial intermediation (pension funds, insurers, PE, direct lending)".
+- "The conference will feature about 10 papers with discussants." → very selective; household/marketplace credit monitoring is in scope only
+  via FinTech / non-bank intermediation.
+- "How to apply" links to the CEPR event page (https://cepr.org/events/5th-bocconi-cepr-finance-workshop-banking-and-corporate-finance),
+  which blocks automated access (Cloudflare 403). NOT VERIFIED by us: eligibility of authors without a CEPR profile/affiliation, file
+  format/length, any rule on papers submitted elsewhere, exact time-of-day of the deadline (Nat: 22:59 GMT; a search summary said "end of
+  business day CET" — unconfirmed), fee/travel funding (Nat: no fee; travel funding can be requested). **Nat to read the CEPR page in a
+  browser before uploading.**
+- Plan (Nat): submit the 8 Dec full draft; Nat uploads via CEPR Hub by 15 Dec.
+
+## After the 17 Dec freeze (added 2026-11-27)
+- Nanyang Business School Accounting Conference 2027 — deadline 6 Jan 2027; USD 500 best paper; USD 1,000 travel subsidy (Nat's notes; not
+  yet read). https://www.ntu.edu.sg/caar/nbs-accounting-conference/2027 — accounting audience: fit is weak unless the ECL/provisioning angle
+  leads; judge honestly after the freeze.
+- FMA Asia/Pacific 2027 — **VERIFIED** (official): VinUniversity, Hanoi, 7–9 July 2027; "The deadline to submit your paper is Friday,
+  29 January 2027."; "Submission fee: $50 USD members | $60 USD non-members" (https://www.fma.org/2027vietnam and the one-page CFP
+  https://www.fma.org/assets/docs/Hanoi/2027_AsiaPac_CFP.pdf). Submission via https://www.openconf.org/FMA2027AsiaPacific/openconf.php.
+  Eligibility / prior-publication rules and awards: not stated in the CFP (it links a "full statement" not yet read).
+- Watchlist only: ICAFR (crowdlending), deadline 5 May 2027 (not verified).
+- Skipped by Nat: EAA, EFA, AFFI, FMA Applied Finance, ECFI.

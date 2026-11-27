@@ -35,7 +35,8 @@ Checked against notes/07_article_draft.md (the text published on Medium — Nat 
 | 27 Nov | branch paper-2026; venues note committed (375cfd1) | done |
 | 29 Nov | Step 0 inventory + mismatches (notes/paper_inventory.md) | done 27 Nov; Nat decided F1–F12 the same day |
 | 2 Dec | Step 1 related work + novelty verdict | done 27 Nov — main claim NOT new as framed; drafting stopped pending Nat (notes/related_work.md) |
-| 8 Dec | core draft | — |
+| 8 Dec | core draft (full) | in progress |
+| 15 Dec | Bocconi–CEPR Finance Workshop: Nat uploads the 8 Dec full draft via CEPR Hub (check eligibility/format on the CEPR page first) | — |
 | 13 Dec | both venue versions + figures | — |
 | 16 Dec | review round; gates a–f | — |
 | 17 Dec | FREEZE | — |
