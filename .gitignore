@@ -27,4 +27,4 @@ paper/**/*.log
 paper/**/*.blg
 paper/**/*.bbl
 paper/**/*.aux
-paper/core/main.pdf
+paper/*/main.pdf

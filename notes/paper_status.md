@@ -96,3 +96,20 @@ Gate d passes when all four hold for every paper/**/main.tex:
   https://github.com/Natpaphonnn/LendingClub-Credit-Risk/tree/prereg-A1 and state that commit dates are recorded by the author; the
   amendment's content and order can be checked from the history. The URL resolves only after the 17 Dec push → freeze checklist item.
 - AsianFA version (later, double-blind): remove the GitHub link and the author name; write "repository link withheld for blind review".
+
+## Venue versions (2026-11-27) — same results, framing only
+- Shared sections: paper/sections/{related,data,method,results_rank,results_psi,results_lag,results_ecl,limitations,appendix}.tex.
+  Venue files (paper/qrd, paper/firn, paper/bocconi; plus paper/core as the neutral version) hold only abstract, introduction,
+  implications and conclusion. All checks expand the shared sections (scripts/texexpand.py).
+- QRD (risk modelling / model validation): benchmark comparison in the abstract and intro; "Implications for monitoring design and model
+  validation"; present tense; 6 of 85 own sentences over 20 words after the pass. Abstract 245 words.
+- FIRN (household credit fragility in FinTech lending): leads with repayment worsening in every risk group; ECL back-test moved to
+  Appendix C ("operational detail"); discussion "What the timing means for borrowers and lenders"; no claims about why repayment
+  worsened (LendingClub's own attribution quoted). Abstract 249 words.
+- Bocconi (non-bank intermediation): opens with how late a non-bank lender can know and how much it lends meanwhile; results ordered lag
+  → stability → ranking → ECL; implications for intermediaries and their funders. Abstract 239 words.
+- Wording tightened in all versions: "credit priced for a risk that no longer held" → "approved and priced on evidence that had not caught
+  up" (LendingClub also changed rates in 2016 — the stronger claim was not supported); FIRN "the lender's monitoring stayed quiet" →
+  "an input-stability monitor stayed quiet" (the lender itself noticed in Oct 2016).
+- Gates on all four: numbers PASS; check_tex 0 failures (8 WARN = the two verbatim SEC quotations × 4); aspell clean; tectonic 0 warnings;
+  each 21 pages (main text ≈ 11).

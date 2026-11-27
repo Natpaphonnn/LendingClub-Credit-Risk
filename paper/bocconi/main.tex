@@ -1,0 +1,126 @@
+% Bocconi-CEPR Finance Workshop (Banking and Corporate Finance) version — financial-intermediation framing (notes/venues_2026.md).
+% Opens with the intermediation question: how late a non-bank (marketplace) lender can know that credit quality is deteriorating, and
+% how much lending happens meanwhile. ML details stay in Method / Appendix. Same results, no new analyses.
+% Every number must be in paper/numbers_map.csv.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{adjustbox}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+\title{Dating the Alarm: How Late Does Label-Based Monitoring Detect a Credit Deterioration?}
+\author{Natpaphon Nukhunthod\\Independent Researcher, Thailand\\\texttt{natpaphon.nukhunthod@gmail.com}}
+\date{}
+\emergencystretch=3em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A non-bank lender learns about the quality of its credit mainly from the loans it has already made.
+How late can such a lender know that credit quality is deteriorating, and how much does it lend meanwhile?
+We study the US marketplace lender LendingClub and date every monitoring signal at the month it becomes knowable, under pre-registered rules.
+A credit model restricted to information available at 31 December 2014 raises its first month-12 default alarm in June 2017.
+Against the 2012-09 to 2013-12 reference window, this is 26 months after the first deteriorated loans; the platform writes 687,800 loans in between.
+Against the model's own development window, a descriptive check added here, it is 17 months and 461,435 loans.
+Under that stricter window the lag is the time default labels need to mature.
+The platform's month-by-month delinquency history, which the public snapshot does not keep, flagged these vintages about 8 months earlier.
+A faster month-6 signal fails its pre-registered specificity test.
+Input monitoring stays quiet because the applicant mix improves while repayment worsens.
+The boosted model's population stability index never leaves the green zone, consistent with prior work.
+Standard out-of-time validation overstates the ranking a lender could have had (Gini difference $-3.76$).
+In an illustrative expected-loss back-test, realised loss is 1.18 times expected, and a refit on knowable outcomes widens this to 1.27 times.
+We discuss what label maturation implies for non-bank intermediaries and the investors who fund them.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Marketplace lenders are non-bank intermediaries.
+They screen borrowers and set prices, while investors fund the loans.
+Their information about credit quality comes largely from their own loan book.
+When repayment worsens, that information arrives with a delay.
+A default is observed only after a loan has been on the book for months.
+
+This paper measures that delay.
+We ask how late a lender relying on default labels could know that credit quality is deteriorating.
+We also ask how much it lends meanwhile.
+We study LendingClub through the deterioration of its 2015--16 vintages.
+Every monitoring signal is dated at the first month it could have been known.
+For timing we use a credit model restricted to information available at 31 December 2014.
+
+The answer depends on what counts as the first deteriorated vintage.
+Under the pre-registered reference window, the first month-12 alarm comes 26 months after the first deteriorated loans.
+Under the model's own development window it comes after 17 months, as soon as the deterioration is observable.
+Between 461,435 and 687,800 loans are written in the meantime.
+The platform's own delinquency history moved earlier~\citep{lc2016investorletter}, but a faster default signal fails our pre-registered specificity test.
+
+Two further results concern the information a lender can trust.
+First, standard out-of-time validation uses labels that matured after the decision date, so it overstates the ranking a lender could have had.
+Second, refitting a loss model on the outcomes knowable at the reporting date widens the expected-loss shortfall.
+Those outcomes come from better vintages.
+Input monitoring cannot fill the gap.
+The applicant mix improves while repayment worsens, as prior work on concept drift leads one to expect~\citep{solozobov2026labelfree,shoeibi2026audit}.
+
+These results bear on intermediation by non-banks.
+Fintech lenders differ from banks in who they serve and how borrowers behave after origination~\citep{dimaggio2021fintech,deroure2022p2p,balyuk2023fintech}.
+Their own learning speed is bounded by how fast default labels mature.
+Section~\ref{sec:related} reviews related work.
+Sections~\ref{sec:data} and~\ref{sec:method} describe the data and methods, Section~\ref{sec:results} the results, Section~\ref{sec:limits} their limits and Section~\ref{sec:implications} the implications.
+
+\input{../sections/related.tex}
+\input{../sections/data.tex}
+\input{../sections/method.tex}
+\section{Results}\label{sec:results}
+\input{../sections/results_lag.tex}
+\input{../sections/results_psi.tex}
+\input{../sections/results_rank.tex}
+\input{../sections/results_ecl.tex}
+\input{../sections/limitations.tex}
+
+\section{Implications for non-bank intermediation}\label{sec:implications}
+\paragraph{Learning speed is bounded by label maturation.}
+A month-12 default signal is knowable only 18 months after the issue quarter ends (Section~\ref{sec:lag}).
+Under the stricter window the alarm fires as soon as the deterioration is observable.
+Under the reference window the monitor adds about 6 months.
+Between 461,435 and 687,800 loans were written while the evidence matured, and the investors who funded them bore the losses.
+
+\paragraph{Faster evidence is less specific.}
+The platform's month-by-month delinquency history flagged the 2015 and early-2016 vintages in October 2016~\citep{lc2016investorletter}.
+That was about 8 months before our first month-12 alarm.
+A month-6 default signal is the faster label available in the public file.
+Its pre-registered confirmatory test on 60-month loans failed.
+It caught all 9 deteriorated quarters, yet stayed quiet in only 4 of 6 healthy ones.
+An early label mixes the timing of default with its level.
+An intermediary that acts on it needs a rule written before the data arrive.
+
+\paragraph{Validation and refits should respect what was knowable.}
+Out-of-time validation that uses labels matured after the decision date overstates the ranking a lender could have had (Section~\ref{sec:rank-level}).
+Refitting on knowable outcomes widened the loss shortfall (Section~\ref{sec:ecl}).
+Funders who rely on a platform's loss forecasts should ask which outcomes the forecast could have seen.
+
+\section{Conclusion}\label{sec:conclusion}
+A non-bank lender's view of its own credit quality lags the loans it writes.
+Dated point in time, a label-based alarm comes 17 to 26 months after the first deteriorated loans, depending on the reference window.
+Under the stricter window the lag is the time labels need to mature.
+Faster evidence exists, but it is less specific, and refits on knowable outcomes can make loss forecasts worse.
+The lending done while evidence matures is the price of this information friction.
+
+\section*{Data and code availability}
+Code, aggregate results and the pre-registration record are available at \url{https://github.com/Natpaphonnn/LendingClub-Credit-Risk}.
+Row-level data are not redistributed.
+
+\input{../sections/appendix.tex}
+
+\section*{Use of AI tools}
+AI tools assisted with code and editing. The author is responsible for all content.
+
+\bibliographystyle{plainnat}
+{\raggedright\bibliography{../references}}
+
+\end{document}
