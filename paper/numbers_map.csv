@@ -1,0 +1,32 @@
+claim,value in paper,source file,line/key,commit
+Reference/development training period of the champion (2012-09..2013-12),2012--13,reports/phase1/monitoring.md,"has(""Reference = train window (2012-09..2013-12)"", ""2012--13"")",dde83f6
+As-of model decision date,31 December 2014,reports/phase4/asof_model.md,"has(""decision date 2014-12-31"", ""31 December 2014"")",0077c7f
+A/E horizon: defaults by month 12,12,reports/phase4/asof_model.md,"has(""A/E12 = Σ bad12 / Σ PD12"", ""12"")",0077c7f
+A/E amber threshold (pre-registered),1.10,reports/phase1/monitoring.md,"has(""A/E >1.10 AMBER"", ""1.10"")",dde83f6
+A/E red threshold (pre-registered),1.25,reports/phase1/monitoring.md,"has("">1.25 RED"", ""1.25"")",dde83f6
+"First amber (yellow) vintage, as-of model",2015Q4,reports/phase4/asof_model.json,"d[""first_amber""][""issue_q""]",0077c7f
+"First amber knowable, as-of model",June 2017,reports/phase4/asof_model.json,"month(d[""first_amber""][""knowable""])",0077c7f
+"First red vintage, as-of model",2016Q1,reports/phase4/asof_model.json,"d[""first_red""][""issue_q""]",0077c7f
+"First red knowable, as-of model",September 2017,reports/phase4/asof_model.json,"month(d[""first_red""][""knowable""])",0077c7f
+A/E12 knowable at issue-quarter end + 18 months,18,reports/phase4/asof_model.md,"has(""knowable at quarter end + 18 months"", ""18"")",0077c7f
+Truth window (i) start,2012-09,reports/paper/alarm_lag_truth_windows.json,"d[""results""][0][""window""].split()[2].split("".."")[0]",bb0612e
+Truth window (i) end,2013-12,reports/paper/alarm_lag_truth_windows.json,"d[""results""][0][""window""].split()[2].split("".."")[1]",bb0612e
+Window (i): first deteriorated vintage,2015Q2,reports/paper/alarm_lag_truth_windows.json,"d[""results""][0][""first_worse_vintage""]",bb0612e
+Window (i): months from first worse vintage start to yellow alarm,26,reports/paper/alarm_lag_truth_windows.json,"str(d[""results""][0][""lag_months_start_to_yellow""])",bb0612e
+Window (i): months from truth-knowable to yellow alarm,6,reports/paper/alarm_lag_truth_windows.json,"str(d[""results""][0][""lag_months_truth_to_yellow""])",bb0612e
+Window (i): loans issued 2015Q2-2017Q2 (to yellow alarm),"687,800",reports/paper/alarm_lag_truth_windows.json,"f'{d[""results""][0][""loans_issued_2015Q2_to_2017Q2_(yellow)""]:,}'",bb0612e
+Truth window (ii) end (as-of development window 2012-09..2013-06),2013-06,reports/paper/alarm_lag_truth_windows.json,"d[""results""][1][""window""].split()[3].split("".."")[1]",bb0612e
+Window (ii): first deteriorated vintage,2016Q1,reports/paper/alarm_lag_truth_windows.json,"d[""results""][1][""first_worse_vintage""]",bb0612e
+Window (ii): months from first worse vintage start to yellow alarm,17,reports/paper/alarm_lag_truth_windows.json,"str(d[""results""][1][""lag_months_start_to_yellow""])",bb0612e
+Window (ii): months from truth-knowable to red alarm (0 = same month),0,reports/paper/alarm_lag_truth_windows.json,"str(d[""results""][1][""lag_months_truth_to_red""])",bb0612e
+Window (ii): loans issued 2016Q1-2017Q2 (to yellow alarm),"461,435",reports/paper/alarm_lag_truth_windows.json,"f'{d[""results""][1][""loans_issued_2016Q1_to_2017Q2_(yellow)""]:,}'",bb0612e
+"As-of minus reference Gini on OOT 2015 (x100), point",-3.76,reports/phase4/asof_model.json,"f'{100*d[""oot_delta_gini_asof_minus_M2""][""point""]:.2f}'",0077c7f
+"As-of minus reference Gini, 95% CI low",-4.05,reports/phase4/asof_model.json,"f'{100*d[""oot_delta_gini_asof_minus_M2""][""lo""]:.2f}'",0077c7f
+"As-of minus reference Gini, 95% CI high",-3.46,reports/phase4/asof_model.json,"f'{100*d[""oot_delta_gini_asof_minus_M2""][""hi""]:.2f}'",0077c7f
+Bootstrap CI level,95,reports/phase4/asof_model.md,"has(""95% bootstrap CI"", ""95"")",0077c7f
+"2015 vintage: realised / expected loss at origination (reference hazard, undiscounted)",1.18,reports/phase2/ecl_benchmark.json,"f'{d[""(a) reference A, undiscounted LGD""][""realised / predicted""]:.2f}'",dde83f6
+"2015 vintage: realised / expected loss, refit at 2014-12-31 (MOB 1-21 + reference tail; lower bound)",1.27,reports/phase2/ecl_benchmark.json,"f'{d[""(c) refit at 2014-12-31 as pre-registered (MOB 1–21) + reference tail, discounted LGD (k=12)""][""realised / predicted""]:.2f}'",dde83f6
+Early-warning signal horizon: defaults by month 6,6,reports/phase4/mob6_60m_test.md,"has(""MOB-6"", ""6"")",0077c7f
+Month-6 test: healthy quarters correctly quiet (true negatives),4,reports/phase4/mob6_60m_test.json,"str(d[""results""][""M2""][""tn""])",0077c7f
+Month-6 test: healthy (truth no) quarters,6,reports/phase4/mob6_60m_test.json,"str(d[""results""][""M2""][""n_truth_no""])",0077c7f
+Month-6 test: pre-registered specificity criterion,80,reports/phase4/mob6_60m_test.md,"has(""specificity ≥ 0.80"", ""80"")",0077c7f

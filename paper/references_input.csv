@@ -1,0 +1,44 @@
+key,doi,url,title,year,first_author
+yurdakul2020psi,10.21314/JRMV.2020.227,,Statistical properties of the population stability index,2020,Yurdakul
+dupisanie2020psi,10.5784/36-1-678,,On testing the hypothesis of population stability for credit risk scorecards,2020,du Pisanie
+taplin2019pai,10.3390/risks7020053,,The Population Accuracy Index: A New Measure of Population Stability for Model Monitoring,2019,Taplin
+siddiqi2006,10.1002/9781119201731,,Credit Risk Scorecards,2012,Siddiqi
+thomas2017,10.1137/1.9781611974560,,Credit Scoring and Its Applications,2017,Thomas
+gama2014drift,10.1145/2523813,,A survey on concept drift adaptation,2014,Gama
+morenotorres2012shift,10.1016/j.patcog.2011.06.019,,A unifying view on dataset shift in classification,2012,Moreno-Torres
+kelly1999drift,10.1145/312129.312285,,The impact of changing populations on classifier performance,1999,Kelly
+pavlidis2012adaptive,10.1057/jors.2012.15,,Adaptive consumer credit classification,2012,Pavlidis
+hand2006illusion,10.1214/088342306000000060,,Classifier technology and the illusion of progress,2006,Hand
+lessmann2015benchmark,10.1016/j.ejor.2015.05.030,,Benchmarking state-of-the-art classification algorithms for credit scoring: An update of research,2015,Lessmann
+castermans2010backtest,10.1057/jors.2009.69,,An overview and framework for PD backtesting and benchmarking,2010,Castermans
+blochlinger2011gof,10.1287/mnsc.1100.1283,,A New Goodness-of-Fit Test for Event Forecasting and Its Application to Credit Defaults,2011,Blöchlinger
+tasche2008validation,10.1016/B978-075068158-2.50014-7,,Validation of internal rating systems and PD estimates,2008,Tasche
+bcbs2005wp14,,https://www.bis.org/publ/bcbs_wp14.htm,Studies on the Validation of Internal Rating Systems,2005,
+sr1107,,https://web.archive.org/web/2025/https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm,Guidance on Model Risk Management,2011,
+sr2602,,https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm,Revised Guidance on Model Risk Management,2026,
+ifrs9,,https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/,IFRS 9 Financial Instruments,2014,
+bcbs2015ecl,,https://www.bis.org/bcbs/publ/d350.htm,Guidance on credit risk and accounting for expected credit losses,2015,
+esrb2017ifrs9,,https://www.esrb.europa.eu/news/pr/date/2017/html/esrb.pr170717.en.html,Financial stability implications of IFRS 9,2017,
+kruger2018provisioning,10.1016/j.jfs.2018.02.009,,The impact of loan loss provisioning on bank capital requirements,2018,Krüger
+breeden2020cecl,10.21314/JCR.2020.258,,Current expected credit loss procyclicality: it depends on the model,2020,Breeden
+deng2000mortgage,10.1111/1468-0262.00110,,"Mortgage Terminations, Heterogeneity and the Exercise of Mortgage Options",2000,Deng
+stepanova2002survival,10.1287/opre.50.2.277.426,,Survival Analysis Methods for Personal Loan Data,2002,Stepanova
+beatty2011delay,10.1016/j.jacceco.2011.02.002,,Do delays in expected loss recognition affect banks' willingness to lend?,2011,Beatty
+croushore2001realtime,10.1016/S0304-4076(01)00072-0,,A real-time data set for macroeconomists,2001,Croushore
+breeden2007dual,10.1016/j.csda.2007.01.023,,Modeling data with multiple time dimensions,2007,Breeden
+serranocinca2015p2p,10.1371/journal.pone.0139427,,Determinants of Default in P2P Lending,2015,Serrano-Cinca
+emekter2015p2p,10.1080/00036846.2014.962222,,Evaluating credit risk and loan performance in online Peer-to-Peer (P2P) lending,2015,Emekter
+jagtiani2019altdata,10.1111/fima.12295,,The roles of alternative data and machine learning in fintech lending: Evidence from the LendingClub consumer platform,2019,Jagtiani
+croux2020fintech,10.1016/j.jebo.2020.03.016,,Important factors determining Fintech loan default: Evidence from a lendingclub consumer platform,2020,Croux
+malekipirbazari2015rf,10.1016/j.eswa.2015.02.001,,Risk assessment in social lending via random forests,2015,Malekipirbazari
+li2023competing,10.1016/j.ejor.2022.08.013,,The profitability of online loans: A competing risks analysis on default and prepayment,2023,Li
+hughes2022efficiency,10.1186/s40854-021-00326-1,,Consumer lending efficiency: commercial banks versus a fintech lender,2022,Hughes
+dimaggio2021fintech,10.1093/rfs/hhaa142,,Fintech Borrowers: Lax Screening or Cream-Skimming?,2021,Di Maggio
+chava2021marketplace,10.1016/j.jfineco.2021.06.005,,Impact of marketplace lending on consumers' future borrowing capacities and borrowing outcomes,2021,Chava
+balyuk2023fintech,10.1287/mnsc.2022.4319,,FinTech Lending and Bank Credit Access for Consumers,2023,Balyuk
+deroure2022p2p,10.1093/rcfs/cfab026,,P2P Lenders versus Banks: Cream Skimming or Bottom Fishing?,2022,de Roure
+shoeibi2026audit,,https://arxiv.org/abs/2609.16102,A Decision-Support Audit Protocol for Supervision Drift in Proxy-Labeled Credit-Risk Prediction,2026,Shoeibi
+solozobov2026labelfree,,https://arxiv.org/abs/2604.17836,Label-Free Detection of Governance Evidence Degradation in Risk Decision Systems,2026,Solozobov
+rahman2026deployment,,https://arxiv.org/abs/2604.02351,Modeling and Controlling Deployment Reliability under Temporal Distribution Shift,2026,Rahman
+gh_omercan4,,https://github.com/Omercan4/credit-risk-scorecard,credit-risk-scorecard,2026,
+gh_3jsaunders1,,https://github.com/3JSaunders1/credit-default-model,credit-default-model,2026,
