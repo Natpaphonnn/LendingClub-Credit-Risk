@@ -36,7 +36,7 @@ LendingClub investor letter: credit policy tightened in April 2016 (quoted),Apri
 Month-6 test: deteriorated quarters caught (true positives),9,reports/phase4/mob6_60m_test.json,"str(d[""results""][""M2""][""tp""])",0077c7f
 Month-6 confirmatory test population: 60-month loans,60,reports/phase4/mob6_60m_test.md,"has(""Confirmatory MOB-6 A/E test on 60-month loans"", ""60"")",0077c7f
 LendingClub investor letter exhibit number,99.1,https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm,"has(""Exhibit 99.1"", ""99.1"")","external (SEC EDGAR, accessed 2026-11-27)"
-Access date of the SEC filing (recorded in the verified reference list),27 November 2026,paper/references_manual.csv,"has(""read 2026-11-27"", ""27 November 2026"")",4bfb5a8
+Access date of the SEC filing (recorded in the verified reference list),27 November 2026,paper/references_manual.csv,"has(""read 2026-11-27"", ""27 November 2026"")",dab97e0
 Accepted loans with a valid issue date in the file,"2,260,668",reports/audit/audit_tables.md,"md(""Accepted file — basics"", ""rows with valid issue_d (loans)"", ""value"")",4f0a078
 Loans excluded as outside the credit policy (Fully Paid + Charged Off),"2,749",reports/audit/audit_tables.md,"f'{int(md(""loan_status — overall"", ""Does not meet the credit policy. Status:Fully Paid"", ""n"")) + int(md(""loan_status — overall"", ""Does not meet the credit policy. Status:Charged Off"", ""n"")):,}'",4f0a078
 Sample: 36-month individual loans,36,reports/quality/leakage_split_proof.md,"has(""36m Individual"", ""36"")",4f0a078
