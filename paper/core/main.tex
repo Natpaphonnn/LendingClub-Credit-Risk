@@ -270,7 +270,7 @@ Table~\ref{tab:lag} reports both windows, and Figure~\ref{fig:timeline} places t
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../figures/fig_timeline.pdf}
-\caption{The alarm on a calendar. The as-of model's month-12 actual-to-expected ratio is plotted at the month each value became knowable, 18 months after its issue quarter ends. Black dotted lines mark the first day of the first deteriorated vintage under truth window (i) and window (ii). The orange dotted line marks LendingClub's investor letter of 14 October 2016, which drew on delinquency data that the public file does not contain. Dashed lines: amber (1.10) and red (1.25). Sources: \texttt{reports/phase4/asof\_model.json}, \texttt{reports/paper/alarm\_lag\_truth\_windows.json}; \citet{lc2016investorletter}.}
+\caption{The alarm on a calendar. The as-of model's month-12 actual-to-expected ratio is plotted at the month each value became knowable, 18 months after its issue quarter ends. Black dotted lines mark the first day of the first deteriorated vintage under truth window (i) and window (ii). Arrows give the months and the loans written from the start of the first deteriorated vintage to the first (amber) alarm under each window. The orange dotted line marks LendingClub's investor letter of 14 October 2016, which drew on delinquency data that the public file does not contain. Dashed lines: amber (1.10) and red (1.25). Sources: \texttt{reports/phase4/asof\_model.json}, \texttt{reports/paper/alarm\_lag\_truth\_windows.json}; \citet{lc2016investorletter}.}
 \label{fig:timeline}
 \end{figure}
 
@@ -297,7 +297,7 @@ Changing the default definition to the third or fourth missed instalment leaves 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../figures/fig_ecl.pdf}
-\caption{Expected-loss back-test of the 2015 vintage (illustrative, IFRS~9-style). (a)~Expected loss at origination from the reference hazard, undiscounted, against realised net principal loss, by issue quarter. (b)~Realised over expected loss by risk band, the quintiles of the champion PD on the development sample. Source: \texttt{reports/phase2/ecl.md}.}
+\caption{Expected-loss back-test of the 2015 vintage (illustrative, IFRS~9-style). (a)~Expected loss at origination from the reference hazard, undiscounted, against realised net principal loss, by issue quarter. (b)~Realised over expected loss by risk band, the fifths of the champion PD on the development sample. As in Figure~\ref{fig:psi-bands}, bands run from the riskiest fifth to the safest fifth. Source: \texttt{reports/phase2/ecl.md}.}
 \label{fig:ecl}
 \end{figure}
 
