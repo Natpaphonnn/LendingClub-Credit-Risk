@@ -1,0 +1,86 @@
+{
+ "amendment": "notes/12_prereg_amendment_paper.md (A1)",
+ "status": "descriptive, added for the paper",
+ "results": [
+  {
+   "window": "(i) reference 2012-09..2013-12",
+   "window_MOB12_rate": 0.03858869930028504,
+   "threshold_1.2x": 0.04630643916034204,
+   "first_worse_vintage": "2015Q2",
+   "first_worse_rate": 0.0469621002,
+   "first_worse_start": "2015-04",
+   "first_worse_truth_knowable": "2016-12",
+   "deteriorated_quarters": [
+    "2015Q2",
+    "2015Q4",
+    "2016Q1",
+    "2016Q2",
+    "2016Q3",
+    "2016Q4",
+    "2017Q1",
+    "2017Q2",
+    "2017Q3"
+   ],
+   "yellow_alarm_knowable": "2017-06",
+   "lag_months_start_to_yellow": 26,
+   "lag_months_truth_to_yellow": 6,
+   "loans_issued_2015Q2_to_2017Q2_(yellow)": 687800,
+   "red_alarm_knowable": "2017-09",
+   "lag_months_start_to_red": 29,
+   "lag_months_truth_to_red": 9,
+   "loans_issued_2015Q2_to_2017Q3_(red)": 768328
+  },
+  {
+   "window": "(ii) as-of development 2012-09..2013-06 (train + validation, n-weighted)",
+   "window_MOB12_rate": 0.040873177486356604,
+   "threshold_1.2x": 0.049047812983627925,
+   "first_worse_vintage": "2016Q1",
+   "first_worse_rate": 0.0536408999,
+   "first_worse_start": "2016-01",
+   "first_worse_truth_knowable": "2017-09",
+   "deteriorated_quarters": [
+    "2016Q1",
+    "2016Q2",
+    "2016Q3",
+    "2016Q4",
+    "2017Q1",
+    "2017Q2",
+    "2017Q3"
+   ],
+   "yellow_alarm_knowable": "2017-06",
+   "lag_months_start_to_yellow": 17,
+   "lag_months_truth_to_yellow": -3,
+   "loans_issued_2016Q1_to_2017Q2_(yellow)": 461435,
+   "red_alarm_knowable": "2017-09",
+   "lag_months_start_to_red": 20,
+   "lag_months_truth_to_red": 0,
+   "loans_issued_2016Q1_to_2017Q3_(red)": 541963
+  },
+  {
+   "window": "(ii-t) as-of train only 2012-09..2013-03",
+   "window_MOB12_rate": 0.04143899186906847,
+   "threshold_1.2x": 0.049726790242882166,
+   "first_worse_vintage": "2016Q1",
+   "first_worse_rate": 0.0536408999,
+   "first_worse_start": "2016-01",
+   "first_worse_truth_knowable": "2017-09",
+   "deteriorated_quarters": [
+    "2016Q1",
+    "2016Q2",
+    "2016Q3",
+    "2016Q4",
+    "2017Q1",
+    "2017Q2",
+    "2017Q3"
+   ],
+   "yellow_alarm_knowable": "2017-06",
+   "lag_months_start_to_yellow": 17,
+   "lag_months_truth_to_yellow": -3,
+   "loans_issued_2016Q1_to_2017Q2_(yellow)": 461435,
+   "red_alarm_knowable": "2017-09",
+   "lag_months_start_to_red": 20,
+   "lag_months_truth_to_red": 0,
+   "loans_issued_2016Q1_to_2017Q3_(red)": 541963
+  }
+ ]
+}

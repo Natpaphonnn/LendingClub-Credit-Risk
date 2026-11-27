@@ -16,16 +16,34 @@ None of these is a journal article, working-paper series entry, or conference pr
 counts as unpublished for both venues. Both venues forbid submitting work published or (conditionally) accepted at a journal: nothing is.
 FIRN eligibility of independent researchers and of this point was asked by email (Nat, 2026-11-27) — wait for the reply before FIRN submission.
 
+## Public statements that the paper words more precisely (posts are NOT edited; Nat decides on any correction)
+Checked against notes/07_article_draft.md (the text published on Medium — Nat to confirm no later edits on Medium), the demo
+(reports/demo_screens/demo_text.txt) and the cover image. The LinkedIn post text is not in the repo (Nat to check it).
+
+| Public statement | Where | Paper wording | Severity |
+|---|---|---|---|
+| A/E by month 12 "climbed from 0.93 … to 1.46" | Medium §7 | Reference model (labels matured ~2017, look-ahead): from 0.93 (2014Q1), peaked at 1.46 (2016Q3), ended at 1.41 (2017Q3). Point-in-time (as-of) model: 1.02 → max 1.41 | imprecise (model not named; peak read as endpoint) |
+| "1.46× expectation … at the worst vintage (2016Q3)" | demo, cover | same as above — correct as a peak, but the model is the look-ahead reference | minor |
+| PSI "at or below 0.06" / "max 0.057" for the champion; scorecard amber in 2018 because applicants improved | Medium §8, demo, cover | correct for the champion; paper adds the as-of model's max 0.075 and keeps the scorecard amber (0.11–0.12) | accurate; paper adds detail |
+| "$232 million predicted vs $274 million realised (1.18×)"; lifetime ECL "$201 million" | Medium §10 | already distinguished in the article ($232.4m = undiscounted expected loss at origination, backtest basis; $200.6m = lifetime ECL). No "$232M lifetime ECL" statement found | accurate |
+| "26 months after the first worse loans … 687,800 loans booked meanwhile" | demo, cover | true under truth window (i) (2012-09..2013-12). Under the as-of model's own development window (ii) the first worse vintage is 2016Q1: yellow 17 months, red 20 months after it started; red fires the month that vintage's outcome becomes knowable; 461,435 loans to the yellow alarm (reports/paper/alarm_lag_truth_windows.md) | incomplete (one window shown as the answer) |
+| "about two years after the first worse loans" (with the 1.2× definition and "18 months of that is the observation window") | Medium §8 | as above; the article states the definition but not window (ii) | incomplete |
+
 ## Milestones
 | Date | Milestone | Status |
 |---|---|---|
 | 27 Nov | branch paper-2026; venues note committed (375cfd1) | done |
-| 29 Nov | Step 0 inventory + mismatches (notes/paper_inventory.md) | done 27 Nov — 12 flags, decisions needed |
-| 2 Dec | Step 1 related work + novelty verdict | not started |
+| 29 Nov | Step 0 inventory + mismatches (notes/paper_inventory.md) | done 27 Nov; Nat decided F1–F12 the same day |
+| 2 Dec | Step 1 related work + novelty verdict | in progress |
 | 8 Dec | core draft | — |
 | 13 Dec | both venue versions + figures | — |
 | 16 Dec | review round; gates a–f | — |
 | 17 Dec | FREEZE | — |
 
-## Decisions needed from Nat
-- See notes/paper_inventory.md §F (F2, F3, F4, F5 change headline wording).
+## Decisions (Nat, 2026-11-27)
+- Remote branch paper-2026 deleted; work locally; push nothing from paper-2026 until Nat says so after the freeze.
+- F2: drift size from the champion (named, look-ahead stated; "peaked at 1.46 (2016Q3) and ended at 1.41"); timing from as-of only; both in one table.
+- F3: "no PSI alarm on the monitored score; the one amber reading reflects improving borrowers"; table of max PSI per score.
+- F4: option (a) — PREREG amendment A1 (af84b16) then descriptive lag under both truth windows; report both; Nat sees numbers + wording first.
+- F5: $232.4m = undiscounted expected loss at origination (backtest basis); $200.6m = lifetime ECL; say what each ratio compares.
+- F1, F6–F12: as proposed in notes/paper_inventory.md.
