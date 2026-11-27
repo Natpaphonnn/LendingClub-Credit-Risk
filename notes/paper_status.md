@@ -83,6 +83,16 @@ Gate d passes when all four hold for every paper/**/main.tex:
   or verbatim SEC quotations.
 - Appendix full tables: monitoring table moved from §5.2 to Appendix B (it duplicated Figures 1b/2a); added band table, ECL by quarter
   and band, and the full numbers table (generated from numbers_map.csv). Page count 21 (main text ≈ 11).
-- **Open for Nat:** Appendix A cites commit af84b16 (amendment A1), which exists only on the local branch paper-2026. Reviewers can verify
-  it only after Nat authorises a push (after the freeze). Option: push the branch at submission time, or describe A1 as "dated, to be
-  published with the paper".
+- ~~Open for Nat: af84b16 only on the local branch~~ → decided (below).
+
+## Decision: publishing the amendment (Nat, 2026-11-27) — option 1, at the FREEZE
+- On 17 Dec, after Nat's final read and **only after Nat's explicit go**: push branch paper-2026 and an annotated tag `prereg-A1` → af84b16.
+- "Original PREREG tag": none exists (no tags locally or on the remote, checked 2026-11-27). Proposal for Nat at the freeze: annotated tags
+  `prereg-phase1` → 652b889, `prereg-phase2` → 1203ada, `prereg-E1-E5` → 4562602 (all three commits are already on the public main);
+  create only if Nat agrees.
+- Before any push: audit the branch history (no data files, no PDFs from paper/sources_private/, no secrets, no absolute paths) and write
+  the result to notes/push_audit.md.
+- Paper (Appendix A and every venue version that keeps the link): cite the tag URL
+  https://github.com/Natpaphonnn/LendingClub-Credit-Risk/tree/prereg-A1 and state that commit dates are recorded by the author; the
+  amendment's content and order can be checked from the history. The URL resolves only after the 17 Dec push → freeze checklist item.
+- AsianFA version (later, double-blind): remove the GitHub link and the author name; write "repository link withheld for blind review".

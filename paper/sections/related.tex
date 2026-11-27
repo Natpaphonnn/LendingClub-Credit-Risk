@@ -1,0 +1,44 @@
+% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
+\section{Related work}\label{sec:related}
+\paragraph{Stability indices and drift.}
+The population stability index (PSI) compares the distribution of a score between a development sample and a later sample~\citep{yurdakul2020psi,szepannek2022rpackages}.
+Practice uses fixed lines at 0.10 and 0.25, which have no stated error rates~\citep{yurdakul2020psi}.
+Several papers criticise the index and propose tests or alternatives~\citep{dupisanie2020psi,taplin2019pai}.
+A broader literature separates covariate shift from concept drift, a change in the link between inputs and outcome~\citep{morenotorres2012shift,gama2014drift}.
+Credit scoring has long treated population drift as a central problem~\citep{kelly1999drift,pavlidis2012adaptive,hand2006illusion}.
+Recent work on LendingClub data finds that ranking stays stable while the probability scale drifts~\citep{shoeibi2026audit}.
+It also shows that label-free proxies cannot see pure concept drift~\citep{solozobov2026labelfree}, and it tracks calibration over deployment windows~\citep{rahman2026deployment}.\footnote{Two informal, non-peer-reviewed projects on the same data reach similar descriptive conclusions (\url{https://github.com/Omercan4/credit-risk-scorecard}; \url{https://github.com/3JSaunders1/credit-default-model}; accessed 27 November 2026). One of them dates each alarm at the month it becomes known. Neither restricts the model's information set, measures lag from the first deteriorated vintage, or varies the truth window.}
+We take these findings as given and do not claim them as new.
+
+\paragraph{Back-testing and validation.}
+Supervisory guidance separates the validation of discrimination from that of calibration~\citep{bcbs2005wp14}.
+Calibration tests and their weakness under correlated defaults are reviewed by \citet{tasche2008validation}; \citet{blochlinger2011gof} split calibration into level and shape.
+\citet{castermans2010backtest} combine calibration, discrimination and stability into a traffic-light framework.
+Benchmarks of scoring models focus on discrimination~\citep{lessmann2015benchmark}.
+Our results fit the level-versus-shape split: the shape holds and the level fails.
+
+\paragraph{Timing, label delay and point-in-time evaluation.}
+\citet{gandy2012monitoring} studies how fast monitoring schemes detect portfolio changes, using simulation.
+Work on streaming credit models notes that labels arrive late~\citep{gao2022delayed,gao2022icnsc}; \citet{dasari2026retrain} lists label delay as an open problem.
+Vintage analysis is a standard early-warning tool~\citep{siarka2011vintage,breeden2007dual}.
+Real-time macroeconomic data sets show how results change when only contemporaneous data are used~\citep{croushore2001realtime}.
+Recent work stresses outcome maturity in credit evaluation~\citep{sufian2026policy}.
+Common practice still orders loans by funding date and uses their final outcomes~\citep{digalakis2025challenger}.
+We did not find a study that measures this lag on real data. By lag we mean the time from the first deteriorated vintage to a label-based alarm.
+The model's information set is restricted to the decision date.
+
+\paragraph{Expected credit loss.}
+IFRS~9 requires a forward-looking expected credit loss~\citep{ifrs9,bcbs2015ecl}.
+Its cyclical effects and modelling risks are debated~\citep{esrb2017ifrs9,kruger2018provisioning,breeden2020cecl}, and delayed loss recognition matters for lending~\citep{beatty2011delay}.
+Survival models describe the timing of default on personal loans~\citep{stepanova2002survival}, and lifetime models treat prepayment as a competing risk~\citep{deng2000mortgage,li2023competing}.
+We add a back-test of a lifetime expected loss against realised loss, with the model refitted on knowable outcomes.
+
+\paragraph{Marketplace lending.}
+Studies of LendingClub explain default with grades and borrower data~\citep{serranocinca2015p2p,emekter2015p2p,croux2020fintech,malekipirbazari2015rf}.
+The relationship between LendingClub grades and FICO scores weakened over vintages~\citep{jagtiani2019altdata}.
+Other work reports improving lending efficiency at LendingClub~\citep{hughes2022efficiency}.
+Efficiency is a frontier measure, not the calibration of a fixed model.
+Household-finance studies find that fintech borrowers default more and re-lever after origination~\citep{dimaggio2021fintech,chava2021marketplace}.
+Many borrowers use marketplace loans to repay revolving debt~\citep{balyuk2023fintech}, and P2P lenders serve riskier borrowers than banks~\citep{deroure2022p2p}.
+These mechanisms may drive the drift we observe, but our data cannot test them.
+

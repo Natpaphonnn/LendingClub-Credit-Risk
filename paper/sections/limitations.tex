@@ -1,0 +1,33 @@
+% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
+\section{Robustness and limitations}\label{sec:limits}
+\paragraph{What the data can and cannot show.}
+The data come from one US marketplace lender and cover accepted loans only, so every model inherits LendingClub's screening.
+Thai and other bank portfolios differ in products, data and regulation.
+The public file has a final loan-status snapshot, not the month-by-month delinquency history the lender saw.
+Default months are therefore approximate (last payment plus one month), and signal dates assume a 6-month charge-off lag.
+Results cover 36-month individual loans; joint applications, a growing share after 2017, are excluded.
+
+\paragraph{Monitoring design.}
+The A/E and PSI lines are industry conventions, not optimised thresholds, and the deterioration line is arbitrary.
+The month-12 alarm and the deterioration truth share a numerator.
+The alarm is therefore close to a restatement of the truth.
+This is why the lag is mostly label maturation.
+The first deteriorated vintage depends on the reference window; we report both windows and do not choose.
+The champion's series carries look-ahead, so all timing statements use the as-of model.
+
+\paragraph{Statistics.}
+Bootstrap intervals resample loans independently and ignore clustering by issue period; for level metrics they are too narrow.
+The month-6 test has only 6 healthy quarters.
+Its failure shows that specificity is not demonstrated, not that it is low.
+
+\paragraph{Expected loss.}
+The ECL is an illustration under IFRS~9 principles, not a compliant allowance.
+It has no forward-looking component, because a pre-registered macroeconomic link failed its test.
+The refit result is a lower bound and rests on a design change forced by a bug.
+Loss given default is pooled; recoveries for the latest defaults may be incomplete.
+
+\paragraph{Causality.}
+Nothing here identifies why repayment deteriorated.
+LendingClub attributed it to rising consumer indebtedness~\citep{lc2016investorletter}; household-finance studies suggest re-leveraging after origination~\citep{dimaggio2021fintech}.
+Our design cannot separate these explanations.
+

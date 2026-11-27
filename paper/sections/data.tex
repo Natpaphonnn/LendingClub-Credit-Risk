@@ -1,0 +1,26 @@
+% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
+\section{Data}\label{sec:data}
+We use the public LendingClub loan file on Kaggle, compiled by Nathan George.
+It covers loans issued from June 2007 to December 2018.\footnote{Data: LendingClub, via the Kaggle dataset ``All Lending Club loan data'' by Nathan George (wordsforthewise). The paper publishes code and aggregates only; no row-level data are shared.}
+The file holds 2,260,668 accepted loans and reflects payments up to about March 2019.
+These are US consumer loans from one marketplace lender.
+LendingClub did not report under IFRS~9 or its Thai equivalent, TFRS~9.
+Our expected-loss figures are a principle-based illustration, not a reconstruction of any lender's allowance.
+
+We keep 36-month loans to individual applicants that met LendingClub's credit policy.
+This removes 2,749 loans from 2007--2010 marked as outside the policy.
+Sixty-month loans enter only the confirmatory early-warning test (Section~\ref{sec:method}).
+A loan is bad if it is charged off or in default and good if it is fully paid.
+Features are application-time fields only; post-origination fields and LendingClub's own grade are excluded from the models.
+
+All splits follow issue time (Table~\ref{tab:samples}).
+The reference models are developed on loans issued from September 2012 to December 2013.
+They are validated on 2014 and tested out of time on 2015.
+Monitoring covers vintages from 2014Q1 to 2018Q4.
+We date every signal at the first month it could have been known.
+A stability index is known at the end of the issue quarter.
+A month-12 default rate is known 18 months after the issue quarter ends.
+This is 12 months on book plus 6 months for a default to be charged off.
+
+\input{../tables/tab_samples.tex}
+

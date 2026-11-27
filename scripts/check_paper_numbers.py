@@ -26,6 +26,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from texexpand import expand  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "paper" / "numbers_map.csv"
 fails, warns = [], []
@@ -97,9 +100,9 @@ for r in rows:
         fails.append(f"MAP  {claim}: {e}")
     allowed.update(tokens(val))
 
-texs = [Path(a).resolve() for a in sys.argv[1:]] or sorted((ROOT / "paper").glob("**/main.tex"))
+texs = [Path(a).resolve() for a in sys.argv[1:]] or sorted(p for p in (ROOT / "paper").glob("*/main.tex"))
 for tex in texs:
-    body = tex.read_text()
+    body = expand(tex)                                                         # venue main.tex + shared sections
     body = re.sub(r"(?<!\\)%.*", "", body)                                     # comments
     body = body.split("\\begin{document}", 1)[-1]                               # preamble options
     body = re.sub(r"\\(cite[tp]?|ref|label|eqref|url|href|bibliography|bibliographystyle|includegraphics|input)\*?(\[[^\]]*\])*\{[^}]*\}", "", body)

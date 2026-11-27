@@ -1,4 +1,4 @@
-"""Build paper/core/references.bib for the keys cited in paper/**/main.tex.
+"""Build paper/references.bib for the keys cited in paper/**/main.tex.
 DOI references: BibTeX from doi.org content negotiation (Crossref metadata), key replaced by ours; URL-only references:
 paper/references_manual.bib. Every cited key must be VERIFIED in paper/references_verified.csv, or the build fails.
 Usage: python3 scripts/make_bib.py
@@ -9,9 +9,12 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from texexpand import expand  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-cited = sorted({k.strip() for tex in (ROOT / "paper").glob("**/main.tex")
-                for m in re.findall(r"\\cite[tp]?\{([^}]*)\}", re.sub(r"(?<!\\)%.*", "", tex.read_text())) for k in m.split(",")})
+cited = sorted({k.strip() for tex in (ROOT / "paper").glob("*/main.tex")
+                for m in re.findall(r"\\cite[tp]?\{([^}]*)\}", re.sub(r"(?<!\\)%.*", "", expand(tex))) for k in m.split(",")})
 ver = {r["key"]: r for r in csv.DictReader((ROOT / "paper" / "references_verified.csv").open())}
 manual = (ROOT / "paper" / "references_manual.bib").read_text()
 man_keys = set(re.findall(r"@\w+\{([^,]+),", manual))
@@ -38,5 +41,5 @@ for b in bad:
     print("FAIL", b)
 if bad:
     sys.exit(1)
-(ROOT / "paper" / "core" / "references.bib").write_text("\n".join(out))
+(ROOT / "paper" / "references.bib").write_text("\n".join(out))
 print(f"wrote {len(cited)} entries")

@@ -1,0 +1,28 @@
+% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
+\subsection{Expected-loss shortfall and the refit result}\label{sec:ecl}
+For the 2015 vintage the illustrative lifetime ECL at origination is \$200.6m, and the 12-month ECL is \$99.6m (Table~\ref{tab:ecl}).
+The back-test compares like with like: expected loss at origination without discounting, \$232.4m, against realised net principal loss of \$273.8m.
+Realised loss is 1.18 times the expected loss, so the model misses about 15\% of the realised loss.
+Some of the gap is structural.
+On its own development loans the model already sits at 1.03, because the scheduled balance understates exposure at default.
+The shortfall is largest for the safest borrowers: 1.44 in the safest band against 1.03 in the riskiest (Figure~\ref{fig:ecl} and Table~\ref{tab:ecl-detail}).
+
+A natural response is to refit on the latest data.
+We refit the hazard at 31 December 2014 on outcomes a lender could see by then.
+Realised loss becomes 1.27 times the refitted expected loss, wider than 1.18.
+Swapping in the as-of score and a knowable loss rate leaves it at 1.27.
+With a tail that is also knowable, it reaches 1.41.
+Over the months the refit identifies, the ratio is 1.33 against 1.19 for the reference model.
+The reason is simple: the outcomes knowable in 2014 come from vintages that performed better than 2015.
+A refit cannot learn about drift that has not yet happened.
+Changing the default definition to the third or fourth missed instalment leaves the ratio at 1.18 or 1.19.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig_ecl.pdf}
+\caption{Expected-loss back-test of the 2015 vintage (illustrative, IFRS~9-style). (a)~Expected loss at origination from the reference hazard, undiscounted, against realised net principal loss, by issue quarter. (b)~Realised over expected loss by risk band, the fifths of the champion PD on the development sample. As in Figure~\ref{fig:psi-bands}, bands run from the riskiest fifth to the safest fifth. Source: \texttt{reports/phase2/ecl.md}.}
+\label{fig:ecl}
+\end{figure}
+
+\input{../tables/tab_ecl.tex}
+

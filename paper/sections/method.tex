@@ -1,0 +1,47 @@
+% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
+\section{Method}\label{sec:method}
+\paragraph{Models and benchmarks.}
+The first model is a weight-of-evidence logistic scorecard.
+The second is a LightGBM model with monotone constraints, selected from a grid of 12 configurations by validation log loss.
+LendingClub's sub-grade serves as an external benchmark.
+A pre-registered rule makes the boosted model the champion if it beats the scorecard out of time.
+The gain must be at least 2.0 Gini points, with its interval above zero.
+For timing we build an as-of model with the same specification.
+It uses only outcomes known by June 2014, so a lender could have built it on 31 December 2014.
+Its label is default by month 12 (Table~\ref{tab:samples}).
+
+\paragraph{Metrics.}
+We report the Gini coefficient and the Kolmogorov--Smirnov statistic for ranking.
+For level, we report calibration-in-the-large: mean predicted PD minus the observed bad rate.
+Intervals come from 500 bootstrap resamples of loans.
+The monitoring signal is the month-12 actual-to-expected ratio (A/E) by issue quarter.
+The PSI compares each quarter's score distribution with the development sample over ten bands.
+
+\paragraph{Pre-registered monitoring rules.}
+A/E above 1.10 is amber (yellow) and above 1.25 is red.
+PSI at 0.10 or more is amber and at 0.25 or more is red.
+A vintage counts as deteriorated when its month-12 default rate is at least 1.2 times the rate of a reference window.
+The pre-registered window is the development period of the reference models.
+As a descriptive check added for this paper, we also use the as-of model's own development window.
+
+\paragraph{Expected loss.}
+A discrete-time competing-risks hazard model gives lifetime PD, with prepayment as the competing event~\citep{deng2000mortgage}.
+It is fitted on the development window, with the champion score as covariate.
+Loss given default is pooled from development-window defaults at 88.8\%, and exposure follows the scheduled amortising balance.
+We back-test the 2015 vintage: expected loss at origination, undiscounted, against realised net principal loss.
+The pre-registered refit re-estimates the hazard at 31 December 2014 on outcomes observed by June 2014.
+Those outcomes cover only the first 21 months on book, so later months borrow the reference hazard.
+The refit result is therefore a lower bound.
+This split by month was a deviation forced by a bug found in review and is reported as such.
+
+\paragraph{Early-warning test.}
+A month-6 version of the A/E signal was found by looking at the 36-month results, so it proves nothing there.
+We therefore pre-registered a confirmatory test on 60-month loans, which we had not analysed.
+The signal had to reach at least 80\% sensitivity and 80\% specificity across issue quarters.
+
+\paragraph{Pre-registration record.}
+The two main plans were committed before model fitting but first pushed after their results, so their order is self-attested.
+The extensions, which include the as-of model, the 60-month test and the refit, were pushed before any computation.
+The second truth window is a dated descriptive amendment.
+Appendix~\ref{app:prereg} lists the commits.
+
