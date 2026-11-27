@@ -30,6 +30,7 @@ for k in cited:
         bib = re.sub(r"month=([A-Za-z]{3})[A-Za-z]*", lambda m: "month=" + m.group(1).lower(), bib)   # BibTeX month macros
         bib = re.sub(r"(?<!\\)&", r"\\&", bib)                              # journal names such as "Statistics & Data Analysis"
         bib = re.sub(r",\s*url=\{http://dx\.doi\.org/[^}]*\}", "", bib)        # keep the DOI; \doi prints it as a link
+        bib = re.sub(r"year=\{?\d{4}\}?", "year={" + r["year"] + "}", bib)        # journal-issue year (Crossref may give online-first year)
         out.append(re.sub(r"^(@\w+\{)[^,]+,", lambda m: m.group(1) + k + ",", bib.strip(), count=1) + "\n")
     else:
         bad.append(f"{k}: URL-only and no manual entry")

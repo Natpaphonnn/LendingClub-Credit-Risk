@@ -79,8 +79,13 @@ def qpos(qs, ref):
     return [ref.index(q) for q in qs]
 
 
+ALARM_STYLE = {"amber": {"linewidth": 0.8, "linestyle": (0, (2, 2))},   # one style in every figure: red heavier than amber
+               "red": {"linewidth": 1.4, "linestyle": (0, (6, 2))}}
+
+
 def hline(ax, y, label, x=None, va="bottom", dy=0.0):
-    ax.axhline(y, color=INK2, linewidth=0.8, linestyle=(0, (4, 3)), zorder=2)
+    level = "red" if label.startswith("red") else "amber"
+    ax.axhline(y, color=INK2, zorder=2, **ALARM_STYLE[level])
     if label:
         ax.text(ax.get_xlim()[0] if x is None else x, y + dy, " " + label, color=INK2, fontsize=6.5, va=va, ha="left")
 

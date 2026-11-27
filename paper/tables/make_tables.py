@@ -20,6 +20,9 @@ SOURCES = {
     "lag": "reports/paper/alarm_lag_truth_windows.json",
     "ecl": "reports/phase2/ecl_benchmark.json",
     "selection": "reports/phase1/scorecard_selection.md",
+    "vintage": "reports/phase1/vintage.md",
+    "ecl_md": "reports/phase2/ecl.md",
+    "numbers_map": "paper/numbers_map.csv",
 }
 J = {k: json.loads((ROOT / v).read_text()) for k, v in SOURCES.items() if v.endswith(".json")}
 
@@ -111,6 +114,10 @@ def tab_monitoring():
                  "Sources: reports/phase1/monitoring.json; reports/phase4/asof_model.json.")
 
 
+def sgn(v):
+    return "0" if v == 0 else f"{v:+d}".replace("-", "$-$")
+
+
 def tab_alarm_lag():
     rows = []
     for r in J["lag"]["results"]:
@@ -119,8 +126,8 @@ def tab_alarm_lag():
         ly = [v for k, v in r.items() if k.startswith("loans_issued") and k.endswith("(yellow)")][0]
         lr = [v for k, v in r.items() if k.startswith("loans_issued") and k.endswith("(red)")][0]
         rows.append([nm, f"{100 * r['window_MOB12_rate']:.2f}", r["first_worse_vintage"], month(r["first_worse_truth_knowable"]),
-                     f"{r['lag_months_start_to_yellow']} / {r['lag_months_truth_to_yellow']:+d}".replace("-", "$-$"),
-                     f"{r['lag_months_start_to_red']} / {r['lag_months_truth_to_red']:+d}".replace("-", "$-$"), f"{ly:,}", f"{lr:,}"])
+                     f"{r['lag_months_start_to_yellow']} / {sgn(r['lag_months_truth_to_yellow'])}",
+                     f"{r['lag_months_start_to_red']} / {sgn(r['lag_months_truth_to_red'])}", f"{ly:,}", f"{lr:,}"])
     return table("Alarm lag of the as-of model under two truth windows (descriptive, added for the paper).", "tab:lag", ">{\\raggedright\\arraybackslash}p{4.2cm}rlllrrr",
                  r"Truth window & Rate m12 (\%) & First worse & Its outcome knowable & Yellow: lag / vs knowable & Red: lag / vs knowable & Loans to yellow & Loans to red",
                  rows,
@@ -154,8 +161,71 @@ def tab_ecl():
                  "Source: reports/phase2/ecl_benchmark.json.")
 
 
+def md_table(path, heading):
+    lines = (ROOT / path).read_text().splitlines()
+    i = next(k for k, line in enumerate(lines) if line.startswith("#") and heading in line)
+    tab = []
+    for line in lines[i + 1:]:
+        if line.startswith("|"):
+            tab.append([c.strip() for c in line.strip().strip("|").split("|")])
+        elif tab:
+            break
+    return [dict(zip(tab[0], r)) for r in tab[2:]]
+
+
+def tab_bands():
+    rows = []
+    for r in md_table(SOURCES["vintage"], "Cumulative default at MOB 12"):
+        if r["issue_q"] < "2012Q4" or r["B1@12"] == "nan":
+            continue
+        rows.append([r["issue_q"], f"{int(r['n']):,}"] + [f"{float(r[f'B{b}@12']):.2f}" for b in range(1, 6)] + [f"{float(r['all@12']):.2f}"])
+    return table("Default by month 12 (\\%) by issue quarter within five scorecard bands (all values behind Figure~\\ref{fig:psi-bands}b).",
+                 "tab:bands", "lrrrrrrr", r"Issued & Loans & Band 1 (riskiest) & Band 2 & Band 3 & Band 4 & Band 5 (safest) & All", rows,
+                 "Band cut points are scorecard-score fifths fixed on the development sample; band 1 is the riskiest fifth. "
+                 "Source: reports/phase1/vintage.md.")
+
+
+def tab_ecl_detail():
+    q = md_table(SOURCES["ecl_md"], "Backtest by issue quarter")
+    b = md_table(SOURCES["ecl_md"], "Backtest by risk band")
+    rows = [[r["issue_q"], f"{int(r['loans']):,}", f"{float(r['funded $m']):.1f}", f"{float(r['pred EL (undisc) $m']):.1f}",
+             f"{float(r['realised loss $m']):.1f}", f"{float(r['realised / predicted']):.2f}", f"{float(r['lifetime ECL $m']):.1f}"] for r in q]
+    for r in sorted(b, key=lambda r: 6 - int(r["band"])):                  # ecl.md numbers 1 = safest; paper: band 1 = riskiest
+        pb = 6 - int(r["band"])
+        name = {1: "Band 1 (riskiest)", 5: "Band 5 (safest)"}.get(pb, f"Band {pb}")
+        rows.append([name, f"{int(r['loans']):,}", f"{float(r['funded $m']):.1f}", f"{float(r['pred EL (undisc) $m']):.1f}",
+                     f"{float(r['realised loss $m']):.1f}", f"{float(r['realised / predicted']):.2f}", f"{float(r['lifetime ECL $m']):.1f}"])
+    return table("Expected-loss back-test of the 2015 vintage by issue quarter and by risk band (all values behind Figure~\\ref{fig:ecl}).",
+                 "tab:ecl-detail", "lrrrrrr",
+                 r"Group & Loans & Funded (\$m) & Expected loss, undiscounted (\$m) & Realised loss (\$m) & Realised / expected & Lifetime ECL (\$m)",
+                 rows, "Reference hazard, undiscounted LGD. Risk bands are fifths of the champion PD on the development sample; band 1 is the "
+                       "riskiest fifth. Illustrative IFRS 9-style calculation. Source: reports/phase2/ecl.md.")
+
+
+def tab_numbers():
+    import csv
+
+    def esc(x):
+        return (x.replace("\\", "\\textbackslash{}").replace("&", "\\&").replace("%", "\\%").replace("$", "\\$")
+                 .replace("#", "\\#").replace("_", "\\_").replace("{", "\\{").replace("}", "\\}").replace("~", "\\textasciitilde{}")
+                 .replace("^", "\\textasciicircum{}"))
+    rows = list(csv.DictReader((ROOT / SOURCES["numbers_map"]).open()))
+    def commit(c):
+        return f"\\texttt{{{c[:9]}}}" if re.fullmatch(r"[0-9a-f]{7,40}", c) else "external"
+    body = "\n".join(f"{esc(r['claim'])} & {esc(r['value in paper'])} & {{\\small\\path{{{r['source file']}}}}} & {commit(r['commit'])} \\\\"
+                     for r in rows)
+    return ("% generated by paper/tables/make_tables.py — do not edit by hand\n{\\footnotesize\n"
+            "\\begin{longtable}{>{\\raggedright\\arraybackslash}p{6.0cm}>{\\raggedright\\arraybackslash}p{1.9cm}>{\\raggedright\\arraybackslash}p{5.2cm}p{1.5cm}}\n"
+            "\\caption{Every number in the text, with its committed source (generated from paper/numbers\\_map.csv; "
+            "scripts/check\\_paper\\_numbers.py re-reads each source and fails on any difference).}\\label{tab:numbers}\\\\\n"
+            "\\toprule\nClaim & Value & Source file & Commit \\\\\n\\midrule\n\\endfirsthead\n"
+            "\\toprule\nClaim & Value & Source file & Commit \\\\\n\\midrule\n\\endhead\n"
+            f"{body}\n\\bottomrule\n\\end{{longtable}}\n}}\n")
+
+
 TABLES = {"tab_samples.tex": tab_samples, "tab_discrimination.tex": tab_discrimination, "tab_monitoring.tex": tab_monitoring,
-          "tab_alarm_lag.tex": tab_alarm_lag, "tab_ecl.tex": tab_ecl}
+          "tab_alarm_lag.tex": tab_alarm_lag, "tab_ecl.tex": tab_ecl, "tab_bands.tex": tab_bands, "tab_ecl_detail.tex": tab_ecl_detail,
+          "tab_numbers.tex": tab_numbers}
 
 if __name__ == "__main__":
     check = "--check" in sys.argv

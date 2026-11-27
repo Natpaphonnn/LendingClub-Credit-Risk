@@ -5,6 +5,7 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{longtable}
 \usepackage{adjustbox}
 \usepackage{graphicx}
 \usepackage{xurl}
@@ -49,7 +50,7 @@ Stability indices compare today's applicants with the development sample and nee
 Back-tests compare predicted with realised defaults, but they need outcomes, and outcomes take time to arrive.
 
 This paper asks a timing question.
-How late does a label-based monitor raise its alarm, once every signal is dated at the month it could first be known?
+How late does a label-based monitor raise its alarm when each signal is dated at the month it becomes known?
 The answer matters beyond the model team.
 A lender that learns late keeps approving loans it would now decline.
 Investors who fund those loans bear the losses.
@@ -57,7 +58,8 @@ Borrowers receive credit priced for a risk that no longer holds.
 Loss allowances set from the same model arrive late as well, which is the concern behind expected-loss accounting~\citep{bcbs2015ecl,ifrs9}.
 
 We study US marketplace loans from LendingClub through the deterioration of its 2015--16 vintages.
-We build an application scorecard and a monotone gradient-boosting model, compare both with LendingClub's own grade, and track them out of time.
+We build an application scorecard and a monotone gradient-boosting model.
+We compare both with LendingClub's own grade and track them out of time.
 Decision rules were written before the results; Section~\ref{sec:method} gives the record.
 Two observations confirm prior work.
 The boosted model keeps ranking borrowers while its default level drifts~\citep{shoeibi2026audit}.
@@ -66,7 +68,8 @@ Its population stability index stays in the green zone, which is the known blind
 Our contributions are four.
 First, we measure the alarm lag point in time.
 A model restricted to information available at 31 December 2014 raises its first month-12 alarm in June 2017.
-That is 26 or 17 months after the first deteriorated loans, depending on the reference window; under the stricter window the lag equals label maturation.
+That is 26 or 17 months after the first deteriorated loans, depending on the reference window.
+Under the stricter window the lag equals label maturation.
 Second, we price the look-ahead in standard out-of-time validation.
 The information-restricted model ranks worse than the reference model, whose labels matured later.
 Third, we back-test an illustrative lifetime expected loss for the 2015 vintage.
@@ -101,8 +104,10 @@ Our results fit the level-versus-shape split: the shape holds and the level fail
 Work on streaming credit models notes that labels arrive late~\citep{gao2022delayed,gao2022icnsc}; \citet{dasari2026retrain} lists label delay as an open problem.
 Vintage analysis is a standard early-warning tool~\citep{siarka2011vintage,breeden2007dual}.
 Real-time macroeconomic data sets show how results change when only contemporaneous data are used~\citep{croushore2001realtime}.
-Recent work stresses outcome maturity in credit evaluation~\citep{sufian2026policy}, while common practice orders loans by funding date and uses final outcomes~\citep{digalakis2025challenger}.
-We did not find a study that measures this lag on real data. By lag we mean the time from the first deteriorated vintage to a label-based alarm, with the model's information set restricted to the decision date.
+Recent work stresses outcome maturity in credit evaluation~\citep{sufian2026policy}.
+Common practice still orders loans by funding date and uses their final outcomes~\citep{digalakis2025challenger}.
+We did not find a study that measures this lag on real data. By lag we mean the time from the first deteriorated vintage to a label-based alarm.
+The model's information set is restricted to the decision date.
 
 \paragraph{Expected credit loss.}
 IFRS~9 requires a forward-looking expected credit loss~\citep{ifrs9,bcbs2015ecl}.
@@ -113,16 +118,19 @@ We add a back-test of a lifetime expected loss against realised loss, with the m
 \paragraph{Marketplace lending.}
 Studies of LendingClub explain default with grades and borrower data~\citep{serranocinca2015p2p,emekter2015p2p,croux2020fintech,malekipirbazari2015rf}.
 The relationship between LendingClub grades and FICO scores weakened over vintages~\citep{jagtiani2019altdata}.
-Other work reports improving lending efficiency at LendingClub~\citep{hughes2022efficiency}; efficiency is a frontier measure, not the calibration of a fixed model.
+Other work reports improving lending efficiency at LendingClub~\citep{hughes2022efficiency}.
+Efficiency is a frontier measure, not the calibration of a fixed model.
 Household-finance studies find that fintech borrowers default more and re-lever after origination~\citep{dimaggio2021fintech,chava2021marketplace}.
 Many borrowers use marketplace loans to repay revolving debt~\citep{balyuk2023fintech}, and P2P lenders serve riskier borrowers than banks~\citep{deroure2022p2p}.
 These mechanisms may drive the drift we observe, but our data cannot test them.
 
 \section{Data}\label{sec:data}
-We use the public LendingClub loan file distributed on Kaggle by Nathan George, with loans issued from June 2007 to December 2018.\footnote{Data: LendingClub, via the Kaggle dataset ``All Lending Club loan data'' by Nathan George (wordsforthewise). The paper publishes code and aggregates only; no row-level data are shared.}
+We use the public LendingClub loan file on Kaggle, compiled by Nathan George.
+It covers loans issued from June 2007 to December 2018.\footnote{Data: LendingClub, via the Kaggle dataset ``All Lending Club loan data'' by Nathan George (wordsforthewise). The paper publishes code and aggregates only; no row-level data are shared.}
 The file holds 2,260,668 accepted loans and reflects payments up to about March 2019.
 These are US consumer loans from one marketplace lender.
-LendingClub did not report under IFRS~9 or its Thai equivalent, TFRS~9; our expected-loss figures are a principle-based illustration, not a reconstruction of any lender's allowance.
+LendingClub did not report under IFRS~9 or its Thai equivalent, TFRS~9.
+Our expected-loss figures are a principle-based illustration, not a reconstruction of any lender's allowance.
 
 We keep 36-month loans to individual applicants that met LendingClub's credit policy.
 This removes 2,749 loans from 2007--2010 marked as outside the policy.
@@ -131,11 +139,13 @@ A loan is bad if it is charged off or in default and good if it is fully paid.
 Features are application-time fields only; post-origination fields and LendingClub's own grade are excluded from the models.
 
 All splits follow issue time (Table~\ref{tab:samples}).
-The reference models are developed on loans issued from September 2012 to December 2013, validated on 2014 and tested out of time on 2015.
+The reference models are developed on loans issued from September 2012 to December 2013.
+They are validated on 2014 and tested out of time on 2015.
 Monitoring covers vintages from 2014Q1 to 2018Q4.
 We date every signal at the first month it could have been known.
 A stability index is known at the end of the issue quarter.
-A month-12 default rate is known 18 months after the issue quarter ends: 12 months on book plus 6 months for a default to be charged off.
+A month-12 default rate is known 18 months after the issue quarter ends.
+This is 12 months on book plus 6 months for a default to be charged off.
 
 \input{../tables/tab_samples.tex}
 
@@ -144,7 +154,8 @@ A month-12 default rate is known 18 months after the issue quarter ends: 12 mont
 The first model is a weight-of-evidence logistic scorecard.
 The second is a LightGBM model with monotone constraints, selected from a grid of 12 configurations by validation log loss.
 LendingClub's sub-grade serves as an external benchmark.
-A pre-registered rule makes the boosted model the champion if it beats the scorecard by at least 2.0 Gini points out of time, with the interval above zero.
+A pre-registered rule makes the boosted model the champion if it beats the scorecard out of time.
+The gain must be at least 2.0 Gini points, with its interval above zero.
 For timing we build an as-of model with the same specification.
 It uses only outcomes known by June 2014, so a lender could have built it on 31 December 2014.
 Its label is default by month 12 (Table~\ref{tab:samples}).
@@ -169,7 +180,8 @@ It is fitted on the development window, with the champion score as covariate.
 Loss given default is pooled from development-window defaults at 88.8\%, and exposure follows the scheduled amortising balance.
 We back-test the 2015 vintage: expected loss at origination, undiscounted, against realised net principal loss.
 The pre-registered refit re-estimates the hazard at 31 December 2014 on outcomes observed by June 2014.
-Those outcomes cover only the first 21 months on book, so later months borrow the reference hazard; the refit result is therefore a lower bound.
+Those outcomes cover only the first 21 months on book, so later months borrow the reference hazard.
+The refit result is therefore a lower bound.
 This split by month was a deviation forced by a bug found in review and is reported as such.
 
 \paragraph{Early-warning test.}
@@ -196,9 +208,10 @@ The level fails.
 On 2015 loans the champion predicts a mean PD of 13.2\% against an observed bad rate of 14.9\%.
 Part of this gap, $-0.57$ points, is already present on the 2014 validation sample.
 A cut-off set on 2014 to approve a bad rate of at most 11.0\% delivers 11.88\% on 2015.
-Table~\ref{tab:monitoring} and Figure~\ref{fig:rank-level} show the month-12 ratio by vintage for both models.
+Figure~\ref{fig:rank-level} shows the month-12 ratio by vintage for both models; Table~\ref{tab:monitoring} in Appendix~\ref{app:tables} lists every value.
 For the champion it rises from 0.93 for 2014Q1 loans, peaks at 1.46 for 2016Q3 and ends at 1.41 for 2017Q3.
-The champion's training labels matured only around 2017, so this series carries look-ahead; we use it for the size of the drift only.
+The champion's training labels matured only around 2017, so this series carries look-ahead.
+We use it for the size of the drift only.
 The as-of model, which carries none, moves from 1.02 for 2015Q1 to a maximum of 1.41 for 2017Q2.
 
 Restricting the information set has a price.
@@ -216,16 +229,18 @@ Standard out-of-time validation, which uses labels that matured later, therefore
 \input{../tables/tab_discrimination.tex}
 
 \subsection{Why the boosted model's stability index stays green}\label{sec:psi}
-The PSI of the champion's score never reaches the amber line in any quarter from 2014 to 2018; its maximum is 0.057.
+The PSI of the champion's score stays below the amber line in every quarter from 2014 to 2018.
+Its maximum is 0.057.
 The as-of model's PSI peaks at 0.075, also green.
-The scorecard's PSI does turn amber, at 0.11 and 0.12 in 2018Q3 and 2018Q4 (Table~\ref{tab:monitoring}, Figure~\ref{fig:psi-bands}a).
+The scorecard's PSI does turn amber, at 0.11 and 0.12 in 2018Q3 and 2018Q4 (Figure~\ref{fig:psi-bands}a and Table~\ref{tab:monitoring}).
 That amber reading reflects improving borrowers.
 The share of applicants below the scorecard cut-off falls from 21.0\% in 2014Q1 to 10.3\% in 2018Q4.
 The champion's mean predicted PD falls from 12.70\% to 10.69\% over the same quarters.
 
 Repayment moves the other way.
-Within fixed score bands, month-12 default rises in every band (Figure~\ref{fig:psi-bands}b).
-In the riskiest fifth of borrowers it goes from 7.0\% for 2013Q4 loans to 10.8\% for 2016Q3 loans; in the safest fifth, from 1.1\% to 2.3\%.
+Within fixed score bands, month-12 default rises in every band (Figure~\ref{fig:psi-bands}b and Table~\ref{tab:bands}).
+In the riskiest fifth it goes from 7.0\% for 2013Q4 loans to 10.8\% for 2016Q3 loans.
+In the safest fifth it goes from 1.1\% to 2.3\%.
 This is concept drift: the same score now means more defaults.
 An index that compares only score distributions cannot see it, which is consistent with prior work~\citep{solozobov2026labelfree,taplin2019pai}.
 Here the mix even improved while repayment worsened, so the one input alarm pointed in the wrong direction.
@@ -237,7 +252,6 @@ Here the mix even improved while repayment worsened, so the one input alarm poin
 \label{fig:psi-bands}
 \end{figure}
 
-\input{../tables/tab_monitoring.tex}
 
 \subsection{How late is the alarm, dated point in time?}\label{sec:lag}
 We date each signal at the first month it could be known.
@@ -262,15 +276,16 @@ The cost of relying on labels is the loans written while the evidence matures: b
 The platform itself moved earlier.
 Its investor letter of 14 October 2016 states: ``Higher delinquencies are more evident in 2015 and early 2016 vintages, which coincides with an uptick in consumer indebtedness in the U.S.''~\citep{lc2016investorletter}.
 The same letter reports: ``The credit policy was tightened in April 2016 to remove populations primarily characterized by borrowers with high indebtedness, an increased propensity to accumulate debt, and lower credit scores.''\footnote{LendingClub Corporation, Form 8-K, Exhibit 99.1, investor letter dated 14 October 2016, \url{https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm}, accessed 27 November 2026.}
-That judgement drew on the month-by-month delinquency history the lender saw at the time. The public file keeps only a loan-status snapshot taken at download.
+That judgement drew on the month-by-month delinquency history the lender saw at the time.
 It came about 8 months before our first label-based alarm.
+The public file keeps only a loan-status snapshot taken at download.
 Our lag is therefore the cost of monitoring with default labels at a fixed horizon, not a bound on what a lender could know.
 Table~\ref{tab:lag} reports both windows, and Figure~\ref{fig:timeline} places the signals on a calendar.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../figures/fig_timeline.pdf}
-\caption{The alarm on a calendar. The as-of model's month-12 actual-to-expected ratio is plotted at the month each value became knowable, 18 months after its issue quarter ends. Black dotted lines mark the first day of the first deteriorated vintage under truth window (i) and window (ii). Arrows give the months and the loans written from the start of the first deteriorated vintage to the first (amber) alarm under each window. The orange dotted line marks LendingClub's investor letter of 14 October 2016, which drew on delinquency data that the public file does not contain. Dashed lines: amber (1.10) and red (1.25). Sources: \texttt{reports/phase4/asof\_model.json}, \texttt{reports/paper/alarm\_lag\_truth\_windows.json}; \citet{lc2016investorletter}.}
+\caption{The alarm on a calendar. The as-of model's month-12 actual-to-expected ratio is plotted at the month each value became knowable, 18 months after its issue quarter ends. Black dotted lines mark the first day of the first deteriorated vintage under truth window (i) and window (ii). Arrows give the months and the loans written from the start of the first deteriorated vintage to the first (amber) alarm under each window. The orange dotted line marks LendingClub's investor letter of 14 October 2016, which drew on month-by-month delinquency history that the public file does not keep. Dashed lines: amber (1.10) and red (1.25). Sources: \texttt{reports/phase4/asof\_model.json}, \texttt{reports/paper/alarm\_lag\_truth\_windows.json}; \citet{lc2016investorletter}.}
 \label{fig:timeline}
 \end{figure}
 
@@ -282,7 +297,7 @@ The back-test compares like with like: expected loss at origination without disc
 Realised loss is 1.18 times the expected loss, so the model misses about 15\% of the realised loss.
 Some of the gap is structural.
 On its own development loans the model already sits at 1.03, because the scheduled balance understates exposure at default.
-The shortfall is largest for the safest borrowers: 1.44 in the safest band against 1.03 in the riskiest (Figure~\ref{fig:ecl}).
+The shortfall is largest for the safest borrowers: 1.44 in the safest band against 1.03 in the riskiest (Figure~\ref{fig:ecl} and Table~\ref{tab:ecl-detail}).
 
 A natural response is to refit on the latest data.
 We refit the hazard at 31 December 2014 on outcomes a lender could see by then.
@@ -313,14 +328,16 @@ Results cover 36-month individual loans; joint applications, a growing share aft
 
 \paragraph{Monitoring design.}
 The A/E and PSI lines are industry conventions, not optimised thresholds, and the deterioration line is arbitrary.
-The month-12 alarm and the deterioration truth share a numerator, so the month-12 alarm is close to a restatement of the truth.
+The month-12 alarm and the deterioration truth share a numerator.
+The alarm is therefore close to a restatement of the truth.
 This is why the lag is mostly label maturation.
 The first deteriorated vintage depends on the reference window; we report both windows and do not choose.
 The champion's series carries look-ahead, so all timing statements use the as-of model.
 
 \paragraph{Statistics.}
 Bootstrap intervals resample loans independently and ignore clustering by issue period; for level metrics they are too narrow.
-The month-6 test has only 6 healthy quarters, so its failure shows that specificity is not demonstrated, not that it is low.
+The month-6 test has only 6 healthy quarters.
+Its failure shows that specificity is not demonstrated, not that it is low.
 
 \paragraph{Expected loss.}
 The ECL is an illustration under IFRS~9 principles, not a compliant allowance.
@@ -347,7 +364,8 @@ Validation should restrict labels to what was knowable, and report the differenc
 \paragraph{Treat refits and early signals as trade-offs.}
 Refitting on knowable outcomes widened the loss shortfall (Section~\ref{sec:ecl}).
 Earlier-maturing evidence gives earlier alarms, but it is less specific.
-The platform's month-by-month delinquency history flagged the 2015 and early-2016 vintages in October 2016, about 8 months before our first month-12 alarm~\citep{lc2016investorletter}.
+The platform's month-by-month delinquency history flagged the 2015 and early-2016 vintages in October 2016~\citep{lc2016investorletter}.
+That was about 8 months before our first month-12 alarm.
 A month-6 default signal is the faster label available in the public file.
 Its pre-registered confirmatory test on 60-month loans failed.
 It caught all 9 deteriorated quarters, yet it stayed quiet in only 4 of 6 healthy ones.
@@ -361,10 +379,12 @@ Investors bore the losses on those loans, and borrowers received credit priced f
 
 \section{Conclusion}\label{sec:conclusion}
 We dated every monitoring signal of a credit model at the month it could first be known.
-Under a strict reference window, a label-based alarm fires as soon as the deterioration is observable, so its lag is the label's maturation time.
+Under a strict reference window, a label-based alarm fires as soon as the deterioration is observable.
+Its lag is then the label's maturation time.
 Under the pre-registered window, the monitor adds about 6 months.
 The lender's own delinquency history moved earlier, while a faster month-6 default signal failed its specificity test.
-Standard out-of-time validation overstated the ranking a lender could have had, and a refit on knowable outcomes widened the expected-loss shortfall.
+Standard out-of-time validation overstated the ranking a lender could have had.
+A refit on knowable outcomes widened the expected-loss shortfall.
 Monitoring design is therefore a choice between speed and specificity, and it should be made before the data arrive.
 
 \section*{Data and code availability}
@@ -382,10 +402,21 @@ Row-level data are not redistributed.
 \item Amendment (second truth window, descriptive, added for the paper): commit \texttt{af84b16}, before computing.
 \end{itemize}
 
+\section{Full tables}\label{app:tables}
+Tables~\ref{tab:monitoring}--\ref{tab:ecl-detail} give every value behind the figures.
+
+\input{../tables/tab_monitoring.tex}
+\input{../tables/tab_bands.tex}
+\input{../tables/tab_ecl_detail.tex}
+
 \section{Reproducibility}\label{app:repro}
-Every number in this paper is listed in \texttt{paper/numbers\_map.csv} with its source file and commit.
+Every number in this paper is listed in \texttt{paper/numbers\_map.csv} with its source file and commit (Table~\ref{tab:numbers}).
 The script \texttt{scripts/check\_paper\_numbers.py} re-reads each source and fails on any difference.
-Tables are generated by \texttt{paper/tables/make\_tables.py} from committed results files.
+Tables are generated by \texttt{paper/tables/make\_tables.py} and figures by \texttt{paper/figures/make\_figures.py}, both from committed results files; the check regenerates them and compares them byte for byte.
+Row-level data are never read by these scripts.
+
+\clearpage
+\input{../tables/tab_numbers.tex}
 
 \section*{Use of AI tools}
 AI tools assisted with code and editing. The author is responsible for all content.
