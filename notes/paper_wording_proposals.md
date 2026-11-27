@@ -1,4 +1,4 @@
-# Wording proposals awaiting Nat's approval (F4) — 2026-11-27
+# Wording proposals (F4 approved as D3; abstract rewritten as D4) — 2026-11-27
 
 Source numbers: reports/paper/alarm_lag_truth_windows.md (A1, descriptive, added for the paper) and reports/phase4/asof_model.json.
 
@@ -40,3 +40,20 @@ the reference window, with 461,435 to 687,800 loans written in between. Under th
 deterioration is observable, so the delay is the label's own maturation time. An illustrative lifetime expected-loss back-test of the
 2015 vintage under-predicts realised loss by a factor of 1.18; a refit on outcomes knowable at the reporting date widens the gap to 1.27.
 A pre-registered month-6 early-warning signal fails its specificity test. We draw three implications for monitoring design.
+
+## Status after D1–D5 (2026-11-27)
+- §5.3: approved (D3) and inserted in paper/core/main.tex unchanged.
+- Abstract: the draft above is superseded by the D4 rewrite in paper/core/main.tex (246 words; all numbers via paper/numbers_map.csv).
+
+## Title options (built on contribution 1; none leads on PSI) — Nat to choose
+A. Dating the Alarm: How Late Does Label-Based Monitoring Detect a Credit Deterioration?   ← working title
+B. Labels Arrive Late: A Pre-Registered, Point-in-Time Evaluation of Credit-Model Monitoring on US Marketplace Loans
+C. Alarm Lag, Look-Ahead and Loss Back-Testing: Point-in-Time Monitoring of a Credit Model Through a Vintage Deterioration
+The earlier working title ("How Late Can a Lender Know?") is dropped: LendingClub itself flagged the 2015–early-2016 vintages from
+delinquencies in October 2016 (SEC 8-K), so "a lender" could know earlier than our label-based alarm.
+
+## Proposed addition to §5.3 (needs Nat's approval — not inserted)
+"The platform itself moved earlier. In October 2016 it reported higher delinquencies in its 2015 and early-2016 vintages and said it had
+tightened its credit policy in April 2016 \citep{lc2016investorletter}. That judgement used monthly delinquency data, which the public
+file does not contain. Our lag is therefore the cost of monitoring with default labels at a fixed horizon, not a bound on what a lender
+could know."

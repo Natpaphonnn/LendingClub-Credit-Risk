@@ -42,3 +42,16 @@ solozobov2026labelfree,,https://arxiv.org/abs/2604.17836,Label-Free Detection of
 rahman2026deployment,,https://arxiv.org/abs/2604.02351,Modeling and Controlling Deployment Reliability under Temporal Distribution Shift,2026,Rahman
 gh_omercan4,,https://github.com/Omercan4/credit-risk-scorecard,credit-risk-scorecard,2026,
 gh_3jsaunders1,,https://github.com/3JSaunders1/credit-default-model,credit-default-model,2026,
+gandy2012monitoring,10.1016/j.ijforecast.2010.08.006,,Performance monitoring of credit portfolios using survival analysis,2012,Gandy
+gao2022delayed,10.31577/cai_2022_5_1260,,Incremental Learning Method for Data with Delayed Labels,2022,Gao
+gao2022icnsc,10.1109/ICNSC55942.2022.10004167,,A Novel Machine Learning Method for Delayed Labels,2022,Gao
+skoglund2017lifetime,10.69554/ICHC6682,,Credit risk term-structures for lifetime impairment forecasting: A practical guide,2017,Skoglund
+siarka2011vintage,,https://dbc.wroc.pl/dlibra/publication/edition/18921/content,Vintage analysis as a basic tool for monitoring credit risk,2011,Siarka
+szepannek2022rpackages,10.3390/risks10030067,,An Overview on the Landscape of R Packages for Open Source Scorecard Modelling,2022,Szepannek
+digalakis2025challenger,,https://arxiv.org/abs/2512.18390,The Challenger: When Do New Data Sources Justify Switching Machine Learning Models?,2025,Digalakis
+dasari2026retrain,,https://arxiv.org/abs/2608.19488,When to Retrain: An Empirical Study of Retraining Policies for Streaming ML Under Concept Drift,2026,Dasari
+sufian2026maturity,,https://neurips.cc/virtual/2026/166685,Government AI Policy: Outcome Maturity,2026,Sufian
+lc2016investorletter,,https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm,LendingClub Corporation Form 8-K Exhibit 99.1 investor letter 14 October 2016,2016,
+lc2016tenk,,https://www.sec.gov/Archives/edgar/data/1409970/000140997017000255/a201610-k.htm,LendingClub Corporation Form 10-K fiscal year 2016,2017,
+lc2017tenq,,https://www.sec.gov/Archives/edgar/data/1409970/000140997017001382/q31710q.htm,LendingClub Corporation Form 10-Q third quarter 2017,2017,
+lc2017tenk,,https://www.sec.gov/Archives/edgar/data/1409970/000140997018000231/a201710-k.htm,LendingClub Corporation Form 10-K fiscal year 2017,2018,
