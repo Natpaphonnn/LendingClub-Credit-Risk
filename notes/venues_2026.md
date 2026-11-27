@@ -1,0 +1,84 @@
+# Paper venues — rules, criteria and strategy (researched 2026-11-27)
+
+Facts below are taken from the official pages on 2026-11-27. "Not stated" = the page does not say it. Re-check the pages before submitting.
+
+## 1. QRD 2027 — Conference on Quant, Risk & Data (India)
+- Organiser: IITB–Citadel Securities Quantitative Research Lab, IIT Bombay; jointly with RTQF, IISc Bangalore.
+- Venue/dates: VMCC, IIT Bombay, Mumbai. Workshops 4 Mar 2027; main conference 5–6 Mar 2027.
+- Pages: https://qrdconference.com/call-for-papers.php · /registration.php · /programme.php · /committees.php
+- Contact: info@qrdconference.com
+
+Key dates
+- Conference paper submission: 20 Dec 2026 (timezone not stated)
+- Paper acceptance notification: 20 Jan 2027
+- Revised paper: 31 Jan 2027
+- Poster abstract (350–500 words): 10 Jan 2027 · notification 15 Jan · final poster 21 Jan
+- Early-bird registration ends 25 Jan 2027 · regular closes 10 Feb 2027
+
+What to submit
+- Full paper as PDF via the QRD submission page; GitHub URL if the paper includes code (arrange reviewer access if private).
+- Contributed talks = UNPUBLISHED work only. Published work may be presented only as a poster.
+- No page limit or template stated.
+
+Writing rules stated in the call
+- Informative title; numbered main sections.
+- Spell-check; sentences short (call says > 20 words can be hard to follow); active voice, present tense; paragraphs grouped by theme.
+- Only relevant tables/figures, each numbered, captioned, and discussed in the text.
+- Explain the problem and why it matters in finance/economics, including wider social and economic impact.
+- Explain the statistical method and COMPARE RESULTS WITH BENCHMARK MODELS.
+
+Themes that fit us
+- 6: Risk Modelling, Financial Stability, and Emerging Market Dynamics
+- 2: Financial Econometrics, Statistical Learning, and Time Series Analysis
+
+Prizes (best paper presentations, ₹1,00,000 pool): 1st ₹50,000 · 2nd ₹30,000 · 3rd ₹20,000.
+Posters: ₹25,000 / ₹15,000 / ₹10,000. Total awards ₹1,50,000.
+- Awards are for PRESENTATIONS → must present in person in Mumbai.
+- Best-paper judging criteria: not stated.
+
+Fees (international): conference $80 early-bird / $100 regular; poster-only $70 / $90. Travel and stay are self-funded.
+
+Who reviews (Scientific Programme Committee — decides acceptance and session allocation)
+- Prof. Rohan Chinchwadkar (SJMSOM, IIT Bombay)
+- Prof. Siddhartha Pratim Chakrabarty (Mathematics, IIT Guwahati)
+- Prof. Sumit Saurav (Finance & Accounting, IIM Bangalore)
+→ Write for finance and quantitative-finance academics: rigorous method, clear benchmark comparison, financial relevance.
+
+Competitiveness (from the programme page)
+- Contributed-paper talks appear only in "Paper Presentation" sessions 5, 10 and 11, each with 3 parallel tracks → about 9 talk slots in total. The other technical sessions are not described as open to submissions. Acceptance for a talk is likely selective; the committee may move a paper to a poster.
+- First edition ("QRD 2027"); no past winners to study.
+
+Journal route: participants are encouraged to submit to Applied Stochastic Models in Business and Industry (Wiley). Submission does not guarantee acceptance.
+
+## 2. FIRN 2027 Household Finance Annual Conference (Australia)
+- Hosts: Monash Business School and Macquarie University FinTech and Banking Research Centre; supported by FIRN.
+- Venue/date: Sky Room, Monash Business School City Campus, 30 Collins St, Melbourne — 9 April 2027.
+- Page: https://www.firn.org.au/research/meetings/household-finance/
+- Submission portal: https://www.openconf.org/FIRN2027/track2/openconf.php
+- Contacts: Prof. Kaveh Majlesi (kaveh.majlesi@monash.edu), A/Prof Di Bu (Di.bu@mq.edu.au). Eligibility email sent by Nat 2026-11-27; awaiting reply.
+
+Key dates
+- Submission: 20 Dec 2026, 23:59 AEDT (= 19:59 Thailand time)
+- Notification: 30 Jan 2027
+
+What to submit
+- PDF of the paper; unpublished and not (conditionally) accepted at a journal. No fee.
+- Page limit / template: not stated.
+
+Topics (selection): borrowing and debt decisions; mortgage markets and housing finance; FinTech and digital financial inclusion; household responses to macro shocks; household resilience, financial fragility and policy.
+→ Frame LendingClub as HOUSEHOLD CREDIT FRAGILITY in FinTech lending (repayment deteriorating across all risk groups), not as a bank-operations paper.
+
+Prize: Best Paper Award, AUD 1,000 cash, presented to the author(s) AT THE CONFERENCE → must attend. Registration free.
+Format: paper sessions with discussants; keynote Prof. Tarun Ramadorai (LSE; Executive Editor, Review of Financial Studies). Program TBA.
+Review criteria: not stated. Audience is academic household-finance economists → expect questions on identification, external validity (US P2P vs banks), and what the findings mean for borrowers.
+
+## Same paper at both venues
+- Both require unpublished work; a conference presentation is not a publication. Medium/LinkedIn/GitHub are non-peer-reviewed. FIRN eligibility of independent researchers and this point were asked by email — wait for the answer before submitting to FIRN.
+- If accepted and Nat cannot travel: withdraw promptly and politely (do not no-show).
+
+## What gives us an edge (strategy)
+1. Benchmark comparison is explicitly asked by QRD → keep scorecard and LC-grade benchmarks prominent.
+2. Pre-registered decision rules + point-in-time dating + traceable numbers = rigour most submissions lack. Make it visible (timeline figure, appendix).
+3. One clear story: ranking stays good while the LEVEL drifts; PSI cannot see it by design; the alarm came 26 months late; ECL short 1.18×, refit made it worse.
+4. Honest limits: US P2P data, not a bank under TFRS 9; ECL is an illustration.
+5. Novelty must be verified by the literature review (Step 1 of the paper prompt) BEFORE writing.
