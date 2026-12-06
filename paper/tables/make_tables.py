@@ -175,7 +175,7 @@ def tab_ecl():
             ("(b) reference A, discounted LGD (k=12)", "Reference hazard", "pre-specified", "discounted"),
             ("(c) refit at 2014-12-31 as pre-registered (MOB 1–21) + reference tail, discounted LGD (k=12)", "Refit at 2014-12-31 (months 1--21) + reference tail",
              "pre-specified refit date and data; post-review tail assumption (deviation)", "discounted"),
-            ("(c') (c) with as-of score and LGD from defaults known by 2014-06", "Refit as above, as-of score and knowable LGD", "sensitivity", "discounted"),
+            ("(c') (c) with as-of score and LGD from defaults known by 2014-06", "Refit as above, as-of score and LGD from defaults known by June 2014", "sensitivity", "discounted"),
             ("(c'') (c) with the MOB 22–36 tail from the 2009-start refit (knowable at 2014-12)", "Refit, knowable tail (2009-start refit)", "sensitivity", "discounted"),
             ("(c2) sensitivity: refit from 2009-01 vintages (full horizon; degraded pre-2012-09 score)", "Refit on vintages from 2009 (degraded score)", "sensitivity", "discounted"),
             ("(d) default at 3rd missed instalment (≈ 60 DPD; pre-registered as '90-DPD'), discounted LGD (k=12)", "Default at 3rd missed instalment ($\\approx$ 60 days past due)", "pre-specified sensitivity (plan: `90 days')", "discounted"),
@@ -194,7 +194,7 @@ def tab_ecl():
                  f"Realised net principal loss of the 2015 vintage: \\${e['realised_loss_m']:.1f}m. ``Lifetime ECL'' discounts cash flows at the "
                  "effective interest rate, with the LGD basis shown; compare the refits with the discounted reference row. ``Expected loss, "
                  "undiscounted'' is the back-test basis: it uses undiscounted LGD in every row, so its ratios are comparable across rows. "
-                 "The pre-specified full-horizon refit (1.10) was withdrawn as extrapolation; row (c) keeps its refit date and data for "
+                 "The pre-specified full-horizon refit (1.10) was withdrawn as extrapolation; the refit at 2014-12-31 keeps its refit date and data for "
                  "months 1--21 and borrows the reference hazard for later months. "
                  "LendingClub did not report under IFRS 9; this is a principle-based illustration. Source: reports/phase2/ecl_benchmark.json.")
 

@@ -28,15 +28,15 @@
 \begin{abstract}
 How early can a default-label monitor of LendingClub loans alarm if each signal is dated when it becomes known?
 The truth window and alarm lines were pre-specified (self-attested git record); lags and loan counts are descriptive.
-A month-12 default label, with a 6-month charge-off lag, is knowable 20 months after its issue quarter begins.
-The lag equals this floor plus or minus whole quarters; the offset depends on how deterioration is defined.
-An as-of model using data to 31 December 2014 first alarms on 2015Q4 loans, knowable in June 2017.
+A month-12 default label, with an assumed 6-month charge-off lag, is knowable 20 months after its issue quarter begins.
+The lag equals this floor plus or minus whole quarters; the offset depends on the deterioration definition.
+An as-of model with data to end-2014 first alarms on 2015Q4 loans, knowable in June 2017.
 That is 26 months after the first deteriorated vintage under the pre-specified window; 687,800 loans were issued meanwhile.
-The red alarm, in September 2017, comes after 29 months and 768,328 loans; it holds in over 99\% of replicates.
+The red alarm (September 2017) comes after 29 months and 768,328 loans; its date holds in over 99\% of replicates.
 A descriptive alternative window gives 17 months.
-Moving either line by 0.05 gives 11 to 32 months across both windows (pre-specified: 14 to 32).
-Under binomial noise the median amber lag is 20 months (95\% interval 17 to 32); only 19.6\% of replicates reproduce 26 months.
-A faster month-6 signal fails its test: it alarms in 2 of 6 healthy quarters.
+Moving one or both lines by 0.05 gives 11 to 32 months across both windows (14 to 32 under the pre-specified window).
+Under binomial noise the median amber lag is 20 months (95\% interval 17 to 32). Only 19.6\% of replicates reproduce the point result.
+A faster month-6 signal fails its test, alarming in 2 of 6 healthy quarters.
 LendingClub had disclosed the deterioration by October 2016, about 8 months before the first alarm.
 The as-of model ranks below the boosted model: Gini 33.0 versus 36.7.
 In an illustrative IFRS~9-style back-test, 2015 realised loss is 1.18 times expected.

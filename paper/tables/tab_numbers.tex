@@ -152,7 +152,7 @@ Safest band month-12 default 2016Q3 (\%) & 2.28 & {\small\path{reports/phase1/vi
 Safest band month-12 default 2013Q4 trough (\%) & 1.09 & {\small\path{reports/phase1/vintage.md}} & \texttt{5b35a6e} \\
 Safest band month-12 default 2012Q4 (\%) & 1.69 & {\small\path{reports/phase1/vintage.md}} & \texttt{5b35a6e} \\
 Quarter label 2012Q4 & 2012Q4 & {\small\path{reports/phase1/vintage.md}} & \texttt{5b35a6e} \\
-Threshold grid step (A2): either line changed by 0.05 & 0.05 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{facdb65} \\
+Threshold grid step (A2): one or both lines moved by 0.05 & 0.05 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{facdb65} \\
 As-of A/E12 for 2015Q4 (amber edge just above it moves the alarm to 2016Q1) & 1.160 & {\small\path{reports/phase4/asof_model.json}} & \texttt{0077c7f} \\
 Alarm on 2016Q1 loans (knowable 2017-09) vs window (i) k=1.15 first-worse knowable date (months after) & 15 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{facdb65} \\
 Data audit: charge-off usually about 4-5 months after the last payment (lower end) & 4 & {\small\path{reports/audit/audit_tables.md}} & \texttt{4f0a078} \\
@@ -172,8 +172,8 @@ Window (i): loans issued 2015Q2-2017Q3 (to red alarm) & 768,328 & {\small\path{r
 Threshold grid, window (i) only: shortest first-alarm lag (months) & 14 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{facdb65} \\
 A3: median amber lag, window (i) (months) & 20 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{facdb65} \\
 A3: median amber lag, window (ii) (months) & 17 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{facdb65} \\
-A3: point result reproduced, window (i) (\% of replicates) & 19.6 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{facdb65} \\
-A3: point result reproduced, window (ii) (\% of replicates) & 21.6 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{facdb65} \\
+A3: point result reproduced (same first deteriorated vintage, amber on 2015Q4), window (i) (\% of replicates) & 19.6 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{facdb65} \\
+A3: point result reproduced (same first deteriorated vintage, amber on 2015Q4), window (ii) (\% of replicates) & 21.6 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{facdb65} \\
 Month-6 test: false alarms in healthy quarters & 2 & {\small\path{reports/phase4/mob6_60m_test.json}} & \texttt{0077c7f} \\
 Final-outcome KS: quarter counts when at least 99\% of loans are resolved & 99 & {\small\path{reports/phase1/monitoring.md}} & \texttt{dde83f6} \\
 Default at 3rd missed instalment ≈ 60 days past due (plan label: 90-DPD) & 60 & {\small\path{reports/phase2/ecl_benchmark.md}} & \texttt{dde83f6} \\
