@@ -3,15 +3,15 @@
 \centering\small
 \caption{Alarm lag of the as-of model under two truth windows (descriptive, added for the paper).}\label{tab:lag}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}rlllrrr}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.1cm}}
 \toprule
-Truth window & Rate m12 (\%) & First worse & Its outcome knowable & Yellow: lag / vs knowable & Red: lag / vs knowable & Loans to yellow & Loans to red \\
+Truth window and its month-12 rate & First deteriorated vintage (its outcome knowable) & Amber alarm: months / vs knowable / loans & Red alarm: months / vs knowable / loans \\
 \midrule
-(i) reference window, 2012-09 to 2013-12 & 3.86 & 2015Q2 & Dec 2016 & 26 / +6 & 29 / +9 & 687,800 & 768,328 \\
-(ii) as-of development window, 2012-09 to 2013-06 & 4.09 & 2016Q1 & Sep 2017 & 17 / $-$3 & 20 / 0 & 461,435 & 541,963 \\
-(ii-t) as-of training window only, 2012-09 to 2013-03 & 4.14 & 2016Q1 & Sep 2017 & 17 / $-$3 & 20 / 0 & 461,435 & 541,963 \\
+(i) reference, 2012-09 to 2013-12; rate 3.86\% & 2015Q2 (Dec 2016) & 26 / +6 / 687,800 & 29 / +9 / 768,328 \\
+(ii) as-of development, 2012-09 to 2013-06; rate 4.09\% & 2016Q1 (Sep 2017) & 17 / $-$3 / 461,435 & 20 / 0 / 541,963 \\
+(ii-t) as-of training only, 2012-09 to 2013-03; rate 4.14\% & 2016Q1 (Sep 2017) & 17 / $-$3 / 461,435 & 20 / 0 / 541,963 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\smallskip\parbox{0.95\linewidth}{\footnotesize A vintage is deteriorated when its month-12 default rate is at least 1.2 times the window rate. Yellow = first A/E $>1.10$ (2015Q4 loans, knowable Jun 2017); red = first A/E $>1.25$ (2016Q1 loans, knowable Sep 2017). Lag in months from the first day of the first deteriorated vintage; ``vs knowable'' = months after that vintage's own month-12 outcome became knowable. Loans = 36-month individual loans issued from the first worse vintage through the alarm quarter. Source: reports/paper/alarm\_lag\_truth\_windows.json (PREREG amendment A1, notes/12).}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize A vintage is deteriorated when its month-12 default rate is at least 1.2 times the window rate. Amber = first A/E $>1.10$ (2015Q4 loans, knowable Jun 2017); red = first A/E $>1.25$ (2016Q1 loans, knowable Sep 2017). Months are counted from the first day of the first deteriorated vintage; ``vs knowable'' = months after that vintage's own month-12 outcome became knowable; loans = 36-month individual loans issued from the first deteriorated vintage through the alarm quarter. Under window (ii) the amber alarm fires on 2015Q4 loans, which that window does not count as deteriorated. Source: reports/paper/alarm\_lag\_truth\_windows.json (amendment A1, notes/12).}
 \end{table}

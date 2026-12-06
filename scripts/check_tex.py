@@ -17,9 +17,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from texexpand import expand, included_files  # noqa: E402
+from texexpand import active_mains, expand, included_files  # noqa: E402
 
-mains = [Path(a).resolve() for a in sys.argv[1:]] or sorted((ROOT / "paper").glob("*/main.tex"))
+mains = [Path(a).resolve() for a in sys.argv[1:]] or active_mains(ROOT)
 fails = warns = 0
 
 

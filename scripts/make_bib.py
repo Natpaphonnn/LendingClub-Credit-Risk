@@ -10,10 +10,10 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from texexpand import expand  # noqa: E402
+from texexpand import active_mains, expand  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-cited = sorted({k.strip() for tex in (ROOT / "paper").glob("*/main.tex")
+cited = sorted({k.strip() for tex in active_mains(ROOT)
                 for m in re.findall(r"\\cite[tp]?\{([^}]*)\}", re.sub(r"(?<!\\)%.*", "", expand(tex))) for k in m.split(",")})
 ver = {r["key"]: r for r in csv.DictReader((ROOT / "paper" / "references_verified.csv").open())}
 manual = (ROOT / "paper" / "references_manual.bib").read_text()

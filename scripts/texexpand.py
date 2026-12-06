@@ -27,6 +27,14 @@ def expand(path, with_files=False):
     return parts if with_files else "".join(t for _, t in parts)
 
 
+def active_mains(root):
+    """Venue main.tex files still maintained (paper/active_venues.txt); dropped venues keep their files but are not checked."""
+    f = Path(root) / "paper" / "active_venues.txt"
+    names = [x.strip() for x in f.read_text().splitlines() if x.strip()] if f.exists() else None
+    mains = sorted((Path(root) / "paper").glob("*/main.tex"))
+    return [m for m in mains if names is None or m.parent.name in names]
+
+
 def included_files(path):
     return sorted({p for p, _ in expand(path, with_files=True)})
 

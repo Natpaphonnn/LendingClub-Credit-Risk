@@ -1,10 +1,13 @@
-% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
-\subsection{Ranking holds, level drifts}\label{sec:rank-level}
+% Shared section — included by every venue version (paper/qrd, firn, bocconi). Edit here, not in a venue main.tex.
+\subsection{Ranking holds on complete-outcome quarters; the level drifts}\label{sec:rank-level}
 Table~\ref{tab:discrimination} reports ranking and calibration level.
 On 2015 loans the champion reaches a Gini of 36.7, against 33.7 for the scorecard and 35.7 for LendingClub's sub-grade.
-The gain over the scorecard meets the pre-registered rule; the gain over the sub-grade is a descriptive benchmark.
-Ranking does not degrade on the quarters whose outcomes are complete (Figure~\ref{fig:rank-level}a).
-The champion's KS stays between 25.8 and 27.2, above its amber line of 0.9 times the validation KS of 26.2.
+The gain over the scorecard meets the pre-specified rule; the champion ranks only slightly above the sub-grade, a descriptive comparison.
+Ranking does not degrade on the quarters whose final outcomes are complete (Figure~\ref{fig:rank-level}a).
+On those quarters the champion's KS stays between 25.8 and 27.2, above its amber line of 0.9 times the validation KS of 26.2.
+Later quarters cannot be judged on final outcomes.
+Against the month-12 outcome, a descriptive check, the champion's KS falls to between 0.87 and 0.89 of its 2014 level for 2016Q2 to 2016Q4.
+That is below the 0.9 ratio used for the final-outcome amber line, so ranking is not shown to hold after 2015Q3.
 
 The level fails.
 On 2015 loans the champion predicts a mean PD of 13.2\% against an observed bad rate of 14.9\%.
@@ -14,19 +17,20 @@ Figure~\ref{fig:rank-level} shows the month-12 ratio by vintage for both models;
 For the champion it rises from 0.93 for 2014Q1 loans, peaks at 1.46 for 2016Q3 and ends at 1.41 for 2017Q3.
 The champion's training labels matured only around 2017, so this series carries look-ahead.
 We use it for the size of the drift only.
-The as-of model, which carries none, moves from 1.02 for 2015Q1 to a maximum of 1.41 for 2017Q2.
+The as-of model, whose labels were all known by June 2014, moves from 1.02 for 2015Q1 to a maximum of 1.41 for 2017Q2.
 
-Restricting the information set has a price.
-The as-of model ranks worse than the champion on 2015 loans: Gini 33.0 against 36.7.
+The as-of model ranks worse than the champion on the final outcome of 2015 loans: Gini 33.0 against 36.7.
 The paired difference is $-3.76$ points, with a 95\% interval from $-4.05$ to $-3.46$.
-Standard out-of-time validation, which uses labels that matured later, therefore overstates the ranking a lender could have had.
+This gap combines two restrictions that we do not separate.
+The as-of model learns from 7 months of issue dates instead of 16, and from a 12-month label instead of a 36-month one.
+Against the month-12 outcome the two models are close: 37.4 [36.4, 38.2] for the as-of model against 38.7 [37.7, 39.5].
+LendingClub's own sub-grade, at 35.7, also ranks the final outcome better than the as-of model does.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../figures/fig_rank_level.pdf}
-\caption{Ranking holds while the level drifts. (a)~Kolmogorov--Smirnov statistic of the champion by issue quarter, only for quarters whose 36-month outcomes are complete. The band is the 95\% bootstrap interval; the dashed line is the pre-registered amber line. (b)~Month-12 actual-to-expected default ratio by issue quarter for the champion, whose training labels matured later, and for the as-of model, built with information available at 31 December 2014. Dashed lines: pre-registered amber (1.10) and red (1.25). Sources: \texttt{reports/phase1/monitoring.json}, \texttt{reports/phase4/asof\_model.json}.}
+\caption{Ranking holds on complete-outcome quarters while the level drifts. (a)~Kolmogorov--Smirnov statistic of the champion by issue quarter, only for quarters whose 36-month outcomes are complete. The band is the 95\% bootstrap interval; the dashed line is the pre-specified amber line. (b)~Month-12 actual-to-expected default ratio by issue quarter for the champion, whose training labels matured later, and for the as-of model, built with information available at 31 December 2014. Dashed lines: pre-specified amber (1.10) and red (1.25). Sources: \texttt{reports/phase1/monitoring.json}, \texttt{reports/phase4/asof\_model.json}.}
 \label{fig:rank-level}
 \end{figure}
 
 \input{../tables/tab_discrimination.tex}
-

@@ -178,7 +178,7 @@ def fig_timeline():
     for w, lab in (("(i)", "window (i)"), ("(ii)", "window (ii)")):
         t = starts[w]
         ax.axvline(t, color=INK2, linewidth=0.8, linestyle=(0, (2, 2)))
-        ax.text(t, 0.82, f" {lab} start\n {t:%b %Y}", fontsize=6.3, color=INK2, va="bottom")
+        ax.text(t, 0.82, f" first deteriorated\n vintage {w}, {t:%b %Y}", fontsize=6.3, color=INK2, va="bottom")
     ax.axvline(first_alarm, color=INK2, linewidth=0.6, linestyle=(0, (1, 2)))
     for r_, y in ((lag[0], 1.55), (lag[1], 1.45)):                     # brackets: first deteriorated vintage → first alarm
         t0 = pd.Timestamp(r_["first_worse_start"])
@@ -186,6 +186,10 @@ def fig_timeline():
         ax.annotate("", xy=(first_alarm, y), xytext=(t0, y), arrowprops={"arrowstyle": "<->", "color": INK, "linewidth": 0.8, "shrinkA": 0, "shrinkB": 0})
         ax.text(t0 + (first_alarm - t0) / 2, y + 0.012, f"{mapped(str(r_['lag_months_start_to_yellow']))} months · {mapped(f'{loans:,}')} loans",
                 ha="center", va="bottom", fontsize=6.5, color=INK)
+    tight = pd.Timestamp("2016-04-01")                                      # credit tightening reported in the same letter
+    ax.plot([tight, tight], [1.12, 1.23], color=INK2, linewidth=0.9, linestyle=(0, (1, 1.5)))      # short marker, not a full line
+    ax.plot([tight], [1.23], marker="v", color=INK2, markersize=3.5)
+    ax.text(tight, 1.175, " LendingClub tightens\n credit, Apr 2016", fontsize=6.3, color=INK2, va="center", ha="left")
     lc = pd.Timestamp("2016-10-01")                                         # SEC 8-K investor letter, 14 Oct 2016
     ax.axvline(lc, color=ORANGE, linewidth=0.9, linestyle=(0, (1, 1.5)))
     ax.text(lc, 0.82, " LendingClub letter\n Oct 2016", fontsize=6.3, color=INK2, va="bottom", ha="left")

@@ -1,20 +1,25 @@
-% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
+% Shared section — included by every venue version (paper/qrd, firn, bocconi). Edit here, not in a venue main.tex.
 \subsection{Expected-loss shortfall and the refit result}\label{sec:ecl}
-For the 2015 vintage the illustrative lifetime ECL at origination is \$200.6m, and the 12-month ECL is \$99.6m (Table~\ref{tab:ecl}).
-The back-test compares like with like: expected loss at origination without discounting, \$232.4m, against realised net principal loss of \$273.8m.
+For the 2015 vintage the illustrative IFRS~9-style lifetime ECL at origination is \$200.6m with undiscounted loss given default (Table~\ref{tab:ecl}).
+With loss given default discounted at the effective rate it is \$204.1m, the basis that compares like with like with the refit.
+The 12-month ECL is \$99.6m.
+The back-test compares expected loss at origination without discounting, \$232.4m, with realised net principal loss of \$273.8m.
+It covers all 282,934 loans of the 2015 vintage; the ranking tests use the 282,787 with a final outcome, as 147 had no final status at the data cut.
 Realised loss is 1.18 times the expected loss, so the model misses about 15\% of the realised loss.
 Some of the gap is structural.
 On its own development loans the model already sits at 1.03, because the scheduled balance understates exposure at default.
 The shortfall is largest for the safest borrowers: 1.44 in the safest band against 1.03 in the riskiest (Figure~\ref{fig:ecl} and Table~\ref{tab:ecl-detail}).
 
 A natural response is to refit on the latest data.
-We refit the hazard at 31 December 2014 on outcomes a lender could see by then.
+The pre-specified refit re-estimates the hazard at 31 December 2014 on outcomes a lender could see by then, with the tail assumption described in Section~\ref{sec:method}.
 Realised loss becomes 1.27 times the refitted expected loss, wider than 1.18.
+Months 22 to 36 of this refit use the reference hazard, so its outcomes are only partly knowable.
+The pre-specified full-horizon refit, at 1.10, was withdrawn as extrapolation (Section~\ref{sec:method}).
 Swapping in the as-of score and a knowable loss rate leaves it at 1.27.
 With a tail that is also knowable, it reaches 1.41.
 Over the months the refit identifies, the ratio is 1.33 against 1.19 for the reference model.
-The reason is simple: the outcomes knowable in 2014 come from vintages that performed better than 2015.
-A refit cannot learn about drift that has not yet happened.
+A refit on vintages from 2009 gives 1.69, but their early loans carry a degraded score, so we treat it as a sensitivity only.
+The outcomes knowable in 2014 come from vintages that performed better than 2015, so a refit on them cannot anticipate the later drift.
 Changing the default definition to the third or fourth missed instalment leaves the ratio at 1.18 or 1.19.
 
 \begin{figure}[htbp]
@@ -25,4 +30,3 @@ Changing the default definition to the third or fourth missed instalment leaves 
 \end{figure}
 
 \input{../tables/tab_ecl.tex}
-

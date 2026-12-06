@@ -1,6 +1,5 @@
-% FIRN 2027 Household Finance version — household credit fragility in FinTech lending (notes/venues_2026.md §2).
-% Shared results live in paper/sections/*.tex; this file holds only the FIRN abstract, introduction, discussion and conclusion.
-% Operational detail (expected-loss back-test, refit) is moved to the appendix. Do not claim household behaviour the data cannot show.
+% FIRN 2027 Household Finance version — household credit fragility in FinTech lending; reframed after the FABLE review.
+% Shared results live in paper/sections/*.tex; the expected-loss back-test is in the appendix. Do not claim household behaviour the data cannot show.
 % Every number must be in paper/numbers_map.csv.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -11,65 +10,63 @@
 \usepackage{adjustbox}
 \usepackage{graphicx}
 \usepackage{xurl}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
 \usepackage{natbib}
 \newcommand{\doi}[1]{\url{https://doi.org/#1}}
 
-\title{Dating the Alarm: How Late Does Label-Based Monitoring Detect a Credit Deterioration?}
+\title{Dating the Alarm: How Late Does Label-Based Monitoring Detect a Credit Deterioration? Evidence from LendingClub}
 \author{Natpaphon Nukhunthod\\Independent Researcher, Thailand\\\texttt{natpaphon.nukhunthod@gmail.com}}
 \date{}
 \emergencystretch=3em
+\interfootnotelinepenalty=10000
+% citation links off: xdvipdfmx cannot split a link across a page break (links are hidden anyway)
+\makeatletter\AtBeginDocument{\def\hyper@natlinkstart#1{}\def\hyper@natlinkend{}}\makeatother
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Repayment by US marketplace borrowers worsened in every risk group between the 2013 and 2016 vintages.
-An input-stability monitor of the lender's credit model stayed quiet.
-We ask how late a lender that relies on default labels could know, and how much credit it extended meanwhile.
-Using LendingClub loans and decision rules written before the results, we find that default by month 12 rose in every fixed score band.
-It went from 7.0\% to 10.8\% in the riskiest fifth and from 1.1\% to 2.3\% in the safest.
-The applicant mix improved at the same time.
-The boosted model's population stability index therefore never left the green zone, consistent with prior work.
-We date each signal at the month it becomes knowable and use a model restricted to information available at 31 December 2014.
-Its first label-based alarm arrives in June 2017.
-Against the 2012-09 to 2013-12 reference window, that is 26 months after the first deteriorated loans, with 687,800 loans written meanwhile.
-Against the model's own development window, a descriptive check added here, it is 17 months and 461,435 loans.
-Under the stricter window the lag equals the time labels need to mature.
-The platform's month-by-month delinquency history, which the public snapshot does not keep, flagged these vintages about 8 months earlier.
-A faster month-6 signal fails its pre-registered specificity test.
-Our data cannot tell why repayment worsened.
-We discuss what the timing implies for borrowers, for the investors who fund them, and for monitoring in consumer FinTech credit.
+Repayment by LendingClub borrowers worsened in every risk group between the 2013 and 2016 vintages.
+Default by month 12 rose from 7.0\% to 10.8\% in the riskiest fifth of a fixed score and from 1.1\% to 2.3\% in the safest.
+The stability index of our boosted credit model stayed green throughout.
+We ask how early a lender that monitors default labels could see this.
+A month-12 default label, with an assumed 6-month charge-off lag, is knowable 20 months after the first day of an issue quarter.
+With a model restricted to information available at 31 December 2014, the first alarm comes in June 2017.
+That is 26 months after the first deteriorated vintage under the reference window, or 17 months under the model's own development window.
+Meanwhile 687,800 or 461,435 loans were written.
+Changing either line by 0.05 moves the lag between 11 and 32 months; values under 20 are alarms on vintages counted as healthy.
+A faster month-6 signal fails its pre-specified confirmatory test: its specificity is not demonstrated.
+As an external reference date, LendingClub disclosed the deterioration about 8 months before our first alarm and had tightened credit 14 months before it.
+Our data cannot say why repayment worsened.
+We discuss what the floor implies for borrowers, for the investors who fund their loans, and for monitoring in consumer FinTech credit.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 Marketplace lending gives households fast access to unsecured credit.
 Many borrowers use it to repay revolving debt~\citep{balyuk2023fintech}.
 FinTech borrowers can also be more fragile than they look at origination: they default more and re-lever afterwards~\citep{dimaggio2021fintech,chava2021marketplace}.
-When repayment worsens, the lender's credit model keeps scoring new applicants as before.
-The lender learns about the change only from the loans it has already made.
+When repayment worsens, a lender learns about it mainly from the loans it has already made.
 
-This paper asks how late that learning comes.
 We follow LendingClub's consumer loans through the deterioration of its 2015--16 vintages.
-Default by month 12 rose in every score band, including the safest.
-The applicant pool looked as safe as before, or safer.
-A stability index of the lender's score therefore stayed quiet, as prior work leads one to expect~\citep{solozobov2026labelfree,taplin2019pai}.
-We then measure when a lender relying on default labels could first have seen the change.
+Default by month 12 rose in every fixed score band, including the safest.
+The stability index of our boosted model stayed green, as prior work on input-only monitors leads one to expect~\citep{solozobov2026labelfree,taplin2019pai}.
+We then ask how early a monitor built on default labels could have seen the change.
+Such a monitor has a floor: a month-12 default label must first be observable.
 
 The timing matters for households on both sides of the platform.
-While the evidence matures, the lender keeps approving loans under rules and prices set before the deterioration was visible.
-The investors who fund those loans bear the shortfall.
-Between 461,435 and 687,800 loans were written in that window here.
-The lender's own delinquency data moved earlier~\citep{lc2016investorletter}.
-Faster signals exist, but our pre-registered test shows that they are less specific.
+Loans written while the evidence matures carry the deterioration into the book, and the investors who fund them bear the losses.
+Between 461,435 and 687,800 loans were written before the first alarm here.
 
-Our contributions are four.
-First, we measure the alarm lag point in time with a model restricted to information available at 31 December 2014.
-The lag is 26 or 17 months from the first deteriorated vintage, depending on the reference window.
-Second, we show that standard out-of-time validation, which uses labels that matured later, overstates the ranking a lender could have had.
-Third, a pre-registered month-6 early-warning signal fails its confirmatory test on specificity.
-Fourth, an illustrative expected-loss back-test shows that refitting on knowable outcomes widens the loss shortfall (Appendix~\ref{app:ecl}).
+Our contributions are three.
+First, we measure where the first alarm of a month-12 default-label monitor falls, point in time, relative to the first deteriorated vintage.
+The alarm is dated 20 months after the first day of the vintage that trips it.
+That vintage lies three quarters before to four quarters after the first deteriorated one, so the lag is 11 to 32 months.
+Under the pre-specified window and lines it is 26 months; under a descriptive alternative window, 17.
+Second, a faster month-6 default signal fails its pre-specified confirmatory test; its specificity is not demonstrated.
+Third, the as-of model ranks below the reference model, and in an illustrative expected-loss back-test a refit on partly knowable outcomes widens the shortfall.
+LendingClub's own filings give an external reference date, not a like-for-like comparison: the platform tightened credit in April 2016 and disclosed the deterioration in October 2016.
 We do not identify why repayment worsened; LendingClub pointed to rising consumer indebtedness~\citep{lc2016investorletter}.
+The expected-loss detail is in Appendix~\ref{app:ecl}.
 
 Section~\ref{sec:related} reviews related work.
 Sections~\ref{sec:data} and~\ref{sec:method} describe the data and methods.
@@ -86,42 +83,51 @@ Section~\ref{sec:results} reports the results, Section~\ref{sec:limits} their li
 
 \section{What the timing means for borrowers and lenders}\label{sec:implications}
 \paragraph{Fragility spread beyond the riskiest borrowers.}
-Default by month 12 rose in every score band, and in the safest fifth it roughly doubled (Section~\ref{sec:psi}).
-Within the scope of these data, the deterioration was not confined to marginal borrowers.
-We cannot say whether it came from borrower over-indebtedness, platform competition or the macro environment.
+Default by month 12 rose in every score band (Section~\ref{sec:psi}).
+In the safest fifth it rose to 2.28\% for 2016Q3 loans, from a trough of 1.09\% for 2013Q4 and from 1.69\% for 2012Q4.
+The deterioration was therefore not confined to marginal borrowers, within the scope of these data.
+We cannot say whether it came from borrower indebtedness, competition among platforms or the macro environment.
 
-\paragraph{Learning from defaults is slow by construction.}
-A month-12 default signal is knowable only 18 months after the issue quarter ends (Section~\ref{sec:lag}).
-Under the stricter window the alarm comes as soon as the deterioration is observable.
-Under the reference window the monitor adds about 6 months.
-Between 461,435 and 687,800 loans were written while the evidence matured.
-Those loans were approved and priced on evidence that had not caught up.
+\paragraph{Know the floor of each label.}
+A month-12 default label is knowable 18 months after the issue quarter ends.
+No monitor built on it can alarm earlier (Section~\ref{sec:lag}).
+A monitoring report should show each signal with the date it became knowable, as in Table~\ref{tab:monitoring}.
+The alarm is dated 20 months after the first day of the vintage that trips it.
+Which vintage trips it rests on knife-edges (Table~\ref{tab:sensitivity}).
 
-\paragraph{Faster evidence is less specific.}
-The platform's month-by-month delinquency history flagged the 2015 and early-2016 vintages in October 2016~\citep{lc2016investorletter}.
-That was about 8 months before our first month-12 alarm.
-A month-6 default signal is the faster label available in the public file.
-Its pre-registered confirmatory test on 60-month loans failed.
-It caught all 9 deteriorated quarters, yet stayed quiet in only 4 of 6 healthy ones.
+\paragraph{Watch earlier evidence, under pre-specified rules.}
+LendingClub tightened credit in April 2016 and disclosed the deterioration in October 2016~\citep{lc2016investorletter}.
+The disclosure came about 8 months before our first alarm.
+Its letter refers to delinquency trends by vintage; that earlier action is consistent with the use of delinquency data, which the public file cannot test.
+The faster label in the public file, default by month 6, failed its pre-specified confirmatory test on 60-month loans.
+It caught all 9 deteriorated quarters, but only 4 of 6 healthy quarters stayed quiet.
+Its specificity is therefore not demonstrated.
+Its two false alarms came from quarters at 1.13 and 1.14 times the reference rate.
+Both lie just below the 1.2 deterioration line.
 An early label mixes the timing of default with its level.
+It needs a decision rule written before the data arrive.
 
-\paragraph{Validation should respect what was knowable.}
-Out-of-time tests that use labels matured after the decision date overstate the ranking a lender could have had (Section~\ref{sec:rank-level}).
-For consumer FinTech credit, where vintages turn over quickly, that gap directly affects who is approved.
+\paragraph{Validate as of the decision date, and say what the gap contains.}
+The as-of model ranks below the reference model (Section~\ref{sec:rank-level}).
+That gap mixes a shorter training window with a shorter label horizon.
+A validation report should separate them where it can.
+Refits deserve the same care.
+Outcomes knowable at the reporting date come from earlier vintages.
+In our back-test, which covers the 2015 vintage only, a refit on partly knowable outcomes widened the loss shortfall (Section~\ref{sec:ecl}).
 
 \section{Conclusion}\label{sec:conclusion}
-Repayment by marketplace borrowers worsened in every risk group while an input-stability monitor stayed quiet.
-Dated point in time, a label-based alarm fires 17 to 26 months after the first deteriorated loans, depending on the reference window.
-Under the stricter window that lag is the time labels need to mature.
-The lender's own delinquency history moved earlier, and a faster month-6 signal is not specific enough.
-For household credit, the cost of slow learning is the credit extended in between.
+Repayment by LendingClub borrowers worsened in every risk group while the stability index of our boosted model stayed green.
+A monitor built on a month-12 default label raises its alarm 20 months after the first day of the vintage that trips it.
+Under the pre-specified window and lines that is 26 months after the first deteriorated vintage; under a descriptive alternative window, 17.
+Changing either line by 0.05 moves it between 11 and 32 months.
+LendingClub reacted earlier, and a faster default label does not demonstrate specificity.
+For household credit, the loans written before the alarm are the cost of learning only from defaults.
 
 \section*{Data and code availability}
-Code, aggregate results and the pre-registration record are available at \url{https://github.com/Natpaphonnn/LendingClub-Credit-Risk}.
+Code, aggregate results and the pre-specification record are available at \url{https://github.com/Natpaphonnn/LendingClub-Credit-Risk}.\footnote{A non-peer-reviewed blog summary of earlier results from this project is public at \url{https://medium.com/@natpaphon.nukhunthod/the-alarm-that-never-rang-043d13f0ee20}. This paper revises and extends it.}
 Row-level data are not redistributed.
 
 \input{../sections/appendix.tex}
-
 \section{Expected-loss back-test}\label{app:ecl}
 This appendix gives the operational detail behind the fourth contribution.
 \input{../sections/results_ecl.tex}
@@ -130,6 +136,6 @@ This appendix gives the operational detail behind the fourth contribution.
 AI tools assisted with code and editing. The author is responsible for all content.
 
 \bibliographystyle{plainnat}
-{\raggedright\bibliography{../references}}
+{\raggedright\interlinepenalty=10000\bibliography{../references}}
 
 \end{document}

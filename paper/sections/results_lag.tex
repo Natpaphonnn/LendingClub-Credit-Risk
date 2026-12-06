@@ -1,39 +1,60 @@
-% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
-\subsection{How late is the alarm, dated point in time?}\label{sec:lag}
+% Shared section — included by every venue version (paper/qrd, firn, bocconi). Edit here, not in a venue main.tex.
+\subsection{The floor of a month-12 alarm, and where the first alarm falls}\label{sec:lag}
 We date each signal at the first month it could be known.
+A month-12 default label, with the 6-month charge-off lag we assume, is knowable 18 months after the issue quarter ends.
+Counted from the first day of the issue quarter, that is 20 months.
+No monitor built on this label can alarm earlier; we call this its floor.
+The data audit notes that charge-off usually follows the last payment by about 4 to 5 months.
+A shorter lag would move the floor, and every alarm date, earlier one-for-one.
 For timing we use only the as-of model, built with data available at 31 December 2014.
-Its month-12 actual-to-expected ratio first exceeds the 1.10 line for loans issued in 2015Q4.
-That reading becomes knowable in June 2017.
-The ratio first exceeds 1.25 for 2016Q1 loans, knowable in September 2017.
-Whether this is late depends on which vintage counts as the first ``deteriorated'' one.
-We report two definitions and do not pick one.
-Under the reference window (2012-09 to 2013-12), the first deteriorated vintage is 2015Q2.
-The first alarm then comes 26 months after those loans were first issued and 6 months after their own outcome was knowable.
-The platform wrote 687,800 loans in between.
-Under the as-of model's own development window (2012-09 to 2013-06), the first deteriorated vintage is 2016Q1.
-The first alarm then comes 17 months after issue.
-The red alarm fires in the month the vintage's outcome first becomes knowable.
-The platform wrote 461,435 loans in between.
-The lag is therefore mostly the label's own observation time: a month-12 signal is knowable only 18 months after the issue quarter ends.
-A label-based monitor cannot beat that delay; it can only avoid adding to it.
-The label-free monitor, the population stability index of the boosted model's score, never left the green zone.
-The cost of relying on labels is the loans written while the evidence matures: between 461,435 and 687,800 here.
+Its month-12 actual-to-expected ratio first exceeds 1.10 for loans issued in 2015Q4, knowable in June 2017.
+It first exceeds 1.25 for 2016Q1 loans, knowable in September 2017.
 
-The platform itself moved earlier.
+How these dates compare with the first deteriorated vintage depends on definitions (Table~\ref{tab:lag}).
+Under the pre-specified reference window (2012-09 to 2013-12), the first deteriorated vintage is 2015Q2.
+The amber alarm comes 26 months after those loans were first issued and 6 months after their own outcome was knowable.
+In between, 687,800 36-month individual loans were issued.
+That window's month-12 rate, 3.86\%, was not knowable on 31 December 2014 and lies below the as-of model's development rate of 4.09\%.
+Under the as-of model's own development window (2012-09 to 2013-06), the first deteriorated vintage is 2016Q1.
+The amber alarm then fires on 2015Q4 loans, which this window does not count as deteriorated.
+It comes 17 months after 2016Q1 began and 3 months before 2016Q1's outcome is knowable, with 461,435 loans written.
+The red alarm fires in the month 2016Q1's outcome becomes knowable: 20 months after issue, with 541,963 loans written.
+The as-of training window alone (2012-09 to 2013-03) gives the same first deteriorated vintage and the same lags (Table~\ref{tab:lag}).
+Either way, the alarm is dated 20 months after the first day of the vintage that trips it.
+
+Both definitions sit on knife-edges (Table~\ref{tab:sensitivity}).
+The 2015Q4 month-12 default rate, 4.899\%, lies just below the window-(ii) line of 4.905\%.
+The as-of ratio for 2015Q2 and 2015Q3, 1.093, lies just below the 1.10 amber line.
+When either line changes by 0.05, the vintage that trips the alarm lies three quarters before to four quarters after the first deteriorated one.
+The lag is therefore 11 to 32 months.
+Values under 20 months are alarms on vintages that the definition counts as healthy.
+Within this grid the alarm sits 9 months before to 12 months after the first deteriorated vintage's own knowable date.
+Just above the 2015Q4 ratio of 1.160, the alarm moves to 2016Q1 loans, knowable in September 2017, and then sits up to 15 months after that date.
+
+Sampling noise alone moves the amber alarm as well.
+In a parametric bootstrap of the quarterly default counts, a descriptive check added for this paper, the amber alarm falls on 2015Q4 loans in 42\% of replicates.
+It falls on 2015Q2 loans in 36\% and on 2015Q3 loans in 22\%, that is, up to two quarters earlier.
+The red alarm stays on 2016Q1 loans, knowable in September 2017, in more than 99\% of replicates.
+The 95\% interval of the amber lag is 17 to 32 months under window (i) and 11 to 20 months under window (ii).
+These intervals ignore default correlation within vintages, so they are too narrow.
+Meanwhile the stability index of the boosted model's score never left the green zone (Section~\ref{sec:psi}).
+
+As an external reference date, LendingClub moved earlier.
 Its investor letter of 14 October 2016 states: ``Higher delinquencies are more evident in 2015 and early 2016 vintages, which coincides with an uptick in consumer indebtedness in the U.S.''~\citep{lc2016investorletter}.
 The same letter reports: ``The credit policy was tightened in April 2016 to remove populations primarily characterized by borrowers with high indebtedness, an increased propensity to accumulate debt, and lower credit scores.''\footnote{LendingClub Corporation, Form 8-K, Exhibit 99.1, investor letter dated 14 October 2016, \url{https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm}, accessed 27 November 2026.}
-That judgement drew on the month-by-month delinquency history the lender saw at the time.
-It came about 8 months before our first label-based alarm.
-The public file keeps only a loan-status snapshot taken at download.
-Our lag is therefore the cost of monitoring with default labels at a fixed horizon, not a bound on what a lender could know.
-Table~\ref{tab:lag} reports both windows, and Figure~\ref{fig:timeline} places the signals on a calendar.
+LendingClub thus disclosed the deterioration about 8 months before our first alarm and, by its own account, had tightened credit 14 months before it.
+Of the 687,800 loans above, 366,843 were issued from 2016Q2, after that tightening.
+Its letter refers to delinquency trends by vintage, while the public file keeps only a loan-status snapshot taken at download.
+LendingClub's earlier action is consistent with the use of delinquency data, which the public file cannot test.
+The comparison is not like for like: the platform held monthly payment data that the public file lacks.
+Figure~\ref{fig:timeline} places the signals on a calendar.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../figures/fig_timeline.pdf}
-\caption{The alarm on a calendar. The as-of model's month-12 actual-to-expected ratio is plotted at the month each value became knowable, 18 months after its issue quarter ends. Black dotted lines mark the first day of the first deteriorated vintage under truth window (i) and window (ii). Arrows give the months and the loans written from the start of the first deteriorated vintage to the first (amber) alarm under each window. The orange dotted line marks LendingClub's investor letter of 14 October 2016, which drew on month-by-month delinquency history that the public file does not keep. Dashed lines: amber (1.10) and red (1.25). Sources: \texttt{reports/phase4/asof\_model.json}, \texttt{reports/paper/alarm\_lag\_truth\_windows.json}; \citet{lc2016investorletter}.}
+\caption{The alarm on a calendar, against the floor of a month-12 label. The as-of model's month-12 actual-to-expected ratio is plotted at the month each value became knowable, 18 months after its issue quarter ends. Black dotted lines mark the first day of the first deteriorated vintage under truth window (i) and window (ii); the grey dotted line marks LendingClub's April 2016 credit tightening. Arrows give the months and the loans written from the start of the first deteriorated vintage to the first (amber) alarm under each window. The thin dotted vertical line marks that alarm (June 2017). Under window (ii) that alarm fires on 2015Q4 loans, which the window does not count as deteriorated. The orange dotted line marks LendingClub's investor letter of 14 October 2016, which reports delinquency trends by vintage. Dashed lines: amber (1.10) and red (1.25). Sources: \texttt{reports/phase4/asof\_model.json}, \texttt{reports/paper/alarm\_lag\_truth\_windows.json}; \citet{lc2016investorletter}.}
 \label{fig:timeline}
 \end{figure}
 
 \input{../tables/tab_alarm_lag.tex}
-
+\input{../tables/tab_sensitivity.tex}

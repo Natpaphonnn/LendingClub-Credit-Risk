@@ -1,0 +1,414 @@
+{
+ "amendment": "notes/13_prereg_amendment_threshold_sensitivity.md (A2)",
+ "status": "descriptive, added for the paper",
+ "window_rates": {
+  "(i)": 0.03858869930028504,
+  "(ii)": 0.040873177486356604
+ },
+ "grid": [
+  {
+   "window": "(i)",
+   "k": 1.15,
+   "a": 1.05,
+   "first_worse": "2014Q4",
+   "first_worse_truth_knowable": "2016-06",
+   "alarm_vintage": "2015Q2",
+   "alarm_knowable": "2016-12",
+   "lag_months_start_to_alarm": 26,
+   "lag_months_truth_to_alarm": 6,
+   "loans_first_worse_to_alarm_quarter": 651231
+  },
+  {
+   "window": "(i)",
+   "k": 1.15,
+   "a": 1.1,
+   "first_worse": "2014Q4",
+   "first_worse_truth_knowable": "2016-06",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 32,
+   "lag_months_truth_to_alarm": 12,
+   "loans_first_worse_to_alarm_quarter": 794389
+  },
+  {
+   "window": "(i)",
+   "k": 1.15,
+   "a": 1.15,
+   "first_worse": "2014Q4",
+   "first_worse_truth_knowable": "2016-06",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 32,
+   "lag_months_truth_to_alarm": 12,
+   "loans_first_worse_to_alarm_quarter": 794389
+  },
+  {
+   "window": "(i)",
+   "k": 1.2,
+   "a": 1.05,
+   "first_worse": "2015Q2",
+   "first_worse_truth_knowable": "2016-12",
+   "alarm_vintage": "2015Q2",
+   "alarm_knowable": "2016-12",
+   "lag_months_start_to_alarm": 20,
+   "lag_months_truth_to_alarm": 0,
+   "loans_first_worse_to_alarm_quarter": 544642
+  },
+  {
+   "window": "(i)",
+   "k": 1.2,
+   "a": 1.1,
+   "first_worse": "2015Q2",
+   "first_worse_truth_knowable": "2016-12",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 26,
+   "lag_months_truth_to_alarm": 6,
+   "loans_first_worse_to_alarm_quarter": 687800
+  },
+  {
+   "window": "(i)",
+   "k": 1.2,
+   "a": 1.15,
+   "first_worse": "2015Q2",
+   "first_worse_truth_knowable": "2016-12",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 26,
+   "lag_months_truth_to_alarm": 6,
+   "loans_first_worse_to_alarm_quarter": 687800
+  },
+  {
+   "window": "(i)",
+   "k": 1.25,
+   "a": 1.05,
+   "first_worse": "2015Q4",
+   "first_worse_truth_knowable": "2017-06",
+   "alarm_vintage": "2015Q2",
+   "alarm_knowable": "2016-12",
+   "lag_months_start_to_alarm": 14,
+   "lag_months_truth_to_alarm": -6,
+   "loans_first_worse_to_alarm_quarter": 406848
+  },
+  {
+   "window": "(i)",
+   "k": 1.25,
+   "a": 1.1,
+   "first_worse": "2015Q4",
+   "first_worse_truth_knowable": "2017-06",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 20,
+   "lag_months_truth_to_alarm": 0,
+   "loans_first_worse_to_alarm_quarter": 550006
+  },
+  {
+   "window": "(i)",
+   "k": 1.25,
+   "a": 1.15,
+   "first_worse": "2015Q4",
+   "first_worse_truth_knowable": "2017-06",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 20,
+   "lag_months_truth_to_alarm": 0,
+   "loans_first_worse_to_alarm_quarter": 550006
+  },
+  {
+   "window": "(ii)",
+   "k": 1.15,
+   "a": 1.05,
+   "first_worse": "2015Q4",
+   "first_worse_truth_knowable": "2017-06",
+   "alarm_vintage": "2015Q2",
+   "alarm_knowable": "2016-12",
+   "lag_months_start_to_alarm": 14,
+   "lag_months_truth_to_alarm": -6,
+   "loans_first_worse_to_alarm_quarter": 406848
+  },
+  {
+   "window": "(ii)",
+   "k": 1.15,
+   "a": 1.1,
+   "first_worse": "2015Q4",
+   "first_worse_truth_knowable": "2017-06",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 20,
+   "lag_months_truth_to_alarm": 0,
+   "loans_first_worse_to_alarm_quarter": 550006
+  },
+  {
+   "window": "(ii)",
+   "k": 1.15,
+   "a": 1.15,
+   "first_worse": "2015Q4",
+   "first_worse_truth_knowable": "2017-06",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 20,
+   "lag_months_truth_to_alarm": 0,
+   "loans_first_worse_to_alarm_quarter": 550006
+  },
+  {
+   "window": "(ii)",
+   "k": 1.2,
+   "a": 1.05,
+   "first_worse": "2016Q1",
+   "first_worse_truth_knowable": "2017-09",
+   "alarm_vintage": "2015Q2",
+   "alarm_knowable": "2016-12",
+   "lag_months_start_to_alarm": 11,
+   "lag_months_truth_to_alarm": -9,
+   "loans_first_worse_to_alarm_quarter": 318277
+  },
+  {
+   "window": "(ii)",
+   "k": 1.2,
+   "a": 1.1,
+   "first_worse": "2016Q1",
+   "first_worse_truth_knowable": "2017-09",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 17,
+   "lag_months_truth_to_alarm": -3,
+   "loans_first_worse_to_alarm_quarter": 461435
+  },
+  {
+   "window": "(ii)",
+   "k": 1.2,
+   "a": 1.15,
+   "first_worse": "2016Q1",
+   "first_worse_truth_knowable": "2017-09",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 17,
+   "lag_months_truth_to_alarm": -3,
+   "loans_first_worse_to_alarm_quarter": 461435
+  },
+  {
+   "window": "(ii)",
+   "k": 1.25,
+   "a": 1.05,
+   "first_worse": "2016Q1",
+   "first_worse_truth_knowable": "2017-09",
+   "alarm_vintage": "2015Q2",
+   "alarm_knowable": "2016-12",
+   "lag_months_start_to_alarm": 11,
+   "lag_months_truth_to_alarm": -9,
+   "loans_first_worse_to_alarm_quarter": 318277
+  },
+  {
+   "window": "(ii)",
+   "k": 1.25,
+   "a": 1.1,
+   "first_worse": "2016Q1",
+   "first_worse_truth_knowable": "2017-09",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 17,
+   "lag_months_truth_to_alarm": -3,
+   "loans_first_worse_to_alarm_quarter": 461435
+  },
+  {
+   "window": "(ii)",
+   "k": 1.25,
+   "a": 1.15,
+   "first_worse": "2016Q1",
+   "first_worse_truth_knowable": "2017-09",
+   "alarm_vintage": "2015Q4",
+   "alarm_knowable": "2017-06",
+   "lag_months_start_to_alarm": 17,
+   "lag_months_truth_to_alarm": -3,
+   "loans_first_worse_to_alarm_quarter": 461435
+  }
+ ],
+ "first_red": {
+  "issue_q": "2016Q1",
+  "knowable": "2017-09",
+  "a": 1.25
+ },
+ "knife_edges": [
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.15,
+   "issue_q": "2014Q4",
+   "def12_pct": 4.50019992,
+   "line_pct": 4.437700419532779,
+   "ratio": 1.1661963221358846
+  },
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.2,
+   "issue_q": "2014Q4",
+   "def12_pct": 4.50019992,
+   "line_pct": 4.630643916034204,
+   "ratio": 1.1661963221358846
+  },
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.15,
+   "issue_q": "2015Q1",
+   "def12_pct": 4.39640086,
+   "line_pct": 4.437700419532779,
+   "ratio": 1.1392974989357896
+  },
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.2,
+   "issue_q": "2015Q2",
+   "def12_pct": 4.6962100200000005,
+   "line_pct": 4.630643916034204,
+   "ratio": 1.2169910116574754
+  },
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.25,
+   "issue_q": "2015Q2",
+   "def12_pct": 4.6962100200000005,
+   "line_pct": 4.8235874125356295,
+   "ratio": 1.2169910116574754
+  },
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.15,
+   "issue_q": "2015Q3",
+   "def12_pct": 4.56151797,
+   "line_pct": 4.437700419532779,
+   "ratio": 1.182086479387064
+  },
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.2,
+   "issue_q": "2015Q3",
+   "def12_pct": 4.56151797,
+   "line_pct": 4.630643916034204,
+   "ratio": 1.182086479387064
+  },
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.25,
+   "issue_q": "2015Q4",
+   "def12_pct": 4.89889467,
+   "line_pct": 4.8235874125356295,
+   "ratio": 1.2695153655940443
+  },
+  {
+   "type": "deterioration",
+   "window": "(i)",
+   "k": 1.25,
+   "issue_q": "2017Q1",
+   "def12_pct": 4.9786465600000005,
+   "line_pct": 4.8235874125356295,
+   "ratio": 1.2901825275990126
+  },
+  {
+   "type": "deterioration",
+   "window": "(ii)",
+   "k": 1.15,
+   "issue_q": "2014Q4",
+   "def12_pct": 4.50019992,
+   "line_pct": 4.700415410931009,
+   "ratio": 1.1010154327987245
+  },
+  {
+   "type": "deterioration",
+   "window": "(ii)",
+   "k": 1.15,
+   "issue_q": "2015Q2",
+   "def12_pct": 4.6962100200000005,
+   "line_pct": 4.700415410931009,
+   "ratio": 1.1489711123064965
+  },
+  {
+   "type": "deterioration",
+   "window": "(ii)",
+   "k": 1.15,
+   "issue_q": "2015Q3",
+   "def12_pct": 4.56151797,
+   "line_pct": 4.700415410931009,
+   "ratio": 1.1160174594996013
+  },
+  {
+   "type": "deterioration",
+   "window": "(ii)",
+   "k": 1.15,
+   "issue_q": "2015Q4",
+   "def12_pct": 4.89889467,
+   "line_pct": 4.700415410931009,
+   "ratio": 1.198559782056397
+  },
+  {
+   "type": "deterioration",
+   "window": "(ii)",
+   "k": 1.2,
+   "issue_q": "2015Q4",
+   "def12_pct": 4.89889467,
+   "line_pct": 4.904781298362792,
+   "ratio": 1.198559782056397
+  },
+  {
+   "type": "deterioration",
+   "window": "(ii)",
+   "k": 1.2,
+   "issue_q": "2017Q1",
+   "def12_pct": 4.9786465600000005,
+   "line_pct": 4.904781298362792,
+   "ratio": 1.218071817798326
+  },
+  {
+   "type": "deterioration",
+   "window": "(ii)",
+   "k": 1.25,
+   "issue_q": "2017Q1",
+   "def12_pct": 4.9786465600000005,
+   "line_pct": 5.109147185794575,
+   "ratio": 1.218071817798326
+  },
+  {
+   "type": "deterioration",
+   "window": "(ii)",
+   "k": 1.25,
+   "issue_q": "2017Q3",
+   "def12_pct": 5.27394198,
+   "line_pct": 5.109147185794575,
+   "ratio": 1.2903185669282582
+  },
+  {
+   "type": "A/E",
+   "a": 1.05,
+   "issue_q": "2015Q1",
+   "ae12": 1.0209807394288892,
+   "knowable": "2016-09"
+  },
+  {
+   "type": "A/E",
+   "a": 1.1,
+   "issue_q": "2015Q2",
+   "ae12": 1.0930307955614715,
+   "knowable": "2016-12"
+  },
+  {
+   "type": "A/E",
+   "a": 1.1,
+   "issue_q": "2015Q3",
+   "ae12": 1.092850844344647,
+   "knowable": "2017-03"
+  },
+  {
+   "type": "A/E",
+   "a": 1.15,
+   "issue_q": "2015Q4",
+   "ae12": 1.160079414483632,
+   "knowable": "2017-06"
+  }
+ ]
+}

@@ -3,19 +3,20 @@
 \centering\small
 \caption{Illustrative IFRS 9-style expected loss for the 2015 vintage and its back-test against realised loss.}\label{tab:ecl}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{5.2cm}lrrrr}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedleft\arraybackslash}p{1.5cm}>{\raggedleft\arraybackslash}p{1.5cm}>{\raggedleft\arraybackslash}p{1.5cm}>{\raggedleft\arraybackslash}p{1.5cm}}
 \toprule
-Specification & Status & Lifetime PD (\%) & Lifetime ECL (\$m) & Expected loss, undiscounted (\$m) & Realised / expected \\
+Specification & Status & LGD in ECL & Lifetime PD (\%) & Lifetime ECL (\$m) & Expected loss, undisc. (\$m) & Realised / expected \\
 \midrule
-Reference hazard, undiscounted LGD & pre-registered & 13.42 & 200.6 & 232.4 & 1.18 \\
-Refit at 2014-12-31 (months 1--21) + reference tail & pre-registered; lower bound & 12.92 & 188.3 & 215.6 & 1.27 \\
-Refit as above, as-of score and knowable LGD & sensitivity & 12.64 & 188.2 & 215.6 & 1.27 \\
-Refit, knowable tail (2009-start refit) & sensitivity & 10.68 & 171.8 & 194.5 & 1.41 \\
-Refit on vintages from 2009 (degraded score) & sensitivity & 9.21 & 143.1 & 162.4 & 1.69 \\
-Default at 3rd missed instalment & pre-registered & 13.10 & 198.8 & 231.2 & 1.18 \\
-Default at 4th missed instalment & post hoc & 12.88 & 195.9 & 230.1 & 1.19 \\
+Reference hazard & pre-specified & undiscounted & 13.42 & 200.6 & 232.4 & 1.18 \\
+Reference hazard & pre-specified & discounted & 13.42 & 204.1 & -- & -- \\
+Refit at 2014-12-31 (months 1--21) + reference tail & pre-specified refit; post-review tail assumption (deviation) & discounted & 12.92 & 188.3 & 215.6 & 1.27 \\
+Refit as above, as-of score and knowable LGD & sensitivity & discounted & 12.64 & 188.2 & 215.6 & 1.27 \\
+Refit, knowable tail (2009-start refit) & sensitivity & discounted & 10.68 & 171.8 & 194.5 & 1.41 \\
+Refit on vintages from 2009 (degraded score) & sensitivity & discounted & 9.21 & 143.1 & 162.4 & 1.69 \\
+Default at 3rd missed instalment & pre-specified & discounted & 13.10 & 198.8 & 231.2 & 1.18 \\
+Default at 4th missed instalment & post hoc & discounted & 12.88 & 195.9 & 230.1 & 1.19 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\par\smallskip\parbox{0.95\linewidth}{\footnotesize Realised net principal loss of the 2015 vintage: \$273.8m. ``Expected loss, undiscounted'' is the expected loss at origination on the back-test basis (comparable with realised loss); ``lifetime ECL'' discounts at the effective interest rate. LendingClub did not report under IFRS 9; this is a principle-based illustration. Source: reports/phase2/ecl\_benchmark.json.}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Realised net principal loss of the 2015 vintage: \$273.8m. ``Lifetime ECL'' discounts cash flows at the effective interest rate, with the LGD basis shown; compare the refits with the discounted reference row. ``Expected loss, undiscounted'' is the back-test basis: it uses undiscounted LGD in every row, so its ratios are comparable across rows. LendingClub did not report under IFRS 9; this is a principle-based illustration. Source: reports/phase2/ecl\_benchmark.json.}
 \end{table}

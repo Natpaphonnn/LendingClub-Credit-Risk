@@ -18,6 +18,7 @@ SOURCES = {
     "monitoring": "reports/phase1/monitoring.json",
     "asof": "reports/phase4/asof_model.json",
     "lag": "reports/paper/alarm_lag_truth_windows.json",
+    "sens": "reports/paper/threshold_sensitivity.json",
     "ecl": "reports/phase2/ecl_benchmark.json",
     "selection": "reports/phase1/scorecard_selection.md",
     "vintage": "reports/phase1/vintage.md",
@@ -80,7 +81,7 @@ def tab_discrimination():
     rows.append(["As-of model (data to 2014-06)", "--", ci(af, "gini"), f"{100 * af['ks']:.1f}", "--", "--"])
     d1, d2, d3 = o["delta_gini_M2_minus_M1"], o["delta_gini_M2_minus_LC"], a["oot_delta_gini_asof_minus_M2"]
     note = (f"Gini and KS $\\times 100$; 95\\% bootstrap intervals ($B=500$, loans resampled i.i.d.). Bad rate 2015: {100 * o['bad_rate']:.2f}\\%. "
-            f"Paired differences on 2015: champion $-$ scorecard {f(100 * d1['point'])} [{f(100 * d1['lo'])}, {f(100 * d1['hi'])}] (pre-registered rule); "
+            f"Paired differences on 2015: champion $-$ scorecard {f(100 * d1['point'])} [{f(100 * d1['lo'])}, {f(100 * d1['hi'])}] (pre-specified rule); "
             f"champion $-$ sub-grade {f(100 * d2['point'])} [{f(100 * d2['lo'])}, {f(100 * d2['hi'])}] (descriptive benchmark); "
             f"as-of $-$ champion {f(100 * d3['point'])} [{f(100 * d3['lo'])}, {f(100 * d3['hi'])}]. "
             "CITL = mean PD minus observed bad rate (percentage points). Sources: reports/phase1/metrics.json; reports/phase4/asof_model.json.")
@@ -110,7 +111,7 @@ def tab_monitoring():
                  rows,
                  "A/E champion uses the reference model, whose training labels matured around 2017 (look-ahead); A/E as-of uses the model "
                  "restricted to data available at 31 December 2014. A/E is knowable 18 months after the issue quarter ends. "
-                 "Pre-registered lines: A/E amber $>1.10$, red $>1.25$; PSI amber $\\geq 0.10$, red $\\geq 0.25$. "
+                 "Pre-specified lines: A/E amber $>1.10$, red $>1.25$; PSI amber $\\geq 0.10$, red $\\geq 0.25$. "
                  "Sources: reports/phase1/monitoring.json; reports/phase4/asof_model.json.")
 
 
@@ -121,44 +122,79 @@ def sgn(v):
 def tab_alarm_lag():
     rows = []
     for r in J["lag"]["results"]:
-        nm = "(i) reference window, 2012-09 to 2013-12" if r["window"].startswith("(i)") else (
-            "(ii) as-of development window, 2012-09 to 2013-06" if r["window"].startswith("(ii)") else "(ii-t) as-of training window only, 2012-09 to 2013-03")
+        w = r["window"].split()[0]
+        span = {"(i)": "2012-09 to 2013-12", "(ii)": "2012-09 to 2013-06", "(ii-t)": "2012-09 to 2013-03"}[w]
+        nm = {"(i)": "(i) reference", "(ii)": "(ii) as-of development", "(ii-t)": "(ii-t) as-of training only"}[w]
         ly = [v for k, v in r.items() if k.startswith("loans_issued") and k.endswith("(yellow)")][0]
         lr = [v for k, v in r.items() if k.startswith("loans_issued") and k.endswith("(red)")][0]
-        rows.append([nm, f"{100 * r['window_MOB12_rate']:.2f}", r["first_worse_vintage"], month(r["first_worse_truth_knowable"]),
-                     f"{r['lag_months_start_to_yellow']} / {sgn(r['lag_months_truth_to_yellow'])}",
-                     f"{r['lag_months_start_to_red']} / {sgn(r['lag_months_truth_to_red'])}", f"{ly:,}", f"{lr:,}"])
-    return table("Alarm lag of the as-of model under two truth windows (descriptive, added for the paper).", "tab:lag", ">{\\raggedright\\arraybackslash}p{4.2cm}rlllrrr",
-                 r"Truth window & Rate m12 (\%) & First worse & Its outcome knowable & Yellow: lag / vs knowable & Red: lag / vs knowable & Loans to yellow & Loans to red",
+        rows.append([f"{nm}, {span}; rate {100 * r['window_MOB12_rate']:.2f}\\%",
+                     f"{r['first_worse_vintage']} ({month(r['first_worse_truth_knowable'])})",
+                     f"{r['lag_months_start_to_yellow']} / {sgn(r['lag_months_truth_to_yellow'])} / {ly:,}",
+                     f"{r['lag_months_start_to_red']} / {sgn(r['lag_months_truth_to_red'])} / {lr:,}"])
+    return table("Alarm lag of the as-of model under two truth windows (descriptive, added for the paper).", "tab:lag",
+                 ">{\\raggedright\\arraybackslash}p{5.6cm}>{\\raggedright\\arraybackslash}p{3.0cm}>{\\raggedright\\arraybackslash}p{3.1cm}>{\\raggedright\\arraybackslash}p{3.1cm}",
+                 r"Truth window and its month-12 rate & First deteriorated vintage (its outcome knowable) & Amber alarm: months / vs knowable / loans & Red alarm: months / vs knowable / loans",
                  rows,
-                 "A vintage is deteriorated when its month-12 default rate is at least 1.2 times the window rate. Yellow = first A/E $>1.10$ "
-                 "(2015Q4 loans, knowable Jun 2017); red = first A/E $>1.25$ (2016Q1 loans, knowable Sep 2017). Lag in months from the "
+                 "A vintage is deteriorated when its month-12 default rate is at least 1.2 times the window rate. Amber = first A/E $>1.10$ "
+                 "(2015Q4 loans, knowable Jun 2017); red = first A/E $>1.25$ (2016Q1 loans, knowable Sep 2017). Months are counted from the "
                  "first day of the first deteriorated vintage; ``vs knowable'' = months after that vintage's own month-12 outcome became "
-                 "knowable. Loans = 36-month individual loans issued from the first worse vintage through the alarm quarter. "
-                 "Source: reports/paper/alarm_lag_truth_windows.json (PREREG amendment A1, notes/12).")
+                 "knowable; loans = 36-month individual loans issued from the first deteriorated vintage through the alarm quarter. Under "
+                 "window (ii) the amber alarm fires on 2015Q4 loans, which that window does not count as deteriorated. "
+                 "Source: reports/paper/alarm_lag_truth_windows.json (amendment A1, notes/12).")
+
+
+def tab_sensitivity():
+    g = J["sens"]["grid"]
+    al = {a: next(r for r in g if r["a"] == a) for a in (1.05, 1.10, 1.15)}
+    rows = []
+    for w in ("(i)", "(ii)"):
+        for k in (1.15, 1.20, 1.25):
+            cell = []
+            for a in (1.05, 1.10, 1.15):
+                r = next(x for x in g if x["window"] == w and x["k"] == k and x["a"] == a)
+                c = f"{r['lag_months_start_to_alarm']} ({sgn(r['lag_months_truth_to_alarm'])}); {r['loans_first_worse_to_alarm_quarter']:,}"
+                cell.append(f"\\textbf{{{c}}}" if (w, k, a) == ("(i)", 1.20, 1.10) else c)   # pre-specified: window (i) only
+            first = next(x for x in g if x["window"] == w and x["k"] == k)
+            rows.append([w, f"{k:.2f}", f"{first['first_worse']} ({month(first['first_worse_truth_knowable'])})"] + cell)
+    hdr = (r"Window & $k$ & First deteriorated vintage (outcome knowable) & "
+           + " & ".join(f"$a={a:.2f}$: {al[a]['alarm_vintage']}, {month(al[a]['alarm_knowable'])}" for a in (1.05, 1.10, 1.15)))
+    return table("Sensitivity of the first-alarm lag to small changes of the two lines (descriptive, added for the paper).", "tab:sensitivity",
+                 "ll>{\\raggedright\\arraybackslash}p{2.9cm}>{\\raggedright\\arraybackslash}p{3.0cm}>{\\raggedright\\arraybackslash}p{3.0cm}>{\\raggedright\\arraybackslash}p{3.0cm}",
+                 hdr, rows,
+                 "$k$: a vintage is deteriorated when its month-12 default rate is at least $k$ times the window rate. $a$: the amber line; "
+                 "the alarm is the first as-of quarter with A/E $> a$, dated when knowable (column header). Cells: months from the first day of "
+                 "the first deteriorated vintage to the alarm, and in brackets the months after (+) or before ($-$) that vintage's own outcome "
+                 "became knowable; then the loans issued from the first deteriorated vintage through the alarm quarter. Bold: the pre-specified window and lines. Knife-edges: 2015Q4's month-12 rate is 4.899\\% against the window-(ii) line of "
+                 "4.905\\% at $k=1.2$; the as-of A/E for 2015Q2--Q3 is 1.093 against $a=1.10$; the as-of A/E for 2015Q4 is 1.160, so any amber line just above it moves the alarm to 2016Q1 loans (knowable Sep 2017). "
+                 "Source: reports/paper/threshold_sensitivity.json (amendment A2, notes/13).")
 
 
 def tab_ecl():
     e = J["ecl"]
-    keys = [("(a) reference A, undiscounted LGD", "Reference hazard, undiscounted LGD", "pre-registered"),
-            ("(c) refit at 2014-12-31 as pre-registered (MOB 1–21) + reference tail, discounted LGD (k=12)", "Refit at 2014-12-31 (months 1--21) + reference tail", "pre-registered; lower bound"),
-            ("(c') (c) with as-of score and LGD from defaults known by 2014-06", "Refit as above, as-of score and knowable LGD", "sensitivity"),
-            ("(c'') (c) with the MOB 22–36 tail from the 2009-start refit (knowable at 2014-12)", "Refit, knowable tail (2009-start refit)", "sensitivity"),
-            ("(c2) sensitivity: refit from 2009-01 vintages (full horizon; degraded pre-2012-09 score)", "Refit on vintages from 2009 (degraded score)", "sensitivity"),
-            ("(d) default at 3rd missed instalment (≈ 60 DPD; pre-registered as '90-DPD'), discounted LGD (k=12)", "Default at 3rd missed instalment", "pre-registered"),
-            ("(d') post-hoc: default at 4th missed instalment (≈ 90 DPD), discounted LGD (k=12)", "Default at 4th missed instalment", "post hoc")]
+    keys = [("(a) reference A, undiscounted LGD", "Reference hazard", "pre-specified", "undiscounted"),
+            ("(b) reference A, discounted LGD (k=12)", "Reference hazard", "pre-specified", "discounted"),
+            ("(c) refit at 2014-12-31 as pre-registered (MOB 1–21) + reference tail, discounted LGD (k=12)", "Refit at 2014-12-31 (months 1--21) + reference tail",
+             "pre-specified refit; post-review tail assumption (deviation)", "discounted"),
+            ("(c') (c) with as-of score and LGD from defaults known by 2014-06", "Refit as above, as-of score and knowable LGD", "sensitivity", "discounted"),
+            ("(c'') (c) with the MOB 22–36 tail from the 2009-start refit (knowable at 2014-12)", "Refit, knowable tail (2009-start refit)", "sensitivity", "discounted"),
+            ("(c2) sensitivity: refit from 2009-01 vintages (full horizon; degraded pre-2012-09 score)", "Refit on vintages from 2009 (degraded score)", "sensitivity", "discounted"),
+            ("(d) default at 3rd missed instalment (≈ 60 DPD; pre-registered as '90-DPD'), discounted LGD (k=12)", "Default at 3rd missed instalment", "pre-specified", "discounted"),
+            ("(d') post-hoc: default at 4th missed instalment (≈ 90 DPD), discounted LGD (k=12)", "Default at 4th missed instalment", "post hoc", "discounted")]
     rows = []
-    for k, nm, st in keys:
+    for k, nm, st, lgd in keys:
         r = e[k]
-        rows.append([nm, st, f"{r['mean lifetime PD %']:.2f}", f"{r['lifetime ECL $m']:.1f}", f"{r['backtest: pred EL (undisc.) $m']:.1f}",
-                     f"{r['realised / predicted']:.2f}"])
-    return table("Illustrative IFRS 9-style expected loss for the 2015 vintage and its back-test against realised loss.", "tab:ecl", ">{\\raggedright\\arraybackslash}p{5.2cm}lrrrr",
-                 r"Specification & Status & Lifetime PD (\%) & Lifetime ECL (\$m) & Expected loss, undiscounted (\$m) & Realised / expected",
+        el = r.get("backtest: pred EL (undisc.) $m")
+        rows.append([nm, st, lgd, f"{r['mean lifetime PD %']:.2f}", f"{r['lifetime ECL $m']:.1f}",
+                     "--" if el is None else f"{el:.1f}", "--" if el is None else f"{r['realised / predicted']:.2f}"])
+    R = ">{\\raggedleft\\arraybackslash}p{1.5cm}"
+    return table("Illustrative IFRS 9-style expected loss for the 2015 vintage and its back-test against realised loss.", "tab:ecl",
+                 ">{\\raggedright\\arraybackslash}p{3.4cm}>{\\raggedright\\arraybackslash}p{3.0cm}>{\\raggedright\\arraybackslash}p{2.1cm}" + R * 4,
+                 r"Specification & Status & LGD in ECL & Lifetime PD (\%) & Lifetime ECL (\$m) & Expected loss, undisc. (\$m) & Realised / expected",
                  rows,
-                 f"Realised net principal loss of the 2015 vintage: \\${e['realised_loss_m']:.1f}m. ``Expected loss, undiscounted'' is the "
-                 "expected loss at origination on the back-test basis (comparable with realised loss); ``lifetime ECL'' discounts at the "
-                 "effective interest rate. LendingClub did not report under IFRS 9; this is a principle-based illustration. "
-                 "Source: reports/phase2/ecl_benchmark.json.")
+                 f"Realised net principal loss of the 2015 vintage: \\${e['realised_loss_m']:.1f}m. ``Lifetime ECL'' discounts cash flows at the "
+                 "effective interest rate, with the LGD basis shown; compare the refits with the discounted reference row. ``Expected loss, "
+                 "undiscounted'' is the back-test basis: it uses undiscounted LGD in every row, so its ratios are comparable across rows. "
+                 "LendingClub did not report under IFRS 9; this is a principle-based illustration. Source: reports/phase2/ecl_benchmark.json.")
 
 
 def md_table(path, heading):
@@ -216,7 +252,7 @@ def tab_numbers():
                      for r in rows)
     return ("% generated by paper/tables/make_tables.py — do not edit by hand\n{\\footnotesize\n"
             "\\begin{longtable}{>{\\raggedright\\arraybackslash}p{6.0cm}>{\\raggedright\\arraybackslash}p{1.9cm}>{\\raggedright\\arraybackslash}p{5.2cm}p{1.5cm}}\n"
-            "\\caption{Every number in the text, with its committed source (generated from paper/numbers\\_map.csv; "
+            "\\caption{Every number in the running text, captions and abstract, with its committed source (generated from paper/numbers\\_map.csv; "
             "scripts/check\\_paper\\_numbers.py re-reads each source and fails on any difference).}\\label{tab:numbers}\\\\\n"
             "\\toprule\nClaim & Value & Source file & Commit \\\\\n\\midrule\n\\endfirsthead\n"
             "\\toprule\nClaim & Value & Source file & Commit \\\\\n\\midrule\n\\endhead\n"
@@ -224,7 +260,7 @@ def tab_numbers():
 
 
 TABLES = {"tab_samples.tex": tab_samples, "tab_discrimination.tex": tab_discrimination, "tab_monitoring.tex": tab_monitoring,
-          "tab_alarm_lag.tex": tab_alarm_lag, "tab_ecl.tex": tab_ecl, "tab_bands.tex": tab_bands, "tab_ecl_detail.tex": tab_ecl_detail,
+          "tab_alarm_lag.tex": tab_alarm_lag, "tab_sensitivity.tex": tab_sensitivity, "tab_ecl.tex": tab_ecl, "tab_bands.tex": tab_bands, "tab_ecl_detail.tex": tab_ecl_detail,
           "tab_numbers.tex": tab_numbers}
 
 if __name__ == "__main__":

@@ -1,10 +1,19 @@
-% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
+% Shared section — included by every venue version (paper/qrd, firn, bocconi). Edit here, not in a venue main.tex.
 \section{Method}\label{sec:method}
+\paragraph{Pre-specification.}
+We call an analysis pre-specified when its plan was committed to the project's git history before the analysis was run.
+The record is self-attested: the commit dates are written by the author (Appendix~\ref{app:prereg}).
+The two main plans were committed before model fitting but first pushed to the remote after their results.
+The extensions, which include the as-of model, the 60-month test and the refit, were pushed before they were computed.
+Two descriptive amendments for this paper were written after the qualitative answer was known; they fix definitions only.
+Pre-specified analyses not reported here are an approval-policy optimisation, an IFRS~9 staging illustration and a month-6 table for 36-month loans; all are in the repository.
+A pre-specified macroeconomic link failed its decision rule and is discussed in Section~\ref{sec:limits}.
+
 \paragraph{Models and benchmarks.}
 The first model is a weight-of-evidence logistic scorecard.
 The second is a LightGBM model with monotone constraints, selected from a grid of 12 configurations by validation log loss.
 LendingClub's sub-grade serves as an external benchmark.
-A pre-registered rule makes the boosted model the champion if it beats the scorecard out of time.
+A pre-specified rule makes the boosted model the champion if it beats the scorecard out of time.
 The gain must be at least 2.0 Gini points, with its interval above zero.
 For timing we build an as-of model with the same specification.
 It uses only outcomes known by June 2014, so a lender could have built it on 31 December 2014.
@@ -17,31 +26,27 @@ Intervals come from 500 bootstrap resamples of loans.
 The monitoring signal is the month-12 actual-to-expected ratio (A/E) by issue quarter.
 The PSI compares each quarter's score distribution with the development sample over ten bands.
 
-\paragraph{Pre-registered monitoring rules.}
+\paragraph{Pre-specified monitoring rules.}
 A/E above 1.10 is amber (yellow) and above 1.25 is red.
 PSI at 0.10 or more is amber and at 0.25 or more is red.
 A vintage counts as deteriorated when its month-12 default rate is at least 1.2 times the rate of a reference window.
-The pre-registered window is the development period of the reference models.
+The pre-specified window is the development period of the reference models.
 As a descriptive check added for this paper, we also use the as-of model's own development window.
+A second descriptive check varies both lines slightly (Table~\ref{tab:sensitivity}).
 
 \paragraph{Expected loss.}
 A discrete-time competing-risks hazard model gives lifetime PD, with prepayment as the competing event~\citep{deng2000mortgage}.
 It is fitted on the development window, with the champion score as covariate.
 Loss given default is pooled from development-window defaults at 88.8\%, and exposure follows the scheduled amortising balance.
 We back-test the 2015 vintage: expected loss at origination, undiscounted, against realised net principal loss.
-The pre-registered refit re-estimates the hazard at 31 December 2014 on outcomes observed by June 2014.
-Those outcomes cover only the first 21 months on book, so later months borrow the reference hazard.
-The refit result is therefore a lower bound.
-This split by month was a deviation forced by a bug found in review and is reported as such.
+The pre-specified refit re-estimates the hazard at 31 December 2014 on outcomes observed by June 2014.
+Its first run, over the full 36 months, gave a ratio of 1.10 and was withdrawn.
+Months 22 to 36 were not identified by the data, so that result was extrapolation.
+In the reported refit the knowable outcomes cover the first 21 months on book, and later months borrow the reference hazard.
+This tail assumption was added after review, a deviation from the plan.
+Because the borrowed tail reflects later outcomes, the refit result likely understates the gap; we do not prove that it is a bound.
 
 \paragraph{Early-warning test.}
 A month-6 version of the A/E signal was found by looking at the 36-month results, so it proves nothing there.
-We therefore pre-registered a confirmatory test on 60-month loans, which we had not analysed.
+We therefore pre-specified a confirmatory test on 60-month loans, which we had not analysed apart from resolution rates seen in the data audit.
 The signal had to reach at least 80\% sensitivity and 80\% specificity across issue quarters.
-
-\paragraph{Pre-registration record.}
-The two main plans were committed before model fitting but first pushed after their results, so their order is self-attested.
-The extensions, which include the as-of model, the 60-month test and the refit, were pushed before any computation.
-The second truth window is a dated descriptive amendment.
-Appendix~\ref{app:prereg} lists the commits.
-

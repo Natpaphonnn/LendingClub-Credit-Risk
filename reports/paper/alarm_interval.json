@@ -1,0 +1,53 @@
+{
+ "B": 10000,
+ "seed": 20261206,
+ "status": "descriptive, added for the paper (amendment A3); binomial noise only, ignores default correlation",
+ "n_window_i": 120683,
+ "(i)": {
+  "first_worse_share": {
+   "2014Q4": 0.1262,
+   "2015Q1": 0.0089,
+   "2015Q2": 0.6064,
+   "2015Q3": 0.0234,
+   "2015Q4": 0.2318,
+   "2016Q1": 0.0033
+  },
+  "amber_vintage_share": {
+   "2015Q2": 0.3615,
+   "2015Q3": 0.2222,
+   "2015Q4": 0.4163
+  },
+  "red_vintage_share": {
+   "2016Q1": 0.9984,
+   "2016Q2": 0.0016
+  },
+  "lag_months_median": 20.0,
+  "lag_months_p2_5": 17.0,
+  "lag_months_p97_5": 32.0,
+  "n_with_lag": 10000,
+  "point_reproduced_share": 0.1958
+ },
+ "(ii)": {
+  "first_worse_share": {
+   "2014Q4": 0.0013,
+   "2015Q2": 0.0485,
+   "2015Q3": 0.0009,
+   "2015Q4": 0.437,
+   "2016Q1": 0.5123
+  },
+  "amber_vintage_share": {
+   "2015Q2": 0.3615,
+   "2015Q3": 0.2222,
+   "2015Q4": 0.4163
+  },
+  "red_vintage_share": {
+   "2016Q1": 0.9984,
+   "2016Q2": 0.0016
+  },
+  "lag_months_median": 17.0,
+  "lag_months_p2_5": 11.0,
+  "lag_months_p97_5": 20.0,
+  "n_with_lag": 10000,
+  "point_reproduced_share": 0.216
+ }
+}

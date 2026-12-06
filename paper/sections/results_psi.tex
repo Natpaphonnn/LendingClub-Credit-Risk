@@ -1,26 +1,25 @@
-% Shared section — included by every venue version (paper/core, qrd, firn, bocconi). Edit here, not in a venue main.tex.
-\subsection{Why the boosted model's stability index stays green}\label{sec:psi}
+% Shared section — included by every venue version (paper/qrd, firn, bocconi). Edit here, not in a venue main.tex.
+\subsection{The boosted model's stability index stays green}\label{sec:psi}
 The PSI of the champion's score stays below the amber line in every quarter from 2014 to 2018.
 Its maximum is 0.057.
 The as-of model's PSI peaks at 0.075, also green.
 The scorecard's PSI does turn amber, at 0.11 and 0.12 in 2018Q3 and 2018Q4 (Figure~\ref{fig:psi-bands}a and Table~\ref{tab:monitoring}).
-That amber reading reflects improving borrowers.
-The share of applicants below the scorecard cut-off falls from 21.0\% in 2014Q1 to 10.3\% in 2018Q4.
+That amber reading coincides with improving applicant measures.
+The share of accepted loans below the scorecard cut-off falls from 21.0\% in 2014Q1 to 10.3\% in 2018Q4.
 The champion's mean predicted PD falls from 12.70\% to 10.69\% over the same quarters.
 
 Repayment moves the other way.
 Within fixed score bands, month-12 default rises in every band (Figure~\ref{fig:psi-bands}b and Table~\ref{tab:bands}).
 In the riskiest fifth it goes from 7.0\% for 2013Q4 loans to 10.8\% for 2016Q3 loans.
 In the safest fifth it goes from 1.1\% to 2.3\%.
-This is concept drift: the same score now means more defaults.
-An index that compares only score distributions cannot see it, which is consistent with prior work~\citep{solozobov2026labelfree,taplin2019pai}.
-Here the mix even improved while repayment worsened, so the one input alarm pointed in the wrong direction.
+The same score band now carries more defaults, which is consistent with concept drift.
+Because the bands are scorecard bands, a shift of mix within bands cannot be ruled out.
+An index that compares only score distributions is not designed to see it~\citep{solozobov2026labelfree,taplin2019pai}.
+The one input alarm that did fire, the scorecard's, pointed to better accepted borrowers.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../figures/fig_psi_bands.pdf}
-\caption{Stable inputs, worse repayment. (a)~Population stability index of three scores by issue quarter, each against its own development sample; dashed lines at the pre-registered amber (0.10) and red (0.25) levels. (b)~Share of loans in default by month 12 within five scorecard bands whose cut points were fixed on the development sample, from the riskiest to the safest fifth. Sources: \texttt{reports/phase1/monitoring.json}, \texttt{reports/phase4/asof\_model.json}, \texttt{reports/phase1/vintage.md}.}
+\caption{Stable inputs, worse repayment. (a)~Population stability index of three scores by issue quarter, each against its own development sample; dashed lines at the pre-specified amber (0.10) and red (0.25) levels. (b)~Share of loans in default by month 12 within five scorecard bands whose cut points were fixed on the development sample, from the riskiest to the safest fifth. Sources: \texttt{reports/phase1/monitoring.json}, \texttt{reports/phase4/asof\_model.json}, \texttt{reports/phase1/vintage.md}.}
 \label{fig:psi-bands}
 \end{figure}
-
-
