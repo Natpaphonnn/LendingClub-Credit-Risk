@@ -105,11 +105,11 @@ Window (ii): loans issued 2016Q1-2017Q3 (to red alarm),"541,963",reports/paper/a
 Window (ii): amber alarm comes 3 months before 2016Q1's outcome is knowable,3,reports/paper/alarm_lag_truth_windows.json,"str(abs(d[""results""][1][""lag_months_truth_to_yellow""]))",bb0612e
 Window (i) month-12 rate (%),3.86,reports/paper/alarm_lag_truth_windows.json,"f'{100*d[""results""][0][""window_MOB12_rate""]:.2f}'",bb0612e
 Window (ii) month-12 rate (%),4.09,reports/paper/alarm_lag_truth_windows.json,"f'{100*d[""results""][1][""window_MOB12_rate""]:.2f}'",bb0612e
-Threshold grid: shortest first-alarm lag (months),11,reports/paper/threshold_sensitivity.json,"str(min([r[""lag_months_start_to_alarm""] for r in d[""grid""] if ""lag_months_start_to_alarm"" in r]))",2c180c2
-Threshold grid: longest first-alarm lag (months),32,reports/paper/threshold_sensitivity.json,"str(max([r[""lag_months_start_to_alarm""] for r in d[""grid""] if ""lag_months_start_to_alarm"" in r]))",2c180c2
-Threshold grid: earliest alarm vs first-worse outcome knowable (months before),9,reports/paper/threshold_sensitivity.json,"str(abs(min([r[""lag_months_truth_to_alarm""] for r in d[""grid""] if ""lag_months_truth_to_alarm"" in r])))",2c180c2
-Threshold grid: latest alarm vs first-worse outcome knowable (months after),12,reports/paper/threshold_sensitivity.json,"str(max([r[""lag_months_truth_to_alarm""] for r in d[""grid""] if ""lag_months_truth_to_alarm"" in r]))",2c180c2
-Knife-edge: window (ii) deterioration line at k=1.2 (%),4.905,reports/paper/threshold_sensitivity.json,"f'{120*d[""window_rates""][""(ii)""]:.3f}'",2c180c2
+Threshold grid: shortest first-alarm lag (months),11,reports/paper/threshold_sensitivity.json,"str(min([r[""lag_months_start_to_alarm""] for r in d[""grid""] if ""lag_months_start_to_alarm"" in r]))",9a0db9d
+Threshold grid: longest first-alarm lag (months),32,reports/paper/threshold_sensitivity.json,"str(max([r[""lag_months_start_to_alarm""] for r in d[""grid""] if ""lag_months_start_to_alarm"" in r]))",9a0db9d
+Threshold grid: earliest alarm vs first-worse outcome knowable (months before),9,reports/paper/threshold_sensitivity.json,"str(abs(min([r[""lag_months_truth_to_alarm""] for r in d[""grid""] if ""lag_months_truth_to_alarm"" in r])))",9a0db9d
+Threshold grid: latest alarm vs first-worse outcome knowable (months after),12,reports/paper/threshold_sensitivity.json,"str(max([r[""lag_months_truth_to_alarm""] for r in d[""grid""] if ""lag_months_truth_to_alarm"" in r]))",9a0db9d
+Knife-edge: window (ii) deterioration line at k=1.2 (%),4.905,reports/paper/threshold_sensitivity.json,"f'{120*d[""window_rates""][""(ii)""]:.3f}'",9a0db9d
 Knife-edge: 2015Q4 month-12 default rate (%),4.899,reports/phase1/monitoring.json,"f'{100*next(r for r in d if r[""issue_q""]==""2015Q4"")[""def12_rate""]:.3f}'",dde83f6
 Knife-edge: as-of A/E12 for 2015Q2 (= 2015Q3),1.093,reports/phase4/asof_model.json,"f'{(lambda col: [None if (isinstance(x,float) and x!=x) else x for x in d[""monitoring""][col]])(""A/E12"")[1]:.3f}'",0077c7f
 Quarter label 2015Q3,2015Q3,reports/phase1/monitoring.json,"d[6][""issue_q""]",dde83f6
@@ -139,18 +139,18 @@ Safest band month-12 default 2016Q3 (%),2.28,reports/phase1/vintage.md,"f'{float
 Safest band month-12 default 2013Q4 trough (%),1.09,reports/phase1/vintage.md,"f'{float(md(""Cumulative default at MOB 12"", ""2013Q4"", ""B5@12"")):.2f}'",5b35a6e
 Safest band month-12 default 2012Q4 (%),1.69,reports/phase1/vintage.md,"f'{float(md(""Cumulative default at MOB 12"", ""2012Q4"", ""B5@12"")):.2f}'",5b35a6e
 Quarter label 2012Q4,2012Q4,reports/phase1/vintage.md,"has(""| 2012Q4"", ""2012Q4"")",5b35a6e
-Threshold grid step (A2): either line changed by 0.05,0.05,reports/paper/threshold_sensitivity.json,"f'{round(sorted({r[""a""] for r in d[""grid""]})[1] - sorted({r[""a""] for r in d[""grid""]})[0], 2):.2f}'",2c180c2
+Threshold grid step (A2): either line changed by 0.05,0.05,reports/paper/threshold_sensitivity.json,"f'{round(sorted({r[""a""] for r in d[""grid""]})[1] - sorted({r[""a""] for r in d[""grid""]})[0], 2):.2f}'",9a0db9d
 As-of A/E12 for 2015Q4 (amber edge just above it moves the alarm to 2016Q1),1.160,reports/phase4/asof_model.json,"f'{(lambda col: [None if (isinstance(x,float) and x!=x) else x for x in d[""monitoring""][col]])(""A/E12"")[3]:.3f}'",0077c7f
-Alarm on 2016Q1 loans (knowable 2017-09) vs window (i) k=1.15 first-worse knowable date (months after),15,reports/paper/threshold_sensitivity.json,"str(months_between(next(r for r in d[""grid""] if r[""window""] == ""(i)"" and r[""k""] == 1.15)[""first_worse_truth_knowable""], d[""first_red""][""knowable""]))",2c180c2
+Alarm on 2016Q1 loans (knowable 2017-09) vs window (i) k=1.15 first-worse knowable date (months after),15,reports/paper/threshold_sensitivity.json,"str(months_between(next(r for r in d[""grid""] if r[""window""] == ""(i)"" and r[""k""] == 1.15)[""first_worse_truth_knowable""], d[""first_red""][""knowable""]))",9a0db9d
 Data audit: charge-off usually about 4-5 months after the last payment (lower end),4,reports/audit/audit_tables.md,"has(""charge-off usually ~4-5 months after last payment"", ""4"")",4f0a078
 Data audit: charge-off usually about 4-5 months after the last payment (upper end),5,reports/audit/audit_tables.md,"has(""charge-off usually ~4-5 months after last payment"", ""5"")",4f0a078
 As-of training window end (window ii-t),2013-03,reports/phase4/asof_model.md,"has(""Train 2012-09..2013-03"", ""2013-03"")",0077c7f
 "Refit from 2009 vintages (c2, sensitivity): realised / expected",1.69,reports/phase2/ecl_benchmark.json,"f'{d[""(c2) sensitivity: refit from 2009-01 vintages (full horizon; degraded pre-2012-09 score)""][""realised / predicted""]:.2f}'",dde83f6
-A3: share of replicates with amber alarm on 2015Q4 (%),42,reports/paper/alarm_interval.json,"f'{100*d[""(i)""][""amber_vintage_share""][""2015Q4""]:.0f}'",355d7a0
-A3: share of replicates with amber alarm on 2015Q2 (%),36,reports/paper/alarm_interval.json,"f'{100*d[""(i)""][""amber_vintage_share""][""2015Q2""]:.0f}'",355d7a0
-A3: share of replicates with amber alarm on 2015Q3 (%),22,reports/paper/alarm_interval.json,"f'{100*d[""(i)""][""amber_vintage_share""][""2015Q3""]:.0f}'",355d7a0
-A3: red alarm on 2016Q1 in more than 99% of replicates,99,reports/paper/alarm_interval.json,"""99"" if d[""(i)""][""red_vintage_share""][""2016Q1""] > 0.99 else ""x""",355d7a0
-"A3: amber lag 95% interval, window (i), lower (months)",17,reports/paper/alarm_interval.json,"f'{d[""(i)""][""lag_months_p2_5""]:.0f}'",355d7a0
-"A3: amber lag 95% interval, window (i), upper (months)",32,reports/paper/alarm_interval.json,"f'{d[""(i)""][""lag_months_p97_5""]:.0f}'",355d7a0
-"A3: amber lag 95% interval, window (ii), lower (months)",11,reports/paper/alarm_interval.json,"f'{d[""(ii)""][""lag_months_p2_5""]:.0f}'",355d7a0
-"A3: amber lag 95% interval, window (ii), upper (months)",20,reports/paper/alarm_interval.json,"f'{d[""(ii)""][""lag_months_p97_5""]:.0f}'",355d7a0
+A3: share of replicates with amber alarm on 2015Q4 (%),42,reports/paper/alarm_interval.json,"f'{100*d[""(i)""][""amber_vintage_share""][""2015Q4""]:.0f}'",9a0db9d
+A3: share of replicates with amber alarm on 2015Q2 (%),36,reports/paper/alarm_interval.json,"f'{100*d[""(i)""][""amber_vintage_share""][""2015Q2""]:.0f}'",9a0db9d
+A3: share of replicates with amber alarm on 2015Q3 (%),22,reports/paper/alarm_interval.json,"f'{100*d[""(i)""][""amber_vintage_share""][""2015Q3""]:.0f}'",9a0db9d
+A3: red alarm on 2016Q1 in more than 99% of replicates,99,reports/paper/alarm_interval.json,"""99"" if d[""(i)""][""red_vintage_share""][""2016Q1""] > 0.99 else ""x""",9a0db9d
+"A3: amber lag 95% interval, window (i), lower (months)",17,reports/paper/alarm_interval.json,"f'{d[""(i)""][""lag_months_p2_5""]:.0f}'",9a0db9d
+"A3: amber lag 95% interval, window (i), upper (months)",32,reports/paper/alarm_interval.json,"f'{d[""(i)""][""lag_months_p97_5""]:.0f}'",9a0db9d
+"A3: amber lag 95% interval, window (ii), lower (months)",11,reports/paper/alarm_interval.json,"f'{d[""(ii)""][""lag_months_p2_5""]:.0f}'",9a0db9d
+"A3: amber lag 95% interval, window (ii), upper (months)",20,reports/paper/alarm_interval.json,"f'{d[""(ii)""][""lag_months_p97_5""]:.0f}'",9a0db9d
