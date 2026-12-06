@@ -111,6 +111,8 @@ Threshold grid: earliest alarm vs first-worse outcome knowable (months before),9
 Threshold grid: latest alarm vs first-worse outcome knowable (months after),12,reports/paper/threshold_sensitivity.json,"str(max([r[""lag_months_truth_to_alarm""] for r in d[""grid""] if ""lag_months_truth_to_alarm"" in r]))",9a0db9d
 Knife-edge: window (ii) deterioration line at k=1.2 (%),4.905,reports/paper/threshold_sensitivity.json,"f'{120*d[""window_rates""][""(ii)""]:.3f}'",9a0db9d
 Knife-edge: 2015Q4 month-12 default rate (%),4.899,reports/phase1/monitoring.json,"f'{100*next(r for r in d if r[""issue_q""]==""2015Q4"")[""def12_rate""]:.3f}'",dde83f6
+Knife-edge: 2015Q2 month-12 default rate (%),4.696,reports/phase1/monitoring.json,"f'{100*next(r for r in d if r[""issue_q""]==""2015Q2"")[""def12_rate""]:.3f}'",dde83f6
+Knife-edge: window (ii) deterioration line at k=1.15 (%),4.700,reports/paper/threshold_sensitivity.json,"f'{115*d[""window_rates""][""(ii)""]:.3f}'",9a0db9d
 Knife-edge: as-of A/E12 for 2015Q2 (= 2015Q3),1.093,reports/phase4/asof_model.json,"f'{(lambda col: [None if (isinstance(x,float) and x!=x) else x for x in d[""monitoring""][col]])(""A/E12"")[1]:.3f}'",0077c7f
 Quarter label 2015Q3,2015Q3,reports/phase1/monitoring.json,"d[6][""issue_q""]",dde83f6
 Quarter label 2016Q2,2016Q2,reports/phase1/monitoring.json,"d[9][""issue_q""]",dde83f6

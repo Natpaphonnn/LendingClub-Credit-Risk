@@ -116,12 +116,14 @@ Window (ii): loans issued 2016Q1-2017Q3 (to red alarm) & 541,963 & {\small\path{
 Window (ii): amber alarm comes 3 months before 2016Q1's outcome is knowable & 3 & {\small\path{reports/paper/alarm_lag_truth_windows.json}} & \texttt{bb0612e} \\
 Window (i) month-12 rate (\%) & 3.86 & {\small\path{reports/paper/alarm_lag_truth_windows.json}} & \texttt{bb0612e} \\
 Window (ii) month-12 rate (\%) & 4.09 & {\small\path{reports/paper/alarm_lag_truth_windows.json}} & \texttt{bb0612e} \\
-Threshold grid: shortest first-alarm lag (months) & 11 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{9a0db9d} \\
-Threshold grid: longest first-alarm lag (months) & 32 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{9a0db9d} \\
-Threshold grid: earliest alarm vs first-worse outcome knowable (months before) & 9 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{9a0db9d} \\
-Threshold grid: latest alarm vs first-worse outcome knowable (months after) & 12 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{9a0db9d} \\
-Knife-edge: window (ii) deterioration line at k=1.2 (\%) & 4.905 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{9a0db9d} \\
+Threshold grid: shortest first-alarm lag (months) & 11 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{2c180c2} \\
+Threshold grid: longest first-alarm lag (months) & 32 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{2c180c2} \\
+Threshold grid: earliest alarm vs first-worse outcome knowable (months before) & 9 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{2c180c2} \\
+Threshold grid: latest alarm vs first-worse outcome knowable (months after) & 12 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{2c180c2} \\
+Knife-edge: window (ii) deterioration line at k=1.2 (\%) & 4.905 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{2c180c2} \\
 Knife-edge: 2015Q4 month-12 default rate (\%) & 4.899 & {\small\path{reports/phase1/monitoring.json}} & \texttt{dde83f6} \\
+Knife-edge: 2015Q2 month-12 default rate (\%) & 4.696 & {\small\path{reports/phase1/monitoring.json}} & \texttt{dde83f6} \\
+Knife-edge: window (ii) deterioration line at k=1.15 (\%) & 4.700 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{2c180c2} \\
 Knife-edge: as-of A/E12 for 2015Q2 (= 2015Q3) & 1.093 & {\small\path{reports/phase4/asof_model.json}} & \texttt{0077c7f} \\
 Quarter label 2015Q3 & 2015Q3 & {\small\path{reports/phase1/monitoring.json}} & \texttt{dde83f6} \\
 Quarter label 2016Q2 & 2016Q2 & {\small\path{reports/phase1/monitoring.json}} & \texttt{dde83f6} \\
@@ -150,21 +152,21 @@ Safest band month-12 default 2016Q3 (\%) & 2.28 & {\small\path{reports/phase1/vi
 Safest band month-12 default 2013Q4 trough (\%) & 1.09 & {\small\path{reports/phase1/vintage.md}} & \texttt{5b35a6e} \\
 Safest band month-12 default 2012Q4 (\%) & 1.69 & {\small\path{reports/phase1/vintage.md}} & \texttt{5b35a6e} \\
 Quarter label 2012Q4 & 2012Q4 & {\small\path{reports/phase1/vintage.md}} & \texttt{5b35a6e} \\
-Threshold grid step (A2): either line changed by 0.05 & 0.05 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{9a0db9d} \\
+Threshold grid step (A2): either line changed by 0.05 & 0.05 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{2c180c2} \\
 As-of A/E12 for 2015Q4 (amber edge just above it moves the alarm to 2016Q1) & 1.160 & {\small\path{reports/phase4/asof_model.json}} & \texttt{0077c7f} \\
-Alarm on 2016Q1 loans (knowable 2017-09) vs window (i) k=1.15 first-worse knowable date (months after) & 15 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{9a0db9d} \\
+Alarm on 2016Q1 loans (knowable 2017-09) vs window (i) k=1.15 first-worse knowable date (months after) & 15 & {\small\path{reports/paper/threshold_sensitivity.json}} & \texttt{2c180c2} \\
 Data audit: charge-off usually about 4-5 months after the last payment (lower end) & 4 & {\small\path{reports/audit/audit_tables.md}} & \texttt{4f0a078} \\
 Data audit: charge-off usually about 4-5 months after the last payment (upper end) & 5 & {\small\path{reports/audit/audit_tables.md}} & \texttt{4f0a078} \\
 As-of training window end (window ii-t) & 2013-03 & {\small\path{reports/phase4/asof_model.md}} & \texttt{0077c7f} \\
 Refit from 2009 vintages (c2, sensitivity): realised / expected & 1.69 & {\small\path{reports/phase2/ecl_benchmark.json}} & \texttt{dde83f6} \\
-A3: share of replicates with amber alarm on 2015Q4 (\%) & 42 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{9a0db9d} \\
-A3: share of replicates with amber alarm on 2015Q2 (\%) & 36 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{9a0db9d} \\
-A3: share of replicates with amber alarm on 2015Q3 (\%) & 22 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{9a0db9d} \\
-A3: red alarm on 2016Q1 in more than 99\% of replicates & 99 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{9a0db9d} \\
-A3: amber lag 95\% interval, window (i), lower (months) & 17 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{9a0db9d} \\
-A3: amber lag 95\% interval, window (i), upper (months) & 32 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{9a0db9d} \\
-A3: amber lag 95\% interval, window (ii), lower (months) & 11 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{9a0db9d} \\
-A3: amber lag 95\% interval, window (ii), upper (months) & 20 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{9a0db9d} \\
+A3: share of replicates with amber alarm on 2015Q4 (\%) & 42 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{355d7a0} \\
+A3: share of replicates with amber alarm on 2015Q2 (\%) & 36 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{355d7a0} \\
+A3: share of replicates with amber alarm on 2015Q3 (\%) & 22 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{355d7a0} \\
+A3: red alarm on 2016Q1 in more than 99\% of replicates & 99 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{355d7a0} \\
+A3: amber lag 95\% interval, window (i), lower (months) & 17 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{355d7a0} \\
+A3: amber lag 95\% interval, window (i), upper (months) & 32 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{355d7a0} \\
+A3: amber lag 95\% interval, window (ii), lower (months) & 11 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{355d7a0} \\
+A3: amber lag 95\% interval, window (ii), upper (months) & 20 & {\small\path{reports/paper/alarm_interval.json}} & \texttt{355d7a0} \\
 \bottomrule
 \end{longtable}
 }

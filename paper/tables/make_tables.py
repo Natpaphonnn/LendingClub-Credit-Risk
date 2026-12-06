@@ -138,7 +138,7 @@ def tab_alarm_lag():
                  "A vintage is deteriorated when its month-12 default rate is at least 1.2 times the window rate. Amber = first A/E $>1.10$ "
                  "(2015Q4 loans, knowable Jun 2017); red = first A/E $>1.25$ (2016Q1 loans, knowable Sep 2017). Months are counted from the "
                  "first day of the first deteriorated vintage; ``vs knowable'' = months after that vintage's own month-12 outcome became "
-                 "knowable; loans = 36-month individual loans issued from the first deteriorated vintage through the alarm quarter. Under "
+                 "knowable; loans = 36-month individual loans issued from the first deteriorated vintage through the calendar quarter in which the alarm becomes knowable. Under "
                  "window (ii) the amber alarm fires on 2015Q4 loans, which that window does not count as deteriorated. "
                  "Source: reports/paper/alarm_lag_truth_windows.json (amendment A1, notes/12).")
 
@@ -164,8 +164,8 @@ def tab_sensitivity():
                  "$k$: a vintage is deteriorated when its month-12 default rate is at least $k$ times the window rate. $a$: the amber line; "
                  "the alarm is the first as-of quarter with A/E $> a$, dated when knowable (column header). Cells: months from the first day of "
                  "the first deteriorated vintage to the alarm, and in brackets the months after (+) or before ($-$) that vintage's own outcome "
-                 "became knowable; then the loans issued from the first deteriorated vintage through the alarm quarter. Bold: the pre-specified window and lines. Knife-edges: 2015Q4's month-12 rate is 4.899\\% against the window-(ii) line of "
-                 "4.905\\% at $k=1.2$; the as-of A/E for 2015Q2--Q3 is 1.093 against $a=1.10$; the as-of A/E for 2015Q4 is 1.160, so any amber line just above it moves the alarm to 2016Q1 loans (knowable Sep 2017). "
+                 "became knowable; then the loans issued from the first deteriorated vintage through the calendar quarter in which the alarm becomes knowable. Bold: the pre-specified window and lines. Knife-edges: 2015Q4's month-12 rate is 4.899\\% against the window-(ii) line of "
+                 "4.905\\% at $k=1.2$; at $k=1.15$, 2015Q2's month-12 rate is 4.696\\% against the window-(ii) line of 4.700\\%, so that row starts at 2015Q4; the as-of A/E for 2015Q2--Q3 is 1.093 against $a=1.10$; the as-of A/E for 2015Q4 is 1.160, so any amber line just above it moves the alarm to 2016Q1 loans (knowable Sep 2017). "
                  "Source: reports/paper/threshold_sensitivity.json (amendment A2, notes/13).")
 
 
