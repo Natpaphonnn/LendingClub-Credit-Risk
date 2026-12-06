@@ -3,7 +3,7 @@
 We date each signal at the first month it could be known.
 A month-12 default label, with the 6-month charge-off lag we assume, is knowable 18 months after the issue quarter ends.
 Counted from the first day of the issue quarter, that is 20 months.
-No monitor built on this label can alarm earlier; we call this its floor.
+No monitor that waits for the complete month-12 label can alarm earlier; we call this its floor.
 The data audit notes that charge-off usually follows the last payment by about 4 to 5 months.
 A shorter lag would move the floor, and every alarm date, earlier one-for-one.
 For timing we use only the as-of model, built with data available at 31 December 2014.
@@ -14,6 +14,7 @@ How these dates compare with the first deteriorated vintage depends on definitio
 Under the pre-specified reference window (2012-09 to 2013-12), the first deteriorated vintage is 2015Q2.
 The amber alarm comes 26 months after those loans were first issued and 6 months after their own outcome was knowable.
 In between, 687,800 36-month individual loans were issued.
+The red alarm comes 29 months after those loans were first issued, with 768,328 loans written.
 That window's month-12 rate, 3.86\%, was not knowable on 31 December 2014 and lies below the as-of model's development rate of 4.09\%.
 Under the as-of model's own development window (2012-09 to 2013-06), the first deteriorated vintage is 2016Q1.
 The amber alarm then fires on 2015Q4 loans, which this window does not count as deteriorated.
@@ -27,7 +28,7 @@ The 2015Q4 month-12 default rate, 4.899\%, lies just below the window-(ii) line 
 The as-of ratio for 2015Q2 and 2015Q3, 1.093, lies just below the 1.10 amber line.
 When either line changes by 0.05, the vintage that trips the alarm lies three quarters before to four quarters after the first deteriorated one.
 The lag is therefore 11 to 32 months.
-Values under 20 months are alarms on vintages that the definition counts as healthy.
+A lag below 20 months means the alarm fires on a vintage the definition calls healthy.
 Within this grid the alarm sits 9 months before to 12 months after the first deteriorated vintage's own knowable date.
 Just above the 2015Q4 ratio of 1.160, the alarm moves to 2016Q1 loans, knowable in September 2017.
 It then sits up to 15 months after the first deteriorated vintage's own knowable date.
@@ -36,15 +37,17 @@ Sampling noise alone moves the amber alarm as well.
 In a parametric bootstrap of the quarterly default counts, a descriptive check added for this paper, the amber alarm falls on 2015Q4 loans in 42\% of replicates.
 It falls on 2015Q2 loans in 36\% and on 2015Q3 loans in 22\%, that is, up to two quarters earlier.
 The red alarm stays on 2016Q1 loans, knowable in September 2017, in more than 99\% of replicates.
-The 95\% interval of the amber lag is 17 to 32 months under window (i) and 11 to 20 months under window (ii).
+Under window (i) the median amber lag is 20 months, with a 95\% interval of 17 to 32.
+Under window (ii) the median is 17 months, with an interval of 11 to 20.
+The point results, 26 and 17 months, recur in only 19.6\% and 21.6\% of replicates.
 These intervals ignore default correlation within vintages, so they are too narrow.
 Meanwhile the stability index of the boosted model's score never left the green zone (Section~\ref{sec:psi}).
 
 As an external reference date, LendingClub moved earlier.
 Its investor letter of 14 October 2016 states: ``Higher delinquencies are more evident in 2015 and early 2016 vintages, which coincides with an uptick in consumer indebtedness in the U.S.''~\citep{lc2016investorletter}.
 The same letter reports: ``The credit policy was tightened in April 2016 to remove populations primarily characterized by borrowers with high indebtedness, an increased propensity to accumulate debt, and lower credit scores.''\footnote{LendingClub Corporation, Form 8-K, Exhibit 99.1, investor letter dated 14 October 2016, \url{https://www.sec.gov/Archives/edgar/data/1409970/000140997016002805/investorletter101416.htm}, accessed 27 November 2026.}
-LendingClub thus disclosed the deterioration about 8 months before our first alarm and, by its own account, had tightened credit 14 months before it.
-Of the 687,800 loans above, 366,843 were issued from 2016Q2, after that tightening.
+LendingClub thus had disclosed the deterioration by October 2016, about 8 months before our first alarm, and, by its own account, had tightened credit 14 months before it.
+Of the 687,800 loans above, 366,843 were issued from 2016Q2, the quarter of that tightening.
 Its letter refers to delinquency trends by vintage, while the public file keeps only a loan-status snapshot taken at download.
 LendingClub's earlier action is consistent with the use of delinquency data, which the public file cannot test.
 The comparison is not like for like: the platform held monthly payment data that the public file lacks.

@@ -18,8 +18,21 @@ cited = sorted({k.strip() for tex in active_mains(ROOT)
 ver = {r["key"]: r for r in csv.DictReader((ROOT / "paper" / "references_verified.csv").open())}
 manual = (ROOT / "paper" / "references_manual.bib").read_text()
 man_keys = set(re.findall(r"@\w+\{([^,]+),", manual))
-# Crossref author records that drop a particle (Deng et al. 2000: the third author is Robert Van Order)
-AUTHOR_FIX = {"deng2000mortgage": [("Order, Robert", "Van Order, Robert")]}
+# Corrections to Crossref records, each checked against the publisher or library record (notes in paper/references_manual.csv):
+# a dropped name particle (Deng et al. 2000: Robert Van Order); all-caps names and titles (Page 1954, Bushman and Williams 2015);
+# missing volume/pages (Yurdakul and Naranjo 2020: risk.net, 14(4):89-100; Breeden and Vaskouski 2020: risk.net, 16(1):27-48);
+# proceedings name and series (Kelly et al. 1999, KDD '99); diacritics (Žliobaitė 2010).
+FIELD_FIX = {
+    "deng2000mortgage": [("Order, Robert", "Van Order, Robert")],
+    "page1954cusum": [("author={PAGE, E. S.}", "author={Page, E. S.}"), ("title={CONTINUOUS INSPECTION SCHEMES}", "title={Continuous Inspection Schemes}")],
+    "bushman2015delayed": [("author={BUSHMAN, ROBERT M. and WILLIAMS, CHRISTOPHER D.}", "author={Bushman, Robert M. and Williams, Christopher D.}")],
+    "yurdakul2020psi": [("journal={The Journal of Risk Model Validation}", "journal={The Journal of Risk Model Validation}, volume={14}, number={4}, pages={89--100}")],
+    "breeden2020cecl": [("journal={The Journal of Credit Risk}", "journal={The Journal of Credit Risk}, pages={27--48}")],
+    "kelly1999drift": [("series={KDD99}", "series={KDD '99}"), ("collection={KDD99}", "collection={KDD '99}"),
+                       ("booktitle={Proceedings of the fifth ACM SIGKDD international conference on Knowledge discovery and data mining}",
+                        "booktitle={Proceedings of the Fifth ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}")],
+    "zliobaite2010delayed": [("author={Zliobaite, Indre}", "author={Žliobaitė, Indrė}")],
+}
 # Capitals the BibTeX style would lower-case in titles: brace them, spelled as in the original title
 # (LendingClub: proper name; Croux et al.'s Crossref title prints it in lower case)
 PROTECT = [(r"\bPD\b", "{PD}"), (r"\bP2P\b", "{P2P}"), (r"\b[Ll]endingclub\b|\bLendingClub\b", "{LendingClub}"),
@@ -48,9 +61,10 @@ for k in cited:
         bib = re.sub(r"month=([A-Za-z]{3})[A-Za-z]*", lambda m: "month=" + m.group(1).lower(), bib)   # BibTeX month macros
         bib = bib.replace("&amp;", "&")                                     # Crossref HTML entity (Breeden 2007, Croux 2020)
         bib = re.sub(r"(?<!\\)&", r"\\&", bib)                              # journal names such as "Statistics & Data Analysis"
-        for old, new in AUTHOR_FIX.get(k, []):
+        for old, new in FIELD_FIX.get(k, []):
             assert old in bib, (k, old)
             bib = bib.replace(old, new)
+        bib = re.sub(r"pages=\{(\d+)–(\d+)\}", r"pages={\1--\2}", bib)          # en dash → BibTeX range, so it prints "pages 1–6"
         bib = re.sub(r"title=\{([^}]*)\}", lambda m: "title={" + protect(m.group(1)) + "}", bib, count=1)
         bib = re.sub(r",\s*url=\{http://dx\.doi\.org/[^}]*\}", "", bib)        # keep the DOI; \doi prints it as a link
         bib = re.sub(r"year=\{?\d{4}\}?", "year={" + r["year"] + "}", bib)        # journal-issue year (Crossref may give online-first year)

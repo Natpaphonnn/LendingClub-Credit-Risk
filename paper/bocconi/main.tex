@@ -34,10 +34,10 @@ Under the model's own development window it is 17 months and 461,435 loans.
 Changing either line by 0.05 moves the lag between 11 and 32 months; values under 20 are alarms on vintages counted as healthy.
 A faster month-6 signal fails its pre-specified confirmatory test: its specificity is not demonstrated.
 The boosted model's stability index stays green, consistent with prior work on concept drift.
-As an external reference date, LendingClub disclosed the deterioration about 8 months before our first alarm and had tightened credit 14 months before it.
+As an external reference date, LendingClub had disclosed the deterioration by October 2016, about 8 months before our first alarm, and had tightened credit 14 months before it.
 That is consistent with the use of delinquency data, which the public file cannot test.
 In an illustrative IFRS~9-style expected-loss back-test, realised loss is 1.18 times expected.
-A refit on partly knowable outcomes gives 1.27; the pre-specified full-horizon refit was withdrawn as extrapolation.
+A refit on outcomes knowable at end-2014, with a borrowed tail, gives 1.27; the pre-specified full-horizon refit was withdrawn as extrapolation.
 We discuss what the floor implies for non-bank intermediaries and the investors who fund them.
 \end{abstract}
 
@@ -60,8 +60,8 @@ The alarm is dated 20 months after the first day of the vintage that trips it.
 That vintage lies three quarters before to four quarters after the first deteriorated one, so the lag is 11 to 32 months.
 Under the pre-specified window and lines it is 26 months; under a descriptive alternative window, 17.
 Second, a faster month-6 default signal fails its pre-specified confirmatory test; its specificity is not demonstrated.
-Third, the as-of model ranks below the reference model, and in an illustrative expected-loss back-test a refit on partly knowable outcomes widens the shortfall.
-LendingClub's own filings give an external reference date, not a like-for-like comparison: the platform tightened credit in April 2016 and disclosed the deterioration in October 2016.
+Third, the as-of model ranks below the reference model, and in an illustrative expected-loss back-test a refit on outcomes knowable at end-2014, with a borrowed tail, widens the shortfall.
+LendingClub's own filings give an external reference date, not a like-for-like comparison: the platform tightened credit in April 2016 and had disclosed the deterioration by October 2016.
 
 Section~\ref{sec:related} reviews related work.
 Sections~\ref{sec:data} and~\ref{sec:method} describe the data and methods.
@@ -80,13 +80,13 @@ Section~\ref{sec:results} reports the results, Section~\ref{sec:limits} their li
 \section{Implications for non-bank intermediation}\label{sec:implications}
 \paragraph{Know the floor of each label.}
 A month-12 default label is knowable 18 months after the issue quarter ends.
-No monitor built on it can alarm earlier (Section~\ref{sec:lag}).
+No monitor that waits for the complete month-12 label can alarm earlier (Section~\ref{sec:lag}).
 A monitoring report should show each signal with the date it became knowable, as in Table~\ref{tab:monitoring}.
 The alarm is dated 20 months after the first day of the vintage that trips it.
 Which vintage trips it rests on knife-edges (Table~\ref{tab:sensitivity}).
 
 \paragraph{Watch earlier evidence, under pre-specified rules.}
-LendingClub tightened credit in April 2016 and disclosed the deterioration in October 2016~\citep{lc2016investorletter}.
+LendingClub tightened credit in April 2016 and had disclosed the deterioration by October 2016~\citep{lc2016investorletter}.
 The disclosure came about 8 months before our first alarm.
 Its letter refers to delinquency trends by vintage; that earlier action is consistent with the use of delinquency data, which the public file cannot test.
 The faster label in the public file, default by month 6, failed its pre-specified confirmatory test on 60-month loans.
@@ -103,7 +103,7 @@ That gap mixes a shorter training window with a shorter label horizon.
 A validation report should separate them where it can.
 Refits deserve the same care.
 Outcomes knowable at the reporting date come from earlier vintages.
-In our back-test, which covers the 2015 vintage only, a refit on partly knowable outcomes widened the loss shortfall (Section~\ref{sec:ecl}).
+In our back-test, which covers the 2015 vintage only, a refit on outcomes knowable at end-2014, with a borrowed tail, widened the loss shortfall (Section~\ref{sec:ecl}).
 
 For the investors who fund marketplace loans, the question to ask of a platform's loss forecast is which outcomes it could have seen.
 Between 461,435 and 687,800 loans were written before the first label-based alarm here.

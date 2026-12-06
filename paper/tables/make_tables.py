@@ -84,7 +84,7 @@ def tab_discrimination():
             f"Paired differences on 2015: champion $-$ scorecard {f(100 * d1['point'])} [{f(100 * d1['lo'])}, {f(100 * d1['hi'])}] (pre-specified rule); "
             f"champion $-$ sub-grade {f(100 * d2['point'])} [{f(100 * d2['lo'])}, {f(100 * d2['hi'])}] (descriptive benchmark); "
             f"as-of $-$ champion {f(100 * d3['point'])} [{f(100 * d3['lo'])}, {f(100 * d3['hi'])}]. "
-            "CITL = mean PD minus observed bad rate (percentage points). Sources: reports/phase1/metrics.json; reports/phase4/asof_model.json.")
+            "CITL = mean PD minus observed bad rate (percentage points). Differences use unrounded values. Sources: reports/phase1/metrics.json; reports/phase4/asof_model.json.")
     return table("Ranking and calibration level, validation 2014 and out-of-time 2015 (final 36-month outcome).", "tab:discrimination",
                  "lcccrr", r"Model & Gini 2014 & Gini 2015 & KS 2015 & Mean PD 2015 (\%) & CITL 2015", rows, note)
 
@@ -174,12 +174,12 @@ def tab_ecl():
     keys = [("(a) reference A, undiscounted LGD", "Reference hazard", "pre-specified", "undiscounted"),
             ("(b) reference A, discounted LGD (k=12)", "Reference hazard", "pre-specified", "discounted"),
             ("(c) refit at 2014-12-31 as pre-registered (MOB 1–21) + reference tail, discounted LGD (k=12)", "Refit at 2014-12-31 (months 1--21) + reference tail",
-             "pre-specified refit; post-review tail assumption (deviation)", "discounted"),
+             "pre-specified refit date and data; post-review tail assumption (deviation)", "discounted"),
             ("(c') (c) with as-of score and LGD from defaults known by 2014-06", "Refit as above, as-of score and knowable LGD", "sensitivity", "discounted"),
             ("(c'') (c) with the MOB 22–36 tail from the 2009-start refit (knowable at 2014-12)", "Refit, knowable tail (2009-start refit)", "sensitivity", "discounted"),
             ("(c2) sensitivity: refit from 2009-01 vintages (full horizon; degraded pre-2012-09 score)", "Refit on vintages from 2009 (degraded score)", "sensitivity", "discounted"),
-            ("(d) default at 3rd missed instalment (≈ 60 DPD; pre-registered as '90-DPD'), discounted LGD (k=12)", "Default at 3rd missed instalment", "pre-specified", "discounted"),
-            ("(d') post-hoc: default at 4th missed instalment (≈ 90 DPD), discounted LGD (k=12)", "Default at 4th missed instalment", "post hoc", "discounted")]
+            ("(d) default at 3rd missed instalment (≈ 60 DPD; pre-registered as '90-DPD'), discounted LGD (k=12)", "Default at 3rd missed instalment ($\\approx$ 60 days past due)", "pre-specified sensitivity (plan: `90 days')", "discounted"),
+            ("(d') post-hoc: default at 4th missed instalment (≈ 90 DPD), discounted LGD (k=12)", "Default at 4th missed instalment ($\\approx$ 90 days past due)", "post hoc", "discounted")]
     rows = []
     for k, nm, st, lgd in keys:
         r = e[k]
@@ -194,6 +194,8 @@ def tab_ecl():
                  f"Realised net principal loss of the 2015 vintage: \\${e['realised_loss_m']:.1f}m. ``Lifetime ECL'' discounts cash flows at the "
                  "effective interest rate, with the LGD basis shown; compare the refits with the discounted reference row. ``Expected loss, "
                  "undiscounted'' is the back-test basis: it uses undiscounted LGD in every row, so its ratios are comparable across rows. "
+                 "The pre-specified full-horizon refit (1.10) was withdrawn as extrapolation; row (c) keeps its refit date and data for "
+                 "months 1--21 and borrows the reference hazard for later months. "
                  "LendingClub did not report under IFRS 9; this is a principle-based illustration. Source: reports/phase2/ecl_benchmark.json.")
 
 
@@ -235,7 +237,7 @@ def tab_ecl_detail():
                  "tab:ecl-detail", "lrrrrrr",
                  r"Group & Loans & Funded (\$m) & Expected loss, undiscounted (\$m) & Realised loss (\$m) & Realised / expected & Lifetime ECL (\$m)",
                  rows, "Reference hazard, undiscounted LGD. Risk bands are fifths of the champion PD on the development sample; band 1 is the "
-                       "riskiest fifth. Illustrative IFRS 9-style calculation. Source: reports/phase2/ecl.md.")
+                       "riskiest fifth. Quarters may not sum to the total because of rounding. Illustrative IFRS 9-style calculation. Source: reports/phase2/ecl.md.")
 
 
 def tab_numbers():

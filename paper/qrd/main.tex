@@ -26,22 +26,21 @@
 \maketitle
 
 \begin{abstract}
-How early can a fixed-horizon default-label monitor alarm when each signal is dated at the month it becomes known?
-We study LendingClub loans under rules pre-specified in a self-attested git record.
-A month-12 default label, with an assumed 6-month charge-off lag, is knowable 20 months after the first day of an issue quarter.
-The lag splits into this floor and a definition-dependent offset of whole quarters.
-For timing we use an as-of model, restricted to information available at 31 December 2014.
-Its first month-12 alarm, on 2015Q4 loans, becomes knowable in June 2017.
-Under the pre-specified window and lines this is 26 months after the first deteriorated vintage; 687,800 36-month loans were issued in between.
-Under a descriptive alternative window it is 17 months.
-Changing either line by 0.05 moves the lag between 11 and 32 months.
-Under binomial sampling noise the amber alarm falls on 2015Q4 loans in only 42\% of replicates; the red alarm, September 2017, is stable.
-A faster month-6 signal does not demonstrate specificity.
-As an external reference date, LendingClub disclosed the deterioration about 8 months before the first alarm, after tightening credit 14 months before it.
-The boosted model ranks slightly above LendingClub's sub-grade and a scorecard (Gini 36.7, 35.7, 33.7).
-The as-of model ranks below it (Gini difference $-3.76$), a gap we do not decompose.
-In an illustrative IFRS~9-style back-test of the 2015 vintage, realised loss is 1.18 times expected.
-A refit on partly knowable outcomes gives 1.27; the pre-specified refit was withdrawn.
+How early can a default-label monitor of LendingClub loans alarm if each signal is dated when it becomes known?
+The truth window and alarm lines were pre-specified (self-attested git record); lags and loan counts are descriptive.
+A month-12 default label, with a 6-month charge-off lag, is knowable 20 months after its issue quarter begins.
+The lag equals this floor plus or minus whole quarters; the offset depends on how deterioration is defined.
+An as-of model using data to 31 December 2014 first alarms on 2015Q4 loans, knowable in June 2017.
+That is 26 months after the first deteriorated vintage under the pre-specified window; 687,800 loans were issued meanwhile.
+The red alarm, in September 2017, comes after 29 months and 768,328 loans; it holds in over 99\% of replicates.
+A descriptive alternative window gives 17 months.
+Moving either line by 0.05 gives 11 to 32 months across both windows (pre-specified: 14 to 32).
+Under binomial noise the median amber lag is 20 months (95\% interval 17 to 32); only 19.6\% of replicates reproduce 26 months.
+A faster month-6 signal fails its test: it alarms in 2 of 6 healthy quarters.
+LendingClub had disclosed the deterioration by October 2016, about 8 months before the first alarm.
+The as-of model ranks below the boosted model: Gini 33.0 versus 36.7.
+In an illustrative IFRS~9-style back-test, 2015 realised loss is 1.18 times expected.
+A refit on outcomes knowable at end-2014, with a borrowed tail, gives 1.27; we withdrew an earlier full-horizon run.
 \end{abstract}
 
 \noindent\textbf{Keywords:} credit risk; model monitoring; label delay; point-in-time evaluation; population stability index; expected credit loss; marketplace lending.
@@ -56,6 +55,8 @@ This paper asks how early a monitor built on a fixed-horizon default label can a
 We date every signal at the first month it could have been known, within the limits of a 2019 data snapshot.
 The timing model uses only information available at the decision date.
 The answer has a floor: the label itself must first be observable.
+Because the alarm and the deterioration definition count the same month-12 defaults, the lag is largely set by this floor.
+The measurement question is how far definitions move it.
 We then show how fragile the measured lag is: changing either threshold by 0.05 moves it between 11 and 32 months (Table~\ref{tab:sensitivity}).
 
 We study US marketplace loans from LendingClub through the deterioration of its 2015--16 vintages.
@@ -70,14 +71,15 @@ The alarm is dated 20 months after the first day of the vintage that trips it.
 That vintage lies three quarters before to four quarters after the first deteriorated one, so the lag is 11 to 32 months.
 Under the pre-specified window and lines it is 26 months; under a descriptive alternative window, 17.
 Sampling noise alone can move the amber alarm up to two quarters earlier, while the red alarm is stable.
-Second, a faster month-6 default signal fails its pre-specified confirmatory test; its specificity is not demonstrated.
-Third, the as-of model ranks below the reference model, and in an illustrative expected-loss back-test a refit on partly knowable outcomes widens the shortfall.
-LendingClub's own filings give an external reference date, not a like-for-like comparison: the platform tightened credit in April 2016 and disclosed the deterioration in October 2016.
+Second, a faster month-6 default signal fails its pre-specified confirmatory test: it alarms in 2 of 6 healthy quarters.
+Third, the as-of model ranks below the reference model, and in an illustrative expected-loss back-test a refit on outcomes knowable at end-2014, with a borrowed tail, widens the shortfall.
+LendingClub's own filings give an external reference date, not a like-for-like comparison: the platform tightened credit in April 2016 and had disclosed the deterioration by October 2016.
 
 The timing matters beyond the model team.
 Loans issued while the evidence matures carry the drift into the book.
-Approval rules stay as set until the evidence arrives, and provisions rest on the same late evidence.
-Loss allowances set from the same model also arrive late, the concern behind expected-loss accounting~\citep{bcbs2015ecl,ifrs9}.
+Approval rules stay as set until the evidence arrives.
+Allowances set from the same model's PDs also lag, the concern behind expected-loss accounting~\citep{bcbs2015ecl,ifrs9}.
+IFRS~9 staging can also use a more-than-30-days-past-due backstop, which reacts before a month-12 label is complete~\citep{bcbs2015ecl}.
 
 Section~\ref{sec:related} reviews related work.
 Sections~\ref{sec:data} and~\ref{sec:method} describe the data and methods.
@@ -87,6 +89,7 @@ Section~\ref{sec:results} reports the results, Section~\ref{sec:limits} their li
 \input{../sections/data.tex}
 \input{../sections/method.tex}
 \section{Results}\label{sec:results}
+We compare the label-based monitor with three alternatives already in the paper: the input-only PSI, the faster month-6 signal and LendingClub's own action dates.
 \input{../sections/results_lag.tex}
 \input{../sections/results_psi.tex}
 \input{../sections/results_rank.tex}
@@ -94,16 +97,16 @@ Section~\ref{sec:results} reports the results, Section~\ref{sec:limits} their li
 \input{../sections/limitations.tex}
 
 \section{Implications for monitoring design and model validation}\label{sec:implications}
-We derive three rules for model risk teams, each tied to a result above.
+We suggest three rules for model risk teams, each tied to a result above.
 
 \paragraph{Report each signal with its knowable date and its sensitivity.}
 A month-12 default label is knowable 18 months after the issue quarter ends.
-No monitor built on it can alarm earlier (Section~\ref{sec:lag}).
+No monitor that waits for the complete month-12 label can alarm earlier (Section~\ref{sec:lag}).
 A monitoring report should show each signal with the date it became knowable, as in Table~\ref{tab:monitoring}.
 The measured lag also depends on the alarm and deterioration lines, so a report should show how it moves (Table~\ref{tab:sensitivity}).
 
 \paragraph{Watch earlier evidence, under pre-specified rules.}
-LendingClub tightened credit in April 2016 and disclosed the deterioration in October 2016~\citep{lc2016investorletter}.
+LendingClub tightened credit in April 2016 and had disclosed the deterioration by October 2016~\citep{lc2016investorletter}.
 The disclosure came about 8 months before our first alarm.
 Its letter refers to delinquency trends by vintage; that earlier action is consistent with the use of delinquency data, which the public file cannot test.
 The faster label in the public file, default by month 6, failed its pre-specified confirmatory test on 60-month loans.
@@ -119,7 +122,7 @@ The as-of model ranks below the reference model (Section~\ref{sec:rank-level}).
 That gap mixes a shorter training window with a shorter label horizon.
 A validation report should separate them where it can.
 Refits deserve the same care.
-In our back-test, which covers the 2015 vintage only, a refit on partly knowable outcomes widened the loss shortfall (Section~\ref{sec:ecl}).
+In our back-test, which covers the 2015 vintage only, a refit on outcomes knowable at end-2014, with a borrowed tail, widened the loss shortfall (Section~\ref{sec:ecl}).
 The pre-specified full-horizon refit was withdrawn as extrapolation.
 
 These rules matter beyond the model team.
@@ -127,11 +130,11 @@ Under the pre-specified window, 687,800 36-month loans were issued between the f
 For supervisors, the floor is a reason to ask when each monitoring value became knowable, not only what it shows.
 
 \section{Conclusion}\label{sec:conclusion}
-A monitor built on a month-12 default label raises its alarm 20 months after the first day of the vintage that trips it.
+A monitor that waits for the complete month-12 default label raises its alarm 20 months after the first day of the vintage that trips it.
 Under the pre-specified window and lines that is 26 months after the first deteriorated vintage; under a descriptive alternative window, 17.
 Changing either line by 0.05 moves it between 11 and 32 months, because a different vintage trips the alarm.
 Binomial sampling noise alone moves the amber alarm by up to two quarters; the red alarm, in September 2017, is stable.
-The boosted model's stability index gives no warning, and a faster month-6 label does not demonstrate specificity.
+The boosted model's stability index gives no warning, and a faster month-6 label fails its test, alarming in 2 of 6 healthy quarters.
 LendingClub acted earlier, consistent with the use of delinquency data that the public file cannot test.
 
 \section*{Data and code availability}

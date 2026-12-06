@@ -13,9 +13,10 @@ Using only complete or knowable outcomes limits the second but does not remove i
 \paragraph{Monitoring design.}
 The A/E and PSI lines are industry conventions, not optimised thresholds, and the deterioration line is arbitrary.
 Table~\ref{tab:sensitivity} shows how far the first-alarm lag moves under small changes of these lines.
-The month-12 alarm and the deterioration truth share a numerator.
+The alarm and the deterioration definition use the same month-12 default count.
 The alarm is therefore close to a restatement of the truth.
 This is why alarm dates sit close to the label's floor.
+Quarterly cohorts set the 20-month figure; with monthly cohorts, the floor would be 18 months for the earliest loans of a quarter.
 The first deteriorated vintage depends on the reference window; we report both windows and do not choose.
 The champion's series carries look-ahead, so all timing statements use the as-of model, except the month-6 test, which uses the champion's PD.
 
@@ -23,7 +24,7 @@ The champion's series carries look-ahead, so all timing statements use the as-of
 Bootstrap intervals resample loans independently and ignore clustering by issue period; for level metrics they are too narrow.
 The month-6 test has only 6 healthy quarters.
 Its failure shows that specificity is not demonstrated, not that it is low.
-The pre-specification record is self-attested, and the two descriptive amendments were written after the qualitative answer was known.
+The pre-specification record is self-attested, and the three descriptive amendments were written after the qualitative answer was known.
 
 \paragraph{Expected loss.}
 The ECL is an illustration under IFRS~9 principles, not a compliant allowance.
@@ -34,7 +35,7 @@ Loss given default is pooled; recoveries for the latest defaults may be incomple
 \paragraph{What this paper does not do.}
 Our interval for the alarm date reflects binomial sampling noise only and ignores default correlation, so it is too narrow.
 Even so, it shows that the amber date is not pinned down.
-We compare no alternative monitor, such as a hazard-standardised ratio on partial outcomes or a cumulative-sum chart; that would need new modelling, which is outside this paper's scope.
+We compare no alternative monitor, such as a hazard-standardised ratio on partial outcomes or a cumulative-sum chart~\citep{page1954cusum}; that would need new modelling, which is outside this paper's scope.
 We therefore do not show whether any label-based monitor beats the floor.
 We analyse no borrower-side measures and no platform pricing, and we observe a single deterioration episode.
 The dating is point in time only within a 2019 data snapshot: default months come from the last payment date, not from monthly records.

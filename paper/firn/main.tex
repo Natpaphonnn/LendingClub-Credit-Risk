@@ -36,7 +36,7 @@ That is 26 months after the first deteriorated vintage under the reference windo
 Meanwhile 687,800 or 461,435 loans were written.
 Changing either line by 0.05 moves the lag between 11 and 32 months; values under 20 are alarms on vintages counted as healthy.
 A faster month-6 signal fails its pre-specified confirmatory test: its specificity is not demonstrated.
-As an external reference date, LendingClub disclosed the deterioration about 8 months before our first alarm and had tightened credit 14 months before it.
+As an external reference date, LendingClub had disclosed the deterioration by October 2016, about 8 months before our first alarm, and had tightened credit 14 months before it.
 Our data cannot say why repayment worsened.
 We discuss what the floor implies for borrowers, for the investors who fund their loans, and for monitoring in consumer FinTech credit.
 \end{abstract}
@@ -63,8 +63,8 @@ The alarm is dated 20 months after the first day of the vintage that trips it.
 That vintage lies three quarters before to four quarters after the first deteriorated one, so the lag is 11 to 32 months.
 Under the pre-specified window and lines it is 26 months; under a descriptive alternative window, 17.
 Second, a faster month-6 default signal fails its pre-specified confirmatory test; its specificity is not demonstrated.
-Third, the as-of model ranks below the reference model, and in an illustrative expected-loss back-test a refit on partly knowable outcomes widens the shortfall.
-LendingClub's own filings give an external reference date, not a like-for-like comparison: the platform tightened credit in April 2016 and disclosed the deterioration in October 2016.
+Third, the as-of model ranks below the reference model, and in an illustrative expected-loss back-test a refit on outcomes knowable at end-2014, with a borrowed tail, widens the shortfall.
+LendingClub's own filings give an external reference date, not a like-for-like comparison: the platform tightened credit in April 2016 and had disclosed the deterioration by October 2016.
 We do not identify why repayment worsened; LendingClub pointed to rising consumer indebtedness~\citep{lc2016investorletter}.
 The expected-loss detail is in Appendix~\ref{app:ecl}.
 
@@ -90,13 +90,13 @@ We cannot say whether it came from borrower indebtedness, competition among plat
 
 \paragraph{Know the floor of each label.}
 A month-12 default label is knowable 18 months after the issue quarter ends.
-No monitor built on it can alarm earlier (Section~\ref{sec:lag}).
+No monitor that waits for the complete month-12 label can alarm earlier (Section~\ref{sec:lag}).
 A monitoring report should show each signal with the date it became knowable, as in Table~\ref{tab:monitoring}.
 The alarm is dated 20 months after the first day of the vintage that trips it.
 Which vintage trips it rests on knife-edges (Table~\ref{tab:sensitivity}).
 
 \paragraph{Watch earlier evidence, under pre-specified rules.}
-LendingClub tightened credit in April 2016 and disclosed the deterioration in October 2016~\citep{lc2016investorletter}.
+LendingClub tightened credit in April 2016 and had disclosed the deterioration by October 2016~\citep{lc2016investorletter}.
 The disclosure came about 8 months before our first alarm.
 Its letter refers to delinquency trends by vintage; that earlier action is consistent with the use of delinquency data, which the public file cannot test.
 The faster label in the public file, default by month 6, failed its pre-specified confirmatory test on 60-month loans.
@@ -113,7 +113,7 @@ That gap mixes a shorter training window with a shorter label horizon.
 A validation report should separate them where it can.
 Refits deserve the same care.
 Outcomes knowable at the reporting date come from earlier vintages.
-In our back-test, which covers the 2015 vintage only, a refit on partly knowable outcomes widened the loss shortfall (Section~\ref{sec:ecl}).
+In our back-test, which covers the 2015 vintage only, a refit on outcomes knowable at end-2014, with a borrowed tail, widened the loss shortfall (Section~\ref{sec:ecl}).
 
 \section{Conclusion}\label{sec:conclusion}
 Repayment by LendingClub borrowers worsened in every risk group while the stability index of our boosted model stayed green.

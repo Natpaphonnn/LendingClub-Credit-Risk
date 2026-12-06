@@ -2,7 +2,7 @@
 \section{Related work}\label{sec:related}
 \paragraph{Stability indices and drift.}
 The population stability index (PSI) compares the distribution of a score between a development sample and a later sample~\citep{yurdakul2020psi,szepannek2022rpackages}.
-Practice uses fixed lines at 0.10 and 0.25, which have no stated error rates~\citep{yurdakul2020psi}.
+Practice uses fixed lines at 0.10 and 0.25~\citep{siddiqi2006}, which have no stated error rates~\citep{yurdakul2020psi}.
 Several papers criticise the index and propose tests or alternatives~\citep{dupisanie2020psi,taplin2019pai}.
 A broader literature separates covariate shift from concept drift, a change in the link between inputs and outcome~\citep{morenotorres2012shift,gama2014drift}.
 Credit scoring has long treated population drift as a central problem~\citep{kelly1999drift,pavlidis2012adaptive,hand2006illusion}.
@@ -23,6 +23,7 @@ Our results fit the level-versus-shape split: the shape holds and the level fail
 \paragraph{Timing, label delay and point-in-time evaluation.}
 \citet{gandy2012monitoring} studies how fast monitoring schemes detect portfolio changes, using simulation.
 Work on streaming credit models notes that labels arrive late~\citep{gao2022delayed,gao2022icnsc}; \citet{dasari2026retrain} lists label delay as an open problem.
+\citet{zliobaite2010delayed} asks when a change can be detected while labels are delayed.
 Formal work on delayed ground truth describes how label latency degrades monitoring evidence~\citep{solozobov2026evidence}.
 Vintage analysis is a standard early-warning tool~\citep{siarka2011vintage}; see also \citet{breeden2007dual}.
 Real-time macroeconomic data sets show how results change when only contemporaneous data are used~\citep{croushore2001realtime}.
@@ -33,7 +34,9 @@ The model's information set is restricted to the decision date.
 
 \paragraph{Expected credit loss.}
 IFRS~9 requires a forward-looking expected credit loss~\citep{ifrs9,bcbs2015ecl}.
-Its cyclical effects and modelling risks are debated~\citep{esrb2017ifrs9,kruger2018provisioning,breeden2020cecl}, and delayed loss recognition matters for lending~\citep{beatty2011delay}.
+Its cyclical effects and modelling risks are debated~\citep{esrb2017ifrs9,kruger2018provisioning,novotnyfarkas2016ifrs9}.
+US lenders report under the current expected credit loss standard instead, whose procyclicality depends on the model~\citep{breeden2020cecl}.
+Delayed loss recognition matters for lending~\citep{beatty2011delay} and is associated with higher bank risk~\citep{bushman2015delayed}.
 Survival models describe the timing of default on personal loans~\citep{stepanova2002survival}, and lifetime models treat prepayment as a competing risk~\citep{deng2000mortgage,li2023competing}.
 We report an illustrative back-test of lifetime expected loss against realised loss, including a refit on outcomes knowable at the reporting date.
 

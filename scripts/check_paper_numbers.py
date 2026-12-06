@@ -37,7 +37,11 @@ fails, warns = [], []
 def load(src):
     if src.startswith("https://"):
         with urllib.request.urlopen(urllib.request.Request(src, headers={"User-Agent": "paper-number-check admin@example.com"}), timeout=30) as r:
-            return r.read().decode("utf-8")
+            body = r.read()
+        if body.startswith(b"%PDF"):                                   # e.g. BCBS d350: text via pdftotext, whitespace collapsed
+            txt = subprocess.run(["pdftotext", "-", "-"], input=body, capture_output=True, check=True).stdout.decode("utf-8")
+            return re.sub(r"\s+", " ", txt)
+        return body.decode("utf-8")
     text = (ROOT / src).read_text()
     return json.loads(text) if src.endswith(".json") else text
 
